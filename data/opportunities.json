@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28T07:23:18+00:00",
- "count": 7,
+ "updated": "2026-11-29T07:22:25+00:00",
+ "count": 6,
  "sources": [
   {
    "name": "Univ. of Nottingham — studentships",
@@ -667,21 +667,6 @@
    "intl": true,
    "location": "",
    "first_seen": "2026-11-12"
-  },
-  {
-   "id": "rbdf39371b01a",
-   "title": "Research Assistant (1126-367)",
-   "link": "https://jobs.royalholloway.ac.uk/rss/click.aspx?ref=1126-367",
-   "org": "Royal Holloway",
-   "source": "Royal Holloway · Department of Biological Sciences",
-   "type": "phd",
-   "summary": "Full-Time, Fixed-Term (5 months) Applications are invited for the post of Research Assistant in the Department of Biological Sciences. This is a fixed term post for 5 months in the first instance with potential for extension. Joining the Popplewell team at an exciting phase of growth and investment, this appointment will contribute to the development of gene addition therapies for Neurofibromatosis type 1, a childhood disease caused by the lack of neurofibromin that results in Schwann cell proliferation and neurofibroma growth in the peripheral and central nervous system. Building on strong preliminary data from the lab, the successful candidate will work with a senior post-doctoral research associate to further optimise the replacement NF1 cDNA to facilitate cell-specific and responsive expression of neurofibromin. You would be expected to have experience of molecular cloning, in vitro ",
-   "published": "2026-11-11",
-   "deadline": "2026-11-25",
-   "intl": null,
-   "location": "London",
-   "first_seen": "2026-11-12",
-   "salary": "£35,312 to £41,038 per annum"
   }
  ]
 }
