@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T08:35:20+00:00",
+ "updated": "2026-12-02T08:34:27+00:00",
  "count": 6,
  "sources": [
   {
@@ -65,8 +65,7 @@
   {
    "name": "Univ. of West London — School of Pharmacy",
    "count": 0,
-   "ok": false,
-   "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+   "ok": true
   },
   {
    "name": "Cambridge — Pharmacology",

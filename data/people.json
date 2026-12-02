@@ -1,191 +1,9 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
-  "scout-lido-dtp-2027": {
-   "institutions": [
-    "University College London"
-   ],
-   "topics": [
-    "drug delivery",
-    "pharmaceutics",
-    "formulation",
-    "nanoparticles",
-    "biopharmaceutics",
-    "pharmacokinetics"
-   ],
-   "people": [
-    {
-     "name": "Gareth R. Williams",
-     "openalex": "https://openalex.org/A5073999918",
-     "orcid": "https://orcid.org/0000-0002-3066-2860",
-     "score": 9.8,
-     "n": 4,
-     "papers": [
-      {
-       "title": "Expanding the Antimicrobial Toolbox with Therapeutic Viruses: Mechanisms, Pharmaceutical Formulation, and Translational Outlook",
-       "year": 2026,
-       "venue": "Pharmaceuticals",
-       "link": "https://doi.org/10.3390/ph19030478"
-      },
-      {
-       "title": "Mesoporous Doxorubicin-Loaded Polydopamine Nanoparticles Coated with a Platelet Membrane Suppress Tumor Growth in a Murine Model of Human Breast Cancer",
-       "year": 2021,
-       "venue": "ACS Applied Bio Materials",
-       "link": "https://doi.org/10.1021/acsabm.1c00926"
-      },
-      {
-       "title": "Layered terbium hydroxides for simultaneous drug delivery and imaging",
-       "year": 2021,
-       "venue": "Dalton Transactions",
-       "link": "https://doi.org/10.1039/d1dt01251g"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University College London"
-    },
-    {
-     "name": "Abdul W. Basit",
-     "openalex": "https://openalex.org/A5020162492",
-     "orcid": "https://orcid.org/0000-0002-5368-6603",
-     "score": 9.4,
-     "n": 5,
-     "papers": [
-      {
-       "title": "Advances in powder bed fusion 3D printing in drug delivery and healthcare",
-       "year": 2021,
-       "venue": "Advanced Drug Delivery Reviews",
-       "link": "https://doi.org/10.1016/j.addr.2021.04.025"
-      },
-      {
-       "title": "Semi-solid extrusion 3D printing in drug delivery and biomedicine: Personalised solutions for healthcare challenges",
-       "year": 2021,
-       "venue": "Journal of Controlled Release",
-       "link": "https://doi.org/10.1016/j.jconrel.2021.02.027"
-      },
-      {
-       "title": "Inkjet Printing of Pharmaceuticals",
-       "year": 2023,
-       "venue": "Advanced Materials",
-       "link": "https://doi.org/10.1002/adma.202309164"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University College London"
-    },
-    {
-     "name": "Magnus Unemo",
-     "openalex": "https://openalex.org/A5069892567",
-     "orcid": "https://orcid.org/0000-0003-1710-2081",
-     "score": 8.5,
-     "n": 7,
-     "papers": [
-      {
-       "title": "Antimicrobial resistance in Neisseria gonorrhoeae and co‐infections (Vienna, Austria; 2015–2024)",
-       "year": 2026,
-       "venue": "Journal of the European Academy of Dermatology and Venereology",
-       "link": "https://doi.org/10.1111/jdv.70316"
-      },
-      {
-       "title": "Antimicrobial resistance in Neisseria gonorrhoeae in nine sentinel countries within the World Health Organization Enhanced Gonococcal Antimicrobial Surveillance Programme (EGASP), 2023: a retrospective observational study",
-       "year": 2025,
-       "venue": "The Lancet Regional Health - Western Pacific",
-       "link": "https://doi.org/10.1016/j.lanwpc.2025.101663"
-      },
-      {
-       "title": "Antimicrobial treatment and resistance in sexually transmitted bacterial infections",
-       "year": 2024,
-       "venue": "Nature Reviews Microbiology",
-       "link": "https://doi.org/10.1038/s41579-024-01023-3"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University College London"
-    },
-    {
-     "name": "Álvaro Goyanes",
-     "openalex": "https://openalex.org/A5031888549",
-     "orcid": "https://orcid.org/0000-0002-3378-6797",
-     "score": 8.1,
-     "n": 4,
-     "papers": [
-      {
-       "title": "Advances in powder bed fusion 3D printing in drug delivery and healthcare",
-       "year": 2021,
-       "venue": "Advanced Drug Delivery Reviews",
-       "link": "https://doi.org/10.1016/j.addr.2021.04.025"
-      },
-      {
-       "title": "Semi-solid extrusion 3D printing in drug delivery and biomedicine: Personalised solutions for healthcare challenges",
-       "year": 2021,
-       "venue": "Journal of Controlled Release",
-       "link": "https://doi.org/10.1016/j.jconrel.2021.02.027"
-      },
-      {
-       "title": "Inkjet Printing of Pharmaceuticals",
-       "year": 2023,
-       "venue": "Advanced Materials",
-       "link": "https://doi.org/10.1002/adma.202309164"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University College London"
-    },
-    {
-     "name": "Robert S. Heyderman",
-     "openalex": "https://openalex.org/A5034013271",
-     "orcid": "https://orcid.org/0000-0003-4573-449X",
-     "score": 6.7,
-     "n": 6,
-     "papers": [
-      {
-       "title": "Profiling the gut resistome to unlock antimicrobial resistance biology and inform clinical risk",
-       "year": 2026,
-       "venue": "Nature Communications",
-       "link": "https://doi.org/10.1038/s41467-026-75659-5"
-      },
-      {
-       "title": "Urine bioassay optimisation to assess the association between antimicrobial exposure, pneumococcal carriage and antimicrobial resistance among hospitalised children in Malawi",
-       "year": 2025,
-       "venue": "BMC Infectious Diseases",
-       "link": "https://doi.org/10.1186/s12879-025-11871-w"
-      },
-      {
-       "title": "Pathogen diversity and antimicrobial resistance transmission of Salmonella enterica serovars Typhi and Paratyphi A in Bangladesh, Nepal, and Malawi: a genomic epidemiological study",
-       "year": 2024,
-       "venue": "The Lancet Microbe",
-       "link": "https://doi.org/10.1016/s2666-5247(24)00047-8"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University College London"
-    }
-   ],
-   "reading": [
-    {
-     "title": "Characterisation of polymeric nanoparticles for drug delivery",
-     "authors": "Thomas G. Floyd et al.",
-     "year": 2025,
-     "link": "https://doi.org/10.1039/d5nr00071h",
-     "venue": "Nanoscale",
-     "level": "start",
-     "why": "Open-access review written at this university: shows how people here think about the field."
-    },
-    {
-     "title": "Technologies and Formulation Design of Polysaccharide-Based Hydrogels for Drug Delivery",
-     "authors": "Giulia Auriemma et al.",
-     "year": 2020,
-     "link": "https://doi.org/10.3390/molecules25143156",
-     "venue": "Molecules",
-     "level": "start",
-     "why": "Well-cited open-access review: a readable overview of the topic before you write to anyone."
-    }
-   ],
-   "scanned": 100,
-   "checked": "2026-12-01"
-  },
   "scout-ucl-amr-cdt-2027": {
    "institutions": [
     "University College London"
@@ -199,8 +17,8 @@
      "name": "Magnus Unemo",
      "openalex": "https://openalex.org/A5069892567",
      "orcid": "https://orcid.org/0000-0003-1710-2081",
-     "score": 20.5,
-     "n": 18,
+     "score": 19.8,
+     "n": 17,
      "papers": [
       {
        "title": "Antimicrobial resistance in Neisseria gonorrhoeae and co‐infections (Vienna, Austria; 2015–2024)",
@@ -362,7 +180,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-swbio-dtp-2027": {
    "institutions": [],
@@ -392,7 +210,7 @@
     }
    ],
    "scanned": 0,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -440,7 +258,7 @@
      "name": "Khuloud T. Al‐Jamal",
      "openalex": "https://openalex.org/A5026580896",
      "orcid": "https://orcid.org/0000-0001-5165-2699",
-     "score": 7.4,
+     "score": 7.3,
      "n": 3,
      "papers": [
       {
@@ -556,7 +374,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-nottingham-bbsrc-dtp-2027": {
    "institutions": [
@@ -739,7 +557,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -917,7 +735,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-bham-oral-biologics-microdevice": {
    "institutions": [
@@ -1093,7 +911,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -1251,11 +1069,11 @@
    ],
    "reading": [
     {
-     "title": "Let’s talk about sex: Differences in drug therapy in males and females",
-     "authors": "Christine M. Madla et al.",
-     "year": 2021,
-     "link": "https://doi.org/10.1016/j.addr.2021.05.014",
-     "venue": "Advanced Drug Delivery Reviews",
+     "title": "Nanofibres in Drug Delivery Applications",
+     "authors": "Samia Farhaj et al.",
+     "year": 2023,
+     "link": "https://doi.org/10.3390/fib11020021",
+     "venue": "Fibers",
      "level": "start",
      "why": "Open-access review written at this university: shows how people here think about the field."
     },
@@ -1270,7 +1088,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-bbsrc-nwdp-2027": {
    "institutions": [
@@ -1313,7 +1131,7 @@
      "name": "Tom O. McDonald",
      "openalex": "https://openalex.org/A5045044657",
      "orcid": "https://orcid.org/0000-0002-9273-9173",
-     "score": 9.4,
+     "score": 9.5,
      "n": 4,
      "papers": [
       {
@@ -1441,7 +1259,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-cambridge-bbsrc-dtp-2027": {
    "institutions": [
@@ -1618,7 +1436,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-manchester-ipp-2027": {
    "institutions": [
@@ -1795,7 +1613,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-bath-amr-simulation": {
    "institutions": [],
@@ -1825,7 +1643,7 @@
     }
    ],
    "scanned": 0,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1842,8 +1660,8 @@
      "name": "Ali Nokhodchi",
      "openalex": "https://openalex.org/A5023571572",
      "orcid": "https://orcid.org/0000-0002-3244-2482",
-     "score": 39.4,
-     "n": 24,
+     "score": 41.0,
+     "n": 25,
      "papers": [
       {
        "title": "Could New Drug Delivery Systems Affect the Pharmaceutical Effect of Calendula?",
@@ -1929,7 +1747,7 @@
      "name": "Aimee Kaye Murray",
      "openalex": "https://openalex.org/A5058606539",
      "orcid": "https://orcid.org/0000-0002-1388-754X",
-     "score": 17.8,
+     "score": 17.7,
      "n": 15,
      "papers": [
       {
@@ -2005,7 +1823,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2111,7 +1929,7 @@
      "name": "Dov  Joseph Stekel",
      "openalex": "https://openalex.org/A5069506221",
      "orcid": "https://orcid.org/0000-0002-2492-8079",
-     "score": 8.3,
+     "score": 8.4,
      "n": 8,
      "papers": [
       {
@@ -2187,7 +2005,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "r7fc83e53cb75": {
    "institutions": [
@@ -2206,7 +2024,7 @@
      "name": "Barbara Kasprzyk‐Hordern",
      "openalex": "https://openalex.org/A5034486320",
      "orcid": "https://orcid.org/0000-0002-6809-2875",
-     "score": 25.1,
+     "score": 25.0,
      "n": 21,
      "papers": [
       {
@@ -2369,7 +2187,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "r9b397dc7918b": {
    "institutions": [
@@ -2388,7 +2206,7 @@
      "name": "Barbara Kasprzyk‐Hordern",
      "openalex": "https://openalex.org/A5034486320",
      "orcid": "https://orcid.org/0000-0002-6809-2875",
-     "score": 25.1,
+     "score": 25.0,
      "n": 21,
      "papers": [
       {
@@ -2551,7 +2369,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2722,7 +2540,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   }
  },
  "universities": {
@@ -5056,8 +4874,8 @@
   }
  },
  "report": {
-  "phds": 17,
-  "calls": 91,
+  "phds": 16,
+  "calls": 61,
   "failed": 0
  }
 }
