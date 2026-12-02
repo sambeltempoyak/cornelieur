@@ -26,7 +26,7 @@ js/                   the app: app.js (pages, settings), radar.js (adverts), ana
                       files.js + classify.js + pdf2md.js (My files), reader.js + md.js (phone reader), drive.js (Drive client),
                       learn.js + lessons.js + coderunner.js (Learn), read.js (Read), jokes.js,
                       stall.js (the flower stall on Today: 3D with three.js, or the flat painting)
-assets/stall/         her watercolour stall: stall-lite.glb (low-poly 3D, ~6k triangles, 200 KB),
+assets/stall/         her watercolour stall: stall-lite.glb (low-poly 3D, ~7k triangles, 250 KB; pots and flowers on the front only),
                       stall-poster.webp (the same view as a picture, shown first and on slow phones), stall-pots.webp (pot thumbnails)
 assets/logo/          the stall logo cut from her painting (sidebar, favicon, phone home-screen icon)
 config/sources.json   the feeds the robot reads and its relevance keywords

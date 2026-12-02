@@ -1,11 +1,11 @@
 // stall.js — Ocha's watercolour flower stall as the Today stage.
 // 3D (three.js, loaded lazily) or 2D (a still of the same model), with the same tags, taps and focus in both.
 // The model is the low-poly build of her v3.1 stall (assets/stall/stall-lite.glb, ~12k triangles, one WebP atlas):
-// front as painted, back = the front mirrored at the ridge, gable sides. A soft wind runs in the vertex shader
+// front as painted; the back keeps the mirrored crate, frame and awning but no pots or flowers (cleaner from behind). A soft wind runs in the vertex shader
 // (flowers bend from the pot rim, the valance flaps) at 30 fps while the stall is on screen; 60 fps while she touches it.
 
 const ASSET = 'assets/stall/';
-const GLB = new URL('../assets/stall/stall-lite.glb?v=3', import.meta.url).href;
+const GLB = new URL('../assets/stall/stall-lite.glb?v=4', import.meta.url).href;
 export const POSTER = ASSET + 'stall-poster.webp?v=3';
 const PREF_KEY = 'cornelieur.stall';          // 'auto' | '3d' | '2d'
 const SLOW_KEY = 'cornelieur.stall.slow';     // set when this device struggled with 3D
@@ -24,9 +24,8 @@ export const SLOTS = [
   { id: 'relief',k: 5, flower: 'Hydrangea',       lo: [0.52, 0.256, -0.503],   hi: [0.891, 0.821, -0.103], x: 0.687 },
   { id: 'week',  k: 0, flower: 'The awning',      lo: [-0.954, 1.0, -1.166],   hi: [0.941, 1.898, -0.489], x: 0 },
 ];
-const ZM = -0.827;                                      // ridge: the back half is the front mirrored here
-const mirrorBox = s => ({ ...s, lo: [s.lo[0], s.lo[1], 2 * ZM - s.hi[2]], hi: [s.hi[0], s.hi[1], 2 * ZM - s.lo[2]], back: true });
-const HIT = SLOTS.concat(SLOTS.filter(s => s.k).map(mirrorBox));   // tap targets, front and back
+const ZM = -0.827;                                      // ridge: the back structure is the front mirrored here
+const HIT = SLOTS;                                      // tap targets: front pots and the awning (the back has no pots)
 const slotById = id => SLOTS.find(s => s.id === id);
 const TAG_Y = 0.128;                                   // tags hang on the crate front (y 0…0.256, z 0)
 
@@ -168,7 +167,6 @@ class Stall {
   _hit(px, py) {
     let best = null, bd = 1e9;
     for (const s of HIT) {
-      if (s.back && Math.abs(this.cam.yaw) < 0.5) continue;       // the back pots only count when she has walked round
       const r = this._rect(s);
       const pad = s.k ? 4 : 0;
       if (px < r.x0 - pad || px > r.x1 + pad || py < r.y0 - pad || py > r.y1 + pad) continue;
