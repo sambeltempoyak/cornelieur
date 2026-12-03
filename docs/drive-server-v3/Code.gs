@@ -11,7 +11,8 @@
  *     Homepage URL: https://sambeltempoyak.github.io/cornelieur/
  *     Authorization callback URL: this script's Web app URL (ends in /exec).
  *  2. Copy the Client ID, generate a Client secret.
- *  3. Here: Project Settings (⚙) → Script properties → add GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET.
+ *  3. Here: Project Settings (⚙) → Script properties → add GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET and WEB_APP_URL
+ *     (WEB_APP_URL = the exact /exec URL that Cornelieur Settings uses; the OAuth callback URL must be the same).
  *     (They live only in Script properties, never in this file or the repo.)
  *  4. Deploy → Manage deployments → ✏ → Version: New version → Deploy. The URL stays the same.
  */
@@ -75,6 +76,9 @@ function whoIs_(req) {
   return null;
 }
 function props_() { return PropertiesService.getScriptProperties(); }
+/* This script's public address. ScriptApp.getService().getUrl() can return the editor's head-deployment address,
+   which shows "Sorry, unable to open the file" after GitHub. So the exact /exec URL is set in Script properties as WEB_APP_URL. */
+function selfUrl_() { return String(props_().getProperty('WEB_APP_URL') || ScriptApp.getService().getUrl()).trim(); }
 function hash_(s) {
   return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s))
     .map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
@@ -87,7 +91,7 @@ function login_() {
   var state = Utilities.getUuid();
   CacheService.getScriptCache().put('st_' + state, '1', 600);          // valid for 10 minutes, once
   var url = 'https://github.com/login/oauth/authorize?client_id=' + encodeURIComponent(id) +
-    '&redirect_uri=' + encodeURIComponent(ScriptApp.getService().getUrl()) +
+    '&redirect_uri=' + encodeURIComponent(selfUrl_()) +
     '&scope=read:user&allow_signup=false&state=' + encodeURIComponent(state);
   return page_('Continue to GitHub to sign in to Cornelieur.', url, false, 'Continue with GitHub');
 }
@@ -98,7 +102,7 @@ function callback_(p) {
   var P = props_();
   var res = UrlFetchApp.fetch('https://github.com/login/oauth/access_token', {
     method: 'post', muteHttpExceptions: true, headers: { Accept: 'application/json' },
-    payload: { client_id: P.getProperty('GITHUB_CLIENT_ID'), client_secret: P.getProperty('GITHUB_CLIENT_SECRET'), code: p.code, redirect_uri: ScriptApp.getService().getUrl() }
+    payload: { client_id: P.getProperty('GITHUB_CLIENT_ID'), client_secret: P.getProperty('GITHUB_CLIENT_SECRET'), code: p.code, redirect_uri: selfUrl_() }
   });
   var tok = {}; try { tok = JSON.parse(res.getContentText()); } catch (e) {}
   if (!tok.access_token) return page_('GitHub did not confirm the sign-in. Please try again.', APP_URL + '#/settings');
@@ -112,7 +116,7 @@ function callback_(p) {
   pruneSessions_();
   var session = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');   // 64 hex characters
   P.setProperty('sess_' + hash_(session), JSON.stringify({ login: login, exp: Date.now() + SESSION_DAYS * 864e5 }));   // only the hash is stored
-  var url64 = Utilities.base64EncodeWebSafe(ScriptApp.getService().getUrl()).replace(/=+$/, '');
+  var url64 = Utilities.base64EncodeWebSafe(selfUrl_()).replace(/=+$/, '');
   return page_('Signed in as @' + login + '.', APP_URL + '#/signedin/' + session + '/' + encodeURIComponent(login) + '/' + url64, true, 'Back to Cornelieur');
 }
 function pruneSessions_() {

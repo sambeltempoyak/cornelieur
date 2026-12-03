@@ -21,6 +21,7 @@
 3. **Add the two keys to the script.** In Apps Script: ⚙ **Project Settings → Script properties → Add script property**:
    - `GITHUB_CLIENT_ID` = the Client ID
    - `GITHUB_CLIENT_SECRET` = the secret
+   - `WEB_APP_URL` = the exact `/exec` URL that Cornelieur → Settings → Google Drive already uses (copy it from there). The OAuth App's callback URL must be this same URL, character for character.
 4. **Replace the code.** Open `Code.gs` in the script, select all, and paste the whole of `docs/drive-server-v3/Code.gs` from this repo. Put your `ROOT_ID` and `PASSCODE` lines back. Check `GITHUB_ALLOWED` (`cornelieur` is Ocha, `sambeltempoyak` is you). Save.
 5. **Authorise.** Choose `authorizeOnce` in the toolbar → **Run** → allow. It may ask for the new "external requests" permission.
 6. **Deploy a new version.** Deploy → **Manage deployments** → ✏ → Version: **New version** → Deploy. The URL stays the same.
@@ -31,7 +32,8 @@
 | What you see | Fix |
 |---|---|
 | No GitHub button | The script properties are missing or misspelt, or the new version wasn't deployed. |
-| GitHub says "redirect_uri mismatch" | The OAuth App's callback URL must be exactly the `/exec` URL. |
+| GitHub says "redirect_uri mismatch" | The OAuth App's callback URL must be exactly the same as `WEB_APP_URL`. |
+| Google says "Sorry, unable to open the file at this time" ("Maaf, saat ini tidak dapat membuka file") after GitHub | `WEB_APP_URL` is missing or wrong. Set it to the URL from Cornelieur Settings, make the OAuth callback the same, deploy a new version. |
 | "This GitHub account is not allowed" | Add the username to `GITHUB_ALLOWED` and deploy a new version. |
 | "Signed out" on a device | Its session expired or was signed out: press Sign in with GitHub again. |
 | Anything else | Paste the previous code back and deploy a new version. The passcode still works throughout. |

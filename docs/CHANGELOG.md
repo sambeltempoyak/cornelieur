@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-03 · Drive server v3: fixed address after GitHub sign-in
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak got "Maaf, saat ini tidak dapat membuka file" when coming back from GitHub.
+- **What changed:** the v3 script no longer guesses its own address (`ScriptApp.getService().getUrl()` can return the head-deployment URL, which doesn't open). It reads a new Script property `WEB_APP_URL` instead. Setup README updated. No app change; nothing live until Ejak redeploys.
+- **Files:** `docs/drive-server-v3/Code.gs`, `docs/drive-server-v3/README.md`, `docs/CHANGELOG.md`
+- **Revert to:** 5c8eaee
+- **If it breaks:** in Apps Script, Manage deployments → pick the previous version; the passcode keeps working.
+- **Needs Ejak:** add Script property `WEB_APP_URL` (the /exec URL from Cornelieur Settings), set the GitHub OAuth callback to the same URL, paste the new Code.gs (keep ROOT_ID and PASSCODE), deploy a new version.
+
 ### 2026-12-03 · Sign in with GitHub (app side), calmer Files icon, fuller Library
 - **Who:** Ocha (via Claude)
 - **Asked for:** a safer Drive login than the shared passcode, using GitHub; a Files icon that matches the others; every file of hers mapped in the Library.
