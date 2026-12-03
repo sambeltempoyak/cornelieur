@@ -21,6 +21,19 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-03 · Progress opens on a calm "Ongoing" index
+- **Who:** Ocha (via Claude)
+- **Asked for:** the full Progress page felt overwhelming; open on just the applications in progress, with the overall picture one tap away.
+- **What changed:**
+  - Progress now has two tabs: **Ongoing** (default, `#/progress`) and **Overall progress** (`#/progress/all`, the previous page, unchanged).
+  - Ongoing shows one index card per live application: title, organisation, deadline with days left, which files are ready (e.g. "5 of 8"), a soft progress bar, and an encouraging line ("Come on, you can do it: 9 steps left. Next: …"). Tapping opens the same detail with files and to-do list.
+  - Finished, ghosted, closed and past-deadline applications only appear under Overall progress.
+  - Version v2.7.
+- **Files:** `js/progress.js`, `js/app.js`, `css/style.css`, `docs/CHANGELOG.md`
+- **Revert to:** f1c5c03
+- **If it breaks:** open Progress; if the Ongoing tab is blank or errors, revert this commit. Nothing about saved progress changed.
+- **Needs Ejak:** nothing
+
 ### 2026-12-03 · Her profile corrected; the robot looks wider and smarter
 - **Who:** Ocha (via Claude)
 - **Asked for:** fix anything wrong about her profile, and improve the robot so it finds better, more suitable opportunities.

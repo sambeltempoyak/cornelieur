@@ -2,7 +2,7 @@
 // Data = Ocha's tracker (S().tracker, synced to Drive) merged with Claude's snapshot in Drive "04 Library/4 Progress".
 // Claude and the daily check add events (CV made, statement written, submitted, reply...); the page works out
 // which applications are waiting, quiet or likely ghosted. New tracker fields are optional and additive.
-import { S, save, esc, $, $$, fmtDate, today, uid, daysBetween, toast, modal } from './util.js';
+import { S, save, esc, $, $$, fmtDate, today, uid, daysBetween, daysLeft, toast, modal } from './util.js';
 import { connected, getText } from './drive.js';
 import { loadLibrary } from './library.js';
 import { renderMd } from './md.js';
@@ -71,21 +71,53 @@ export function statusOf(x) {
 }
 
 /* ---------- page ---------- */
-export async function renderProgress(el) {
-  el.innerHTML = `<div class="eyebrow">Progress</div><h1>Every application, at a glance</h1>
-    <p class="lede">What you've prepared, what you've sent, and who answered. Claude adds steps for you while you work, and checks your email for replies once a day.</p>
-    <div id="pgSync" class="muted" style="font-size:13px;margin:-8px 0 14px">${connected() ? 'Checking Drive for updates from Claude…' : 'Drive is not connected on this device, so this shows only what is saved here. <a href="#/settings">Connect Drive</a>.'}</div>
+export async function renderProgress(el, sub = []) {
+  const all = sub[0] === 'all', paint = all ? draw : drawOngoing;
+  el.innerHTML = `<div class="eyebrow">Progress</div><h1>${all ? 'Every application, at a glance' : 'What you are working on'}</h1>
+    <nav class="tabs"><a href="#/progress" class="${all ? '' : 'on'}">Ongoing</a><a href="#/progress/all" class="${all ? 'on' : ''}">Overall progress</a></nav>
+    <div id="pgSync" class="muted" style="font-size:13px;margin:0 0 14px">${connected() ? 'Checking Drive for updates from Claude…' : 'Drive is not connected on this device, so this shows only what is saved here. <a href="#/settings">Connect Drive</a>.'}</div>
     <div id="pgBody"></div>`;
-  draw($('#pgBody', el));
+  paint($('#pgBody', el));
   if (connected()) {
     try {
       const L = await loadLibrary(true);
       DOCS = Object.fromEntries(((L.index && L.index.documents) || []).map(d => [d.id, d]));
       const n = mergeSnapshot(L.progress);
       $('#pgSync', el).textContent = L.progress ? `Up to date with Claude's notes from ${fmtDate(L.progress.updated)}${n ? ` · ${n} new update${n === 1 ? '' : 's'} added` : ''}.` : 'No notes from Claude yet.';
-      draw($('#pgBody', el));
+      paint($('#pgBody', el));
     } catch (e) { $('#pgSync', el).textContent = 'Could not reach Drive just now: showing what is saved on this device.'; }
   }
+}
+
+/* ---------- Ongoing: a calm index of what is still in your hands ---------- */
+const isOngoing = ({ x, s }) => {
+  if (x.stage === 'Outcome' || x.result || ['ghosted', 'closed', 'offer', 'rejected'].includes(s.key)) return false;
+  if (s.key === 'preparing' && x.deadline && daysLeft(x.deadline) < 0) return false;   // its deadline has passed
+  return true;
+};
+function cheer(left, next) {
+  if (!left) return 'Everything on your list is done. Well done, really. 🌷';
+  const n = left === 1 ? 'just one step' : left <= 3 ? `only ${left} small steps` : `${left} steps`;
+  const lines = [`Come on, you can do it: ${n} left.`, `You're closer than it feels: ${n} to go.`, `One at a time, Ocha: ${n} left.`];
+  return lines[left % lines.length] + (next ? ` Next: ${next.text.charAt(0).toLowerCase() + next.text.slice(1)}.` : '');
+}
+function drawOngoing(el) {
+  const T = S().tracker.map(x => ({ x, s: statusOf(x) })).filter(isOngoing)
+    .sort((a, b) => (a.x.deadline || '9').localeCompare(b.x.deadline || '9'));
+  if (!T.length) { el.innerHTML = `<div class="empty">Nothing in progress right now. Pick one from the <a href="#/radar">radar</a>, or ask Claude to start an application with you. Everything else is in <a href="#/progress/all">Overall progress</a>.</div>`; return; }
+  el.innerHTML = `<div class="pg-index">${T.map(({ x, s }) => {
+    const req = x.required || [], ready = req.filter(r => r.status === 'ready' || r.status === 'sent');
+    const files = req.length ? ready.map(r => r.short || r.label) : (x.docs || []).map(id => (DOCS[id] || {}).title || '').filter(Boolean);
+    const left = todoLeft(x), dl = x.deadline ? daysLeft(x.deadline) : null;
+    return `<button type="button" class="pg-ix" data-pg="${x.id}">
+      <div class="row between"><span class="chip">${x.type === 'phd' ? '🎓 PhD' : x.type === 'programme' ? '🏛 Programme' : '💼 Job'}</span>
+        ${dl != null ? `<span class="chip ${dl <= 14 ? 'warn' : 'water'}">⏳ ${fmtDate(x.deadline)} · ${dl === 0 ? 'today' : dl + ' days'}</span>` : `<span class="chip">${esc(s.label)}</span>`}</div>
+      <b>${esc(x.title)}</b><small class="muted">${esc(x.org)}</small>
+      ${files.length ? `<div class="pg-files"><small>Ready${req.length ? ` · ${ready.length} of ${req.length}` : ''}</small>${files.map(f => `<span>✓ ${esc(f)}</span>`).join('')}</div>` : ''}
+      ${x.todo && x.todo.length ? `<div class="pg-meter" aria-label="${x.todo.length - left.length} of ${x.todo.length} steps done"><i style="width:${(x.todo.length - left.length) / x.todo.length * 100}%"></i></div>` : ''}
+      <p class="pg-cheer">${esc(cheer(x.todo && x.todo.length ? left.length : 0, left[0]))}</p></button>`; }).join('')}</div>
+    <p class="muted" style="font-size:13px;margin-top:14px">Tap a card for its files and to-do list. Sent, quiet and finished applications are in <a href="#/progress/all">Overall progress</a>.</p>`;
+  $$('[data-pg]', el).forEach(b => b.onclick = () => openApp(b.dataset.pg, () => drawOngoing(el)));
 }
 
 function draw(el) {

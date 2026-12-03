@@ -718,3 +718,16 @@ html[data-theme=dark] .lib-legend{color:var(--ink)}
 .pg-doc{font-size:15px;line-height:1.6}
 @media (max-width:520px){.pg-item{grid-template-columns:minmax(0,1fr) auto}.pg-item .chip{grid-row:2;justify-self:start}}
 html[data-theme=dark] .pg-next{background:#223033}
+
+/* Progress → Ongoing: calm index cards (v2.7) */
+.pg-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pg-ix{display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);color:var(--ink)}
+.pg-ix:hover{border-color:var(--indigo)}
+.pg-ix>b{font-family:var(--serif);color:var(--forest);font-size:18px;line-height:1.3;margin-top:6px}
+.pg-files{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--good);margin-top:6px}
+.pg-files small{flex-basis:100%;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pg-meter{height:8px;border-radius:99px;background:var(--paper);overflow:hidden;margin-top:8px}
+.pg-meter i{display:block;height:100%;background:var(--g-main);border-radius:99px;min-width:4px}
+.pg-cheer{margin:8px 0 0;padding:9px 12px;border-radius:12px;background:var(--water);color:var(--forest);font-size:14px}
+html[data-theme=dark] .pg-cheer{background:#223033}
+html[data-theme=dark] .pg-meter{background:#223033}

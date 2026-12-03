@@ -51,7 +51,7 @@ function route() {
       case 'read': renderRead(app, sub); break;
       case 'files': renderLibrary(app, ['upload', ...sub]); break;   // My files now lives inside Library
       case 'library': renderLibrary(app, sub); break;
-      case 'progress': renderProgress(app); break;
+      case 'progress': renderProgress(app, sub); break;
       case 'connect': connectLink(sub[0]); break;
       case 'signedin': signedIn(sub); break;
       case 'settings': renderSettings(app); break;
@@ -350,7 +350,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.6 · 3 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.7 · 3 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
