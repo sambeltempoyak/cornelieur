@@ -58,6 +58,11 @@ The root is your folder "Cornelieur server" (the folder id is in the Apps Script
 │   └── Other/
 ├── 03 Papers/
 │   └── <topic>/                      e.g. "Drug delivery & formulation", "Antimicrobial & microbiology", "General"
+├── 04 Library/                       written by Claude, read by the Library and Progress pages:
+│   ├── library-index <stamp>.json    catalogue of her documents (newest file wins)
+│   ├── 1 Voice/  2 Experience/       her writing-voice profile, experience ledger, story bank
+│   ├── 3 Documents/                  application material, one folder per application
+│   └── 4 Progress/                   progress <stamp>.json: applications + events (CV made, submitted, reply…)
 └── 99 System/
     ├── files-index.json              the list of everything filed (what the My files tab shows)
     └── progress.json                 her progress, so phone and laptop agree
@@ -147,6 +152,12 @@ If a patch changes `apps-script/Code.gs`: open your script, replace everything w
 | Lessons' R/Python will not start | Browser blocked the big download, or weak signal | Try Chrome/Edge on wi-fi; the first start takes a minute |
 
 ---
+
+## 6a. Library and Progress (Dec 2026)
+- **Library** shows what Claude keeps in Drive `04 Library`: every document she has written (with who wrote it: her, her + AI, AI, someone else), her writing voice, her experience facts and stories. Claude uses it to write applications in her own voice.
+- **Progress** shows every application: what is prepared, what was sent, and who answered. Claude adds steps from her chats and from a daily email check. The page works out "gone quiet" and "likely ghosted" by itself.
+- Both use the existing Drive actions (list/get). **No Apps Script change is needed.** Claude can only *add* files there, so each update is a new dated snapshot and the app reads the newest.
+- Her own changes in Progress are saved in her tracker (`99 System/progress.json`), which Claude reads.
 
 ## 6b. The flower stall on Today
 - Each pot is one part of the day: orange blossoms = fresh picks (radar), red tulips = applications (tracker), the succulent = Learn,

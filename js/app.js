@@ -4,6 +4,8 @@ import { renderLearn, renderLesson, nextLesson, renderSetup, reviewCount } from 
 import { renderRead, paperOfDay } from './read.js';
 import { jokeOfDay, randomJoke } from './jokes.js';
 import { renderFiles } from './files.js';
+import { renderLibrary } from './library.js';
+import { renderProgress } from './progress.js';
 import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState } from './drive.js';
 import { VERDICT } from './analyze.js';
 import { getStall, SLOTS, stallMode, setStallPref, POSTER } from './stall.js';
@@ -48,6 +50,8 @@ function route() {
       case 'setup': renderSetup(app, sub[0]); break;
       case 'read': renderRead(app, sub); break;
       case 'files': renderFiles(app, sub); break;
+      case 'library': renderLibrary(app, sub); break;
+      case 'progress': renderProgress(app); break;
       case 'connect': connectLink(sub[0]); break;
       case 'settings': renderSettings(app); break;
       default: renderHome(app);
@@ -132,7 +136,7 @@ function slotBody(id, H) {
     case 'apply':
       return (H.steps.length ? `<div>${H.steps.map(st => `<div class="check"><span class="pill-n">${st.days == null ? '•' : st.days < 0 ? '!' : st.days}</span><div><b class="sc-strong">${esc(st.step)}</b><br><small>${esc(st.title)}${st.deadline ? ' · deadline ' + fmtDate(st.deadline) : ''}</small></div></div>`).join('')}</div>`
         : `<p class="muted">Nothing tracked yet. Save an opportunity from the radar and Cornelieur breaks it into small steps, like bulbs waiting for spring.</p>`) +
-        `<div class="row sc-acts"><a class="btn" href="#/radar/tracker">Open the tracker</a>${H.steps.length ? '' : '<a class="btn soft" href="#/radar">Find one to save</a>'}</div>`;
+        `<div class="row sc-acts"><a class="btn" href="#/progress">See my progress</a><a class="btn ghost" href="#/radar/tracker">Tracker</a>${H.steps.length ? '' : '<a class="btn soft" href="#/radar">Find one to save</a>'}</div>`;
     case 'learn':
       return H.nl ? `<h3 class="sc-h">${esc(H.nl.lesson.title)}</h3><p class="muted">${esc(H.nl.unit.title)}${H.nl.lesson.blurb ? ' — ' + esc(H.nl.lesson.blurb) : ''}</p>
         <div class="row sc-acts"><a class="btn" href="#/lesson/${H.nl.lesson.id}">${H.nl.started ? 'Continue' : 'Start'} lesson →</a>${H.rc ? `<a class="btn soft" href="#/lesson/review">Review ${H.rc} missed</a>` : ''}</div>
@@ -331,7 +335,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.1 · 27 Nov 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.2 · 3 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
