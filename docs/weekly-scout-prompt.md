@@ -75,6 +75,13 @@ C2. RESEARCH EACH PhD (supervisors, their papers, what to read). Do this for eve
      You do not need to write Markdown files.
 D. If the profile or search angles clearly need to change (new qualification, goal, university list, new feed worth adding), propose it in your report.
    Only edit config/ocha-profile.md or config/sources.json if Ejak asked for that in this run's instructions; otherwise leave them untouched.
+D2. People-robot check (automatic, every run). Check that scripts/update_people.py can place every open radar and robot item at a
+   university (its name pattern plus config/people.json "aliases"), and look for open PhDs in data/people.json with no institutions or 0 people.
+   Edit config/people.json only when necessary: add an alias when an item's university is not found or is wrong; add a university to
+   "universities" when an open scholarship or job is tied to one that is missing, or a strong pharmacy school keeps coming up.
+   Track automatic additions in "_auto" {"name": "date added"}; remove them after 8 weeks with no open item there; never remove the
+   original list; keep at most 30 universities; never change topics or core_topics automatically (propose those).
+   Commit config/people.json on its own ("People-robot check YYYY-MM-DD: ...") only if it changed.
 E. Validate the JSON (e.g. python -m json.tool). Commit only data/agent-radar.json (and any file Ejak explicitly asked you to change).
    Message: "Weekly scout YYYY-MM-DD: N items, M PhDs researched". git pull --rebase first, then push to main.
    Never commit secrets, Drive URLs or passcodes. Never touch .github/, js/ or css/.
