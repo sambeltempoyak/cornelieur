@@ -21,6 +21,20 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-03 · Progress: application pack, in-app reading and a to-do list
+- **Who:** Ocha (via Claude)
+- **Asked for:** pick a PhD from the radar, draft every file it needs in her voice, and show the drafts and what's left to do inside the app.
+- **What changed:**
+  - Progress cards can show the pieces a specific application needs (e.g. Supervisor, Lay summary, Proposal) instead of the fixed CV / Letter / Form / Sent row, plus "n to do · next: …".
+  - Tapping a card shows "Your application pack" (each piece with Draft ready / Needs you / Not started and a Read button) and "What's left to do" with tick boxes.
+  - Read opens Claude's draft inside the app (read from her Drive, nothing stored in the repo), with Back and "Open in Drive".
+  - New optional fields, all additive: snapshot `required`, `todo`; library document `path`; tracker `required`, `todo`, `todoDone` (her ticks, synced like the rest). Applications without them look exactly as before.
+  - Version v2.4.
+- **Files:** `js/progress.js`, `css/style.css`, `js/app.js`, `CLAUDE.md` (map), `docs/CHANGELOG.md`
+- **Revert to:** de54df0
+- **If it breaks:** open Progress and tap an application. If the page or detail fails, revert this commit; her tracker is untouched (the new fields are simply ignored by the old code).
+- **Needs Ejak:** nothing
+
 ### 2026-12-03 · Drive server v3: fixed address after GitHub sign-in
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak got "Maaf, saat ini tidak dapat membuka file" when coming back from GitHub.

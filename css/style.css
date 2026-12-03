@@ -703,3 +703,18 @@ html[data-theme=dark] .lib-legend{color:var(--ink)}
 .from-claude em{margin-left:auto;font-style:normal;color:var(--indigo);font-weight:600;white-space:nowrap}
 .fc-dot{color:var(--indigo)}
 .lib-doc.dup{opacity:.6}
+
+/* Progress: application pack, to-do list and in-app document reader (v2.4) */
+.pg-next{font-size:13px;margin:6px 0 0;padding:7px 10px;border-radius:10px;background:var(--water);color:var(--forest)}
+.pg-next small{color:var(--muted)}
+.pg-pack{display:grid;gap:0}
+.pg-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.pg-item b{display:block;color:var(--forest);font-size:14.5px}
+.pg-item small{display:block;font-size:12.5px;margin-top:2px}
+.pg-todo{display:grid;gap:2px}
+.pg-tick{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer}
+.pg-tick input{margin-top:3px;accent-color:var(--sage);width:18px;height:18px;flex:none}
+.pg-tick input:checked+span{text-decoration:line-through;color:var(--muted)}
+.pg-doc{font-size:15px;line-height:1.6}
+@media (max-width:520px){.pg-item{grid-template-columns:minmax(0,1fr) auto}.pg-item .chip{grid-row:2;justify-self:start}}
+html[data-theme=dark] .pg-next{background:#223033}

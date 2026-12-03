@@ -3,8 +3,9 @@
 // Claude and the daily check add events (CV made, statement written, submitted, reply...); the page works out
 // which applications are waiting, quiet or likely ghosted. New tracker fields are optional and additive.
 import { S, save, esc, $, $$, fmtDate, today, uid, daysBetween, toast, modal } from './util.js';
-import { connected } from './drive.js';
+import { connected, getText } from './drive.js';
 import { loadLibrary } from './library.js';
+import { renderMd } from './md.js';
 
 const STAGES = ['Saved', 'Preparing', 'Applied', 'Interview', 'Outcome'];
 const GHOST = { job: 35, phd: 56, programme: 70 };
@@ -16,6 +17,8 @@ const EV = {
 const RESULT = { offer: ['Offer', 'good'], rejected: ['Declined', 'bad'], closed: ['Closed by them', ''], withdrawn: ['Withdrawn', ''], ghosted: ['Ghosted', 'bad'] };
 const STEPS = [['cv', 'Tailor your CV'], ['cover', 'Write the cover letter or statement'], ['form', 'Fill in the application form'], ['submitted', 'Submit'], ['followup', 'Follow up if it goes quiet']];
 const has = (x, ...types) => (x.events || []).some(e => types.includes(e.type));
+const PACK = { ready: ['Draft ready', 'good'], needs: ['Needs you', 'warn'], sent: ['Sent', 'good'], todo: ['Not started', ''] };
+let DOCS = {};   // library documents by id (title, path, url), filled once Drive answers
 
 /* ---------- merge Claude's snapshot into the tracker ---------- */
 function mergeSnapshot(snap) {
@@ -41,6 +44,8 @@ function mergeSnapshot(snap) {
     if (c.result && !t.result) { t.result = c.result; changed++; }
     if (c.applied && !t.applied) t.applied = c.applied;
     t.docs = [...new Set([...(t.docs || []), ...(c.docs || [])])];
+    if (Array.isArray(c.required) && JSON.stringify(c.required) !== JSON.stringify(t.required || null)) { t.required = c.required; changed++; }
+    if (Array.isArray(c.todo) && JSON.stringify(c.todo) !== JSON.stringify(t.todo || null)) { t.todo = c.todo; changed++; }
     syncSteps(t);
   }
   if (changed) save();
@@ -75,9 +80,10 @@ export async function renderProgress(el) {
   if (connected()) {
     try {
       const L = await loadLibrary(true);
+      DOCS = Object.fromEntries(((L.index && L.index.documents) || []).map(d => [d.id, d]));
       const n = mergeSnapshot(L.progress);
       $('#pgSync', el).textContent = L.progress ? `Up to date with Claude's notes from ${fmtDate(L.progress.updated)}${n ? ` · ${n} new update${n === 1 ? '' : 's'} added` : ''}.` : 'No notes from Claude yet.';
-      if (n) draw($('#pgBody', el));
+      draw($('#pgBody', el));
     } catch (e) { $('#pgSync', el).textContent = 'Could not reach Drive just now: showing what is saved on this device.'; }
   }
 }
@@ -127,14 +133,31 @@ function draw(el) {
 const lastDate = x => ((x.events || []).map(e => e.date).sort().pop()) || x.added || '';
 
 function card(x, s) {
-  const ready = [['CV', has(x, 'cv')], ['Letter / statement', has(x, 'cover', 'statement')], ['Form', has(x, 'form')], ['Sent', !!(x.applied || has(x, 'submitted'))]];
+  const ready = x.required && x.required.length ? x.required.map(r => [r.short || r.label, r.status === 'ready' || r.status === 'sent'])
+    : [['CV', has(x, 'cv')], ['Letter / statement', has(x, 'cover', 'statement')], ['Form', has(x, 'form')], ['Sent', !!(x.applied || has(x, 'submitted'))]];
+  const left = todoLeft(x), next = left[0];
   const ev = (x.events || []).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return `<button type="button" class="pg-card" data-pg="${x.id}">
     <div class="row between"><span class="chip">${x.type === 'phd' ? '🎓 PhD' : x.type === 'programme' ? '🏛 Programme' : '💼 Job'}</span><span class="chip ${s.cls}">${s.label}${s.days != null && s.key !== 'replied' ? ` · ${s.days}d` : ''}</span></div>
     <b>${esc(x.title)}</b><small class="muted">${esc(x.org)}</small>
     <div class="pg-ready">${ready.map(([l, ok]) => `<span class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${l}</span>`).join('')}</div>
     ${ev.length ? `<ul class="pg-ev">${ev.map(e => `<li><span>${(EV[e.type] || EV.note)[1]}</span>${esc(e.label || (EV[e.type] || EV.note)[0])}<small> · ${fmtDate(e.date)}</small></li>`).join('')}</ul>` : ''}
+    ${next ? `<p class="pg-next"><b>${left.length} to do</b> · next: ${esc(next.text)}${next.due ? ` <small>by ${fmtDate(next.due)}</small>` : ''}</p>` : ''}
     ${x.notes && /^Claude asks:/.test(x.notes) ? `<p class="pg-ask">${esc(x.notes)}</p>` : ''}</button>`;
+}
+const todoLeft = x => (x.todo || []).filter(t => !(x.todoDone || {})[t.id]).sort((a, b) => (a.due || '9').localeCompare(b.due || '9'));
+
+/* ---------- read a drafted document inside the app ---------- */
+async function openDoc(docId, back) {
+  const d = DOCS[docId] || {};
+  const close = modal(`<div class="row between"><button class="btn sm ghost" data-back>‹ Back</button><button class="btn sm ghost" data-close>Close</button></div>
+    <h2>${esc(d.title || 'Document')}</h2><div class="row" style="margin:-4px 0 10px">${d.authorship === 'ai' ? '<span class="chip warn">Drafted by Claude · make it yours</span>' : ''}${d.url ? `<a class="btn sm ghost" href="${esc(d.url)}" target="_blank" rel="noopener">Open in Drive ↗</a>` : ''}</div>
+    <div class="lib-md pg-doc" id="pgDoc"><p class="muted">Opening…</p></div>`, m => { $('[data-back]', m).onclick = () => { close(); back && back(); }; });
+  const box = document.getElementById('pgDoc');
+  if (!d.path) { box.innerHTML = '<p class="muted">This one only opens in Drive.</p>'; return; }
+  if (!connected()) { box.innerHTML = '<p class="muted">Connect Drive on this device to read it here (<a href="#/settings">Settings</a>).</p>'; return; }
+  try { const t = await getText(d.path); box.innerHTML = t ? renderMd(t).html : '<p class="muted">Not found in Drive yet.</p>'; }
+  catch (e) { box.innerHTML = `<p class="muted">Couldn't open it just now: ${esc(e.message)}</p>`; }
 }
 
 function openApp(id, onChange) {
@@ -148,8 +171,21 @@ function openApp(id, onChange) {
       <button class="btn sm soft" data-a="submitted">📮 I submitted it</button><button class="btn sm soft" data-a="reply">💬 They replied</button>
       <button class="btn sm soft" data-a="interview">🎤 Interview</button><button class="btn sm soft" data-a="followup">↻ I followed up</button>
       <button class="btn sm soft" data-a="offer">🌷 Offer</button><button class="btn sm soft" data-a="rejected">🍂 Declined</button><button class="btn sm soft" data-a="ghosted">👻 Call it ghosted</button></div>
+    ${x.required && x.required.length ? `<h3 style="margin-top:18px">Your application pack</h3>
+      <div class="pg-pack">${x.required.map(r => { const p = PACK[r.status] || PACK.todo; return `<div class="pg-item">
+        <div><b>${esc(r.label)}</b>${r.note ? `<small class="muted">${esc(r.note)}</small>` : ''}</div>
+        <span class="chip ${p[1]}">${p[0]}</span>${r.doc ? `<button class="btn sm soft" data-doc="${esc(r.doc)}">Read</button>` : '<span></span>'}</div>`; }).join('')}</div>` : ''}
+    ${x.todo && x.todo.length ? `<h3 style="margin-top:18px">What's left to do <small class="muted" id="pgLeft">${todoLeft(x).length} of ${x.todo.length} left</small></h3>
+      <div class="pg-todo">${x.todo.map(t => `<label class="pg-tick"><input type="checkbox" data-todo="${esc(t.id)}"${(x.todoDone || {})[t.id] ? ' checked' : ''}>
+        <span>${esc(t.text)}${t.due ? ` <small class="muted">· by ${fmtDate(t.due)}</small>` : ''}</span></label>`).join('')}</div>` : ''}
     <h3 style="margin-top:18px">Timeline</h3>
     <ul class="pg-ev full">${x.events.slice().sort((a, b) => b.date.localeCompare(a.date)).map(e => `<li><span>${(EV[e.type] || EV.note)[1]}</span>${esc(e.label || (EV[e.type] || EV.note)[0])}<small> · ${fmtDate(e.date)} · ${esc(e.by || '')}</small></li>`).join('') || '<li class="muted">No steps recorded yet.</li>'}</ul>`, (m, close) => {
+    $$('[data-doc]', m).forEach(b => b.onclick = () => { close(); openDoc(b.dataset.doc, () => openApp(id, onChange)); });
+    $$('[data-todo]', m).forEach(b => b.onchange = () => {
+      x.todoDone = x.todoDone || {};
+      if (b.checked) x.todoDone[b.dataset.todo] = today(); else delete x.todoDone[b.dataset.todo];
+      save(); onChange(); const h = $('#pgLeft', m); if (h) h.textContent = `${todoLeft(x).length} of ${x.todo.length} left`;
+    });
     $$('[data-a]', m).forEach(b => b.onclick = () => {
       const a = b.dataset.a;
       if (a === 'submitted') add('submitted', 'Submitted', { stage: STAGES.indexOf(x.stage) < 2 ? 'Applied' : x.stage, applied: x.applied || $('#pgDate', m).value });
