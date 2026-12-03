@@ -1,13 +1,19 @@
 // Shared helpers: storage, escaping, toast, dates, modal
 const KEY = 'compass.v1';
 
+// Added Dec 2026 when her profile was corrected: health economics / market access direction and her topical-nanocarrier review.
+// Topped up once into saved profiles too (see load), without removing anything she typed.
+const KW_2026_12 = ['health economics', 'pharmacoeconomic', 'health technology assessment', 'market access', 'outcomes research',
+  'real-world evidence', 'health policy', 'cost-effectiveness', 'nanocarrier', 'nanoparticle', 'topical'];
+
 const DEFAULT_STATE = {
   profile: {
     name: 'Ocha',
     indonesian: true,
     keywords: ['pharmaceutics', 'pharmaceutical', 'pharmacy', 'pharmacology', 'biotechnology', 'drug delivery',
       'formulation', 'biopharmaceutical', 'drug discovery', 'medicinal', 'pharmacokinetics', 'microbiology',
-      'quality control', 'regulatory', 'pharmacovigilance', 'clinical trial', 'bioprocess', 'antimicrobial'],
+      'quality control', 'regulatory', 'pharmacovigilance', 'clinical trial', 'bioprocess', 'antimicrobial',
+      ...KW_2026_12],
     avoid: ['pharmacist (registered)', 'GPhC registration required'],
     location: 'London',
     readingInterests: 'drug delivery nanoparticles OR pharmaceutical biotechnology OR antimicrobial resistance',
@@ -32,7 +38,13 @@ function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!raw) return structuredClone(DEFAULT_STATE);
-    return deepMerge(structuredClone(DEFAULT_STATE), raw);
+    const st = deepMerge(structuredClone(DEFAULT_STATE), raw);
+    if (st.profile && !st.profile.kwTopUp202612) {          // one-time, additive: new field words after the profile fix
+      const have = new Set((st.profile.keywords || []).map(k => k.toLowerCase()));
+      st.profile.keywords = [...(st.profile.keywords || []), ...KW_2026_12.filter(k => !have.has(k))];
+      st.profile.kwTopUp202612 = true;
+    }
+    return st;
   } catch (e) {
     return structuredClone(DEFAULT_STATE);
   }

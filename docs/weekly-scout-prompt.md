@@ -34,7 +34,8 @@ READ FIRST
 
 DO
 A. Search the web (many separate searches, standard then extended if thin) for NEW opportunities that match the profile:
-   funded UK PhD studentships open to international students, scholarships, KTP/CASE projects, and sponsor-friendly pharmaceutical/biotech jobs.
+   funded UK PhD studentships open to international students (in pharmaceutical science AND in health economics, HTA, market access and health policy), scholarships, KTP/CASE projects, and sponsor-friendly jobs (pharma/biotech, HEOR and market access, health consulting and analyst roles).
+   Aim for a mix: at least a third of the items in the health economics / market access direction when open ones exist.
    Open each candidate's advert page and check it yourself. Keep only items that are still open (deadline in the future or rolling),
    not restricted to home students or the university's own students, not refusing visa sponsorship, and not needing GPhC registration or a finished PhD.
 B. Re-check last week's items: drop any that closed, were withdrawn, or turned out to be ineligible.
@@ -52,7 +53,7 @@ C2. RESEARCH EACH PhD (supervisors, their papers, what to read). Do this for eve
    soonest deadline and best fit first; keep last week's research for the rest if it is still valid.
    Research object:
    {"checked":"YYYY-MM-DD",
-    "angle":"1-2 lines in plain English linking her MSc in Biotechnology and Pharmaceutics to this group's work, usable in her first email",
+    "angle":"1-2 lines in plain English linking her real background to this group's work, usable in her first email. Use only facts in config/ocha-profile.md (see 'How to write about her'): her MSc is Biotech and Pharmaceutical Management (business, not lab); for science PhDs link her published topical-nanocarrier review instead, and never claim lab training she does not have",
     "supervisors":[{"name":"Dr/Prof Full Name","role":"e.g. Reader","dept":"department, university","profile":"official staff page URL",
                     "focus":"one line, your words: what they work on that matters for her"}],
     "publications":[{"title":"exact title","by":"surnames, e.g. Smith & Lee","venue":"journal","year":2025,"link":"DOI or PubMed/Europe PMC URL"}],
@@ -64,7 +65,7 @@ C2. RESEARCH EACH PhD (supervisors, their papers, what to read). Do this for eve
      anyone the robot missed (named on the advert, or in the programme's project list).
    - Supervisors: 1-4 people named on the advert or project page. For a programme advert (DTP/DLA, CDT, school-wide call) with no named
      supervisor, pick 2-4 supervisors from that programme's project list or member staff whose work fits her profile (pharmaceutics,
-     drug delivery, formulation, biopharmaceutics, pharmacology, antimicrobials), and say so in "focus" ("listed in the 2027 project list").
+     drug delivery, formulation, biopharmaceutics, pharmacology, antimicrobials, or health economics, HTA and market access), and say so in "focus" ("listed in the 2027 project list").
      Official university pages only. No email addresses or phone numbers (the repo is public).
    - Publications: 2-4 recent (about the last 5 years) papers by those supervisors that relate to the project. Only papers you opened on
      PubMed, Europe PMC, a DOI page or the journal site, with the title copied exactly.

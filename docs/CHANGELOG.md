@@ -21,6 +21,20 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-03 · Her profile corrected; the robot looks wider and smarter
+- **Who:** Ocha (via Claude)
+- **Asked for:** fix anything wrong about her profile, and improve the robot so it finds better, more suitable opportunities.
+- **What changed:**
+  - `config/ocha-profile.md`: her MSc is Biotech and Pharmaceutical Management (UCL, Distinction), not "Biotechnology and Pharmaceutics". Added her BSc, her 2025 published review, a second direction (health economics, HTA, market access, health policy), matching job types, health-economics centres to search, and rules for writing about her (never claim lab training she doesn't have).
+  - `docs/weekly-scout-prompt.md`: the scout's "angle" lines must use only profile facts; it now also searches health economics / market access PhDs and jobs (about a third of picks when open ones exist).
+  - `data/agent-radar.json`: 8 "angle" lines and 3 "why" lines that said her MSc trained her in formulation/nanoparticles were rewritten honestly. **The scout rewrites this file on Thursday** (now with the corrected prompt).
+  - Robot (`scripts/update_radar.py`, `config/sources.json`): new field words (health economics, HTA, market access, outcomes research, topical/transdermal, nanocarrier…); `protect_titles` so health-economics posts survive the exclude list; discovery pages now pick the most relevant 25 feeds by name (Bath used to give the first 25 alphabetically: Advancement Office, Chaplaincy…); PhD type only when the title says PhD/studentship ("PhD required" in a research-associate advert was being shown as a PhD); 3 jobs.ac.uk subject feeds and York + Reading discovery added.
+  - App: the in-app field words get a one-time, additive top-up with the new words (nothing she typed is removed; flag `profile.kwTopUp202612`); two radar texts no longer describe her as "MSc biotech". Version v2.6.
+- **Files:** `config/ocha-profile.md`, `docs/weekly-scout-prompt.md`, `data/agent-radar.json`, `config/sources.json`, `scripts/update_radar.py`, `js/util.js`, `js/radar.js`, `js/app.js`, `docs/CHANGELOG.md`
+- **Revert to:** 549ba53
+- **If it breaks:** the new jobs.ac.uk, York and Reading sources are unverified from Claude's sandbox; if they fail they only show as errors in `data/opportunities.json` → `report` (other feeds carry on). If the radar fills with noise, remove "skin" or "topical" from `relevance`. If the robot run is red, revert this commit.
+- **Needs Ejak:** nothing (the scheduled scout picks up the new prompt text automatically if it reads the file; if its stored prompt is a copy, paste the updated block from section 2).
+
 ### 2026-12-03 · My files moves into the Library
 - **Who:** Ocha (via Claude)
 - **Asked for:** remove the separate documents page, since the Library is now where her documents live.

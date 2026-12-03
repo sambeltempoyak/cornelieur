@@ -122,7 +122,7 @@ def parse_feed(text):
     return items
 
 
-def discover_feeds(page_html, base_url, match):
+def discover_feeds(page_html, base_url, match, prefer=None, limit=25):
     """From an HTML page that lists RSS feeds, return [(label, absolute_url)] whose context matches."""
     found = []
     blocks = re.findall(r"(?is)<tr\b.*?</tr>|<li\b.*?</li>|<p\b.*?</p>", page_html) or [page_html]
@@ -138,12 +138,19 @@ def discover_feeds(page_html, base_url, match):
     for lab, u in found:
         if u not in seen:
             seen.add(u); out.append((lab, u))
-    return out[:25]
+    if prefer:  # most relevant feeds first (by the feed's own name), instead of the first ones alphabetically
+        score = lambda lab: sum(1 for w in prefer if w in lab.lower())
+        out = sorted(out, key=lambda x: -score(x[0]))
+    return out[:limit]
 
 
 def guess_type(title, summary):
-    t = (title + " " + summary).lower()
-    if re.search(r"\bphd\b|studentship|doctoral|dphil|\bcdt\b|\bdtp\b", t):
+    """PhD only when the TITLE says so, or the body clearly offers a studentship.
+    ("PhD required" in a research-associate advert is a job, not a PhD.)"""
+    if re.search(r"\bphd\b|studentship|doctoral|dphil|\bcdt\b|\bdtp\b", title, re.I):
+        return "phd"
+    if re.search(r"\bstudentship|fully[- ]funded phd|phd (project|position|scholarship|opportunity)|doctoral training (programme|partnership)", summary, re.I) \
+            and not re.search(r"research (associate|fellow|assistant)|postdoc", title, re.I):
         return "phd"
     return "job"
 
@@ -187,8 +194,14 @@ def build_exclude(patterns):
 KEEP_TITLE = re.compile(r"\bphd|studentship|\bdphil|doctoral training|\bcdt\b|\bdtp\b|research (assistant|technician|officer)|technician|scientist", re.I)
 
 
+PROTECT = None  # set from config "protect_titles": titles in her field that must survive the exclude list
+
+
 def is_non_research(title, rx):
-    """Admin, facilities, teaching-only and senior-academic posts. PhD/studentship/research-staff titles always survive."""
+    """Admin, facilities, teaching-only and senior-academic posts. PhD/studentship/research-staff titles always survive,
+    and so do titles in her field (health economics, HTA, market access...)."""
+    if PROTECT is not None and PROTECT.search(title):
+        return False
     return bool(rx and rx.search(title) and not KEEP_TITLE.search(title))
 
 
@@ -200,6 +213,9 @@ def main():
     cfg = json.loads((root / "config/sources.json").read_text(encoding="utf-8"))
     rel = build_relevance(cfg.get("relevance", []))
     excl = build_exclude(cfg.get("exclude_titles", []))
+    global PROTECT
+    PROTECT = build_exclude(cfg.get("protect_titles", []))
+    prefer = [w.lower() for w in cfg.get("discover_prefer", [])]
     out_path = root / "data/opportunities.json"
     old = {}
     if out_path.exists():
@@ -214,7 +230,7 @@ def main():
     for d in cfg.get("discover", []):
         try:
             page = fetch(d["url"])
-            got = discover_feeds(page, d["url"], [m.lower() for m in d.get("match", [])])
+            got = discover_feeds(page, d["url"], [m.lower() for m in d.get("match", [])], prefer, d.get("max_feeds", 25))
             for label, u in got:
                 feeds.append({"name": f'{d["name"]} · {label}'[:90], "url": u, "org": d.get("org"), "org_from_item": d.get("org_from_item", False), "type": d.get("type")})
             report.append({"name": d["name"] + " (discovery)", "count": len(got), "ok": True})
@@ -271,9 +287,12 @@ def main():
     merged.update(fresh)
     keep_days = cfg.get("keep_days", 75)
     all_names = {f["name"] for f in feeds if f.get("all")}
+    typed_names = {f["name"] for f in feeds if f.get("type")}
     final = []
     for it in merged.values():
         if it["id"] not in fresh:  # carried over from an earlier run: apply today's (stricter) filters too
+            if it.get("source") not in typed_names and it.get("type") in ("phd", "job"):
+                it["type"] = guess_type(it["title"], it.get("summary", ""))  # re-check with the stricter PhD rule
             if is_non_research(it["title"], excl):
                 continue
             if it.get("source") not in all_names and not is_relevant(it["title"], it.get("summary", ""), rel):

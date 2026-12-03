@@ -294,7 +294,7 @@ function explainHtml(o, items) {
   const ups = e.parts.filter(p => p.key !== 'base' && p.pts > 0), downs = e.parts.filter(p => p.pts < 0);
   const why = ups.filter(p => !(p.key === 'phd' && ups.some(q => q.key === 'funded'))).map(p => `<li>${PLAIN[p.key] ? PLAIN[p.key](e, a) : esc(p.label)}</li>`);
   const hold = a.blockers.map(b => `<li>${b.sev === 'high' ? '🚩' : '⚠️'} ${esc(b.text)}</li>`);
-  if (!ptsOf(e, 'fit')) hold.push('<li>None of your field words (pharmaceutics, drug delivery, formulation…) appear in it, so it may be off-topic.</li>');
+  if (!ptsOf(e, 'fit')) hold.push('<li>None of your field words (pharmaceutical science, drug delivery, health economics, market access…) appear in it, so it may be off-topic.</li>');
   else if (ptsOf(e, 'fit') < 12) hold.push('<li>Your field words only appear in passing, not in the title.</li>');
   if (!ups.some(p => p.key === 'intl' || p.key === 'sponsor')) hold.push('<li>It does not say whether international applicants can apply. Check this before spending time on it.</li>');
   const band = a.priority >= 68 ? 'Strong match (68 and above)' : a.priority >= 50 ? 'Worth a look (50–67)' : a.priority >= 34 ? 'Long shot (34–49)' : 'Low priority (below 34)';
@@ -623,7 +623,7 @@ export const ROUTES = [
   },
   {
     id: 'sponsored-job', icon: '💼', title: 'Industry job with Skilled Worker sponsorship',
-    who: 'Roles that fit a pharmacy + MSc biotech profile without UK pharmacist registration: QC/QA analyst, formulation or analytical scientist, regulatory affairs, pharmacovigilance, medical information, clinical trial assistant, research technician.',
+    who: 'Roles that fit a pharmacy degree + an MSc in Biotech and Pharmaceutical Management, without UK pharmacist registration: health economics / HEOR or market access analyst, healthcare consulting analyst, regulatory affairs, pharmacovigilance, medical information, clinical trial assistant, research assistant.',
     when: 'Year-round. Graduate schemes open Sep–Dec.',
     link: 'https://www.gov.uk/skilled-worker-visa',
     steps: [

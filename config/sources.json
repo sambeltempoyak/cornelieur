@@ -1,5 +1,5 @@
 {
-  "_help": "Feeds the daily robot reads. 'feeds' are RSS/Atom URLs read directly. 'discover' pages are web pages that LIST rss feeds: the robot picks the feeds whose row/link text contains one of 'match'. Add or remove freely; one broken source never stops the others. 'relevance' words match at the START of a word and an item needs one in its title or two different ones in its body (unless the feed has \"all\": true). 'exclude_titles' are regex fragments for post types to drop (admin, facilities, senior academic); PhD/studentship/research-staff titles are never dropped by them.",
+  "_help": "Feeds the daily robot reads. 'feeds' are RSS/Atom URLs read directly. 'discover' pages are web pages that LIST rss feeds: the robot picks the feeds whose row/link text contains one of 'match'. Add or remove freely; one broken source never stops the others. 'relevance' words match at the START of a word and an item needs one in its title or two different ones in its body (unless the feed has \"all\": true). 'exclude_titles' are regex fragments for post types to drop (admin, facilities, senior academic); PhD/studentship/research-staff titles are never dropped by them. 'protect_titles' are regex fragments that keep a title even if an exclude word matches (e.g. health economics posts). 'discover_prefer' ranks a discovery page's feeds by these words in the feed's own name, so the robot reads the most relevant 25 rather than the first 25 alphabetically. A broken feed only shows as an error in data/opportunities.json → report.",
   "relevance": [
     "pharm",
     "drug",
@@ -32,7 +32,27 @@
     "mass spectrometry",
     "bioinformatic",
     "health data",
-    "epidemiolog"
+    "epidemiolog",
+    "health econom",
+    "pharmacoeconom",
+    "economic evaluation",
+    "health technology assessment",
+    "market access",
+    "outcomes research",
+    "heor",
+    "real-world",
+    "real world evidence",
+    "health policy",
+    "health services research",
+    "cost-effective",
+    "pricing and reimbursement",
+    "pharmacy",
+    "topical",
+    "transdermal",
+    "nanocarrier",
+    "liposom",
+    "dermatolog",
+    "skin"
   ],
   "feeds": [
     {
@@ -64,6 +84,21 @@
       "url": "https://www.jobs.cam.ac.uk/job/?unit=u10105&format=rss",
       "org": "University of Cambridge",
       "all": true
+    },
+    {
+      "name": "jobs.ac.uk — Pharmacy & Pharmacology",
+      "url": "https://www.jobs.ac.uk/feeds/subject-areas/pharmacy-and-pharmacology",
+      "org_from_item": true
+    },
+    {
+      "name": "jobs.ac.uk — Health Economics",
+      "url": "https://www.jobs.ac.uk/feeds/subject-areas/economics",
+      "org_from_item": true
+    },
+    {
+      "name": "jobs.ac.uk — Biological Sciences",
+      "url": "https://www.jobs.ac.uk/feeds/subject-areas/biological-sciences",
+      "org_from_item": true
     }
   ],
   "discover": [
@@ -105,6 +140,27 @@
         "academic"
       ],
       "org": "LSHTM"
+    },
+    {
+      "name": "Univ. of York",
+      "url": "https://jobs.york.ac.uk/RSS/",
+      "match": [
+        "research",
+        "studentship",
+        "health economics",
+        "health sciences"
+      ],
+      "org": "University of York"
+    },
+    {
+      "name": "Univ. of Reading",
+      "url": "https://jobs.reading.ac.uk/RSS/",
+      "match": [
+        "research",
+        "pharmacy",
+        "studentship"
+      ],
+      "org": "University of Reading"
     }
   ],
   "keep_days": 75,
@@ -173,5 +229,27 @@
     "nursing",
     "psycholog",
     "research fellow"
+  ],
+  "protect_titles": [
+    "health econom",
+    "pharmacoeconom",
+    "health technology assessment",
+    "\\bhta\\b",
+    "market access",
+    "outcomes research",
+    "\\bheor\\b",
+    "real[- ]world (evidence|data)",
+    "health policy research"
+  ],
+  "discover_prefer": [
+    "pharm",
+    "health",
+    "life science",
+    "biolog",
+    "research",
+    "studentship",
+    "doctoral",
+    "economics",
+    "medic"
   ]
 }
