@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -180,37 +180,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
-  },
-  "scout-swbio-dtp-2027": {
-   "institutions": [],
-   "topics": [
-    "pharmacology",
-    "antimicrobial"
-   ],
-   "people": [],
-   "reading": [
-    {
-     "title": "International Union of Basic and Clinical Pharmacology. CX. Classification of Receptors for 5-hydroxytryptamine; Pharmacology and Function",
-     "authors": "Nicholas M. Barnes et al.",
-     "year": 2020,
-     "link": "https://doi.org/10.1124/pr.118.015552",
-     "venue": "Pharmacological Reviews",
-     "level": "start",
-     "why": "Well-cited open-access review: a readable overview of the topic before you write to anyone."
-    },
-    {
-     "title": "Scopoletin: a review of its pharmacology, pharmacokinetics, and toxicity",
-     "authors": "Xiaoyan Gao et al.",
-     "year": 2024,
-     "link": "https://doi.org/10.3389/fphar.2024.1268464",
-     "venue": "Frontiers in Pharmacology",
-     "level": "start",
-     "why": "Well-cited open-access review: a readable overview of the topic before you write to anyone."
-    }
-   ],
-   "scanned": 0,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -374,7 +344,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-nottingham-bbsrc-dtp-2027": {
    "institutions": [
@@ -557,7 +527,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -630,8 +600,8 @@
      "name": "Pierre‐Louis Toutain",
      "openalex": "https://openalex.org/A5101620231",
      "orcid": "https://orcid.org/0000-0002-8846-8892",
-     "score": 6.5,
-     "n": 5,
+     "score": 6.0,
+     "n": 4,
      "papers": [
       {
        "title": "Meta-Analysis and Physiologically-Based Modeling of the Pharmacokinetics and Pharmacodynamics of Dexamethasone in Horses",
@@ -735,7 +705,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-bham-oral-biologics-microdevice": {
    "institutions": [
@@ -838,23 +808,29 @@
      "institution": "University of Birmingham"
     },
     {
-     "name": "Rachel K. O’Reilly",
-     "openalex": "https://openalex.org/A5050816150",
-     "orcid": "https://orcid.org/0000-0002-1043-7172",
-     "score": 6.2,
-     "n": 2,
+     "name": "Alan McNally",
+     "openalex": "https://openalex.org/A5076517379",
+     "orcid": "https://orcid.org/0000-0002-3099-630X",
+     "score": 5.7,
+     "n": 7,
      "papers": [
       {
-       "title": "Preparation of functional nanoparticles of mPEG ‐b‐ P ( DMA ‐co‐ HA ) copolymers via polymerization‐induced thermal self‐assembly",
-       "year": 2023,
-       "venue": "Journal of Polymer Science",
-       "link": "https://doi.org/10.1002/pol.20230420"
+       "title": "Antimicrobial resistance: a concise update",
+       "year": 2024,
+       "venue": "The Lancet Microbe",
+       "link": "https://doi.org/10.1016/j.lanmic.2024.07.010"
       },
       {
-       "title": "Tuning the Cloud-Point and Flocculation Temperature of Poly(2-(diethylamino)ethyl methacrylate)-Based Nanoparticles via a Postpolymerization Betainization Approach",
-       "year": 2021,
-       "venue": "ACS Polymers Au",
-       "link": "https://doi.org/10.1021/acspolymersau.1c00010"
+       "title": "Phytoremediation as a Tool to Remove Drivers of Antimicrobial Resistance in the Aquatic Environment",
+       "year": 2023,
+       "venue": "Reviews of Environmental Contamination and Toxicology",
+       "link": "https://doi.org/10.1007/s44169-023-00039-9"
+      },
+      {
+       "title": "Metallo-β-lactamase-mediated antimicrobial resistance and progress in inhibitor discovery",
+       "year": 2023,
+       "venue": "Trends in Microbiology",
+       "link": "https://doi.org/10.1016/j.tim.2023.01.013"
       }
      ],
      "senior_hint": true,
@@ -911,7 +887,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -1088,7 +1064,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-bbsrc-nwdp-2027": {
    "institutions": [
@@ -1131,7 +1107,7 @@
      "name": "Tom O. McDonald",
      "openalex": "https://openalex.org/A5045044657",
      "orcid": "https://orcid.org/0000-0002-9273-9173",
-     "score": 9.5,
+     "score": 9.4,
      "n": 4,
      "papers": [
       {
@@ -1259,7 +1235,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-cambridge-bbsrc-dtp-2027": {
    "institutions": [
@@ -1436,7 +1412,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-manchester-ipp-2027": {
    "institutions": [
@@ -1613,7 +1589,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-bath-amr-simulation": {
    "institutions": [],
@@ -1643,7 +1619,7 @@
     }
    ],
    "scanned": 0,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1660,8 +1636,8 @@
      "name": "Ali Nokhodchi",
      "openalex": "https://openalex.org/A5023571572",
      "orcid": "https://orcid.org/0000-0002-3244-2482",
-     "score": 41.0,
-     "n": 25,
+     "score": 39.2,
+     "n": 24,
      "papers": [
       {
        "title": "Could New Drug Delivery Systems Affect the Pharmaceutical Effect of Calendula?",
@@ -1823,7 +1799,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2005,7 +1981,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "r7fc83e53cb75": {
    "institutions": [
@@ -2024,7 +2000,7 @@
      "name": "Barbara Kasprzyk‐Hordern",
      "openalex": "https://openalex.org/A5034486320",
      "orcid": "https://orcid.org/0000-0002-6809-2875",
-     "score": 25.0,
+     "score": 25.1,
      "n": 21,
      "papers": [
       {
@@ -2168,11 +2144,11 @@
    ],
    "reading": [
     {
-     "title": "Surface-enhanced Raman spectroscopy for bioanalysis and diagnosis",
-     "authors": "Muhammad Ali Tahir et al.",
-     "year": 2021,
-     "link": "https://doi.org/10.1039/d1nr00708d",
-     "venue": "Nanoscale",
+     "title": "Silk-Based Biopolymers Promise Extensive Biomedical Applications in Tissue Engineering, Drug Delivery, and BioMEMS",
+     "authors": "Amirhossein Farahani et al.",
+     "year": 2023,
+     "link": "https://doi.org/10.1007/s10924-023-02906-x",
+     "venue": "Journal of Polymers and the Environment",
      "level": "start",
      "why": "Open-access review written at this university: shows how people here think about the field."
     },
@@ -2187,7 +2163,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "r9b397dc7918b": {
    "institutions": [
@@ -2206,7 +2182,7 @@
      "name": "Barbara Kasprzyk‐Hordern",
      "openalex": "https://openalex.org/A5034486320",
      "orcid": "https://orcid.org/0000-0002-6809-2875",
-     "score": 25.0,
+     "score": 25.1,
      "n": 21,
      "papers": [
       {
@@ -2350,11 +2326,11 @@
    ],
    "reading": [
     {
-     "title": "Surface-enhanced Raman spectroscopy for bioanalysis and diagnosis",
-     "authors": "Muhammad Ali Tahir et al.",
-     "year": 2021,
-     "link": "https://doi.org/10.1039/d1nr00708d",
-     "venue": "Nanoscale",
+     "title": "Silk-Based Biopolymers Promise Extensive Biomedical Applications in Tissue Engineering, Drug Delivery, and BioMEMS",
+     "authors": "Amirhossein Farahani et al.",
+     "year": 2023,
+     "link": "https://doi.org/10.1007/s10924-023-02906-x",
+     "venue": "Journal of Polymers and the Environment",
      "level": "start",
      "why": "Open-access review written at this university: shows how people here think about the field."
     },
@@ -2369,7 +2345,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2441,7 +2417,7 @@
      "name": "Janet J. Maguire",
      "openalex": "https://openalex.org/A5019791662",
      "orcid": "https://orcid.org/0000-0002-9254-7040",
-     "score": 4.4,
+     "score": 4.3,
      "n": 4,
      "papers": [
       {
@@ -2540,7 +2516,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   }
  },
  "universities": {
@@ -4874,8 +4850,8 @@
   }
  },
  "report": {
-  "phds": 16,
-  "calls": 61,
+  "phds": 15,
+  "calls": 60,
   "failed": 0
  }
 }
