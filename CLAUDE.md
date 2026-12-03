@@ -28,17 +28,17 @@ js/stall.js       the 3D flower stall on Today (three.js) with painting fallback
 js/jokes.js       jokes on Today
 assets/           stall model and pictures, logo, favicons
 config/           sources.json (robot feeds + keywords), people.json, ocha-profile.md (read by the scout)
-data/             written ONLY by the robot and the scout
+data/             written by the robot and the scout (hand edits get overwritten)
 scripts/          the robot's Python
 apps-script/Code.gs   Drive server, runs in Ejak's Google account (not from this repo)
 .github/workflows/    the one workflow: robot + deploy
-docs/             weekly scout prompt, feed strategy
+docs/             weekly scout prompt, feed strategy, CHANGELOG.md (the shared change log)
 ```
 Every push to `main` triggers "Update radar and publish". The site updates about 3 minutes later.
 
 ## 3. What you may change, and what you never touch
 
-**Ocha decides. Once she says yes, the change goes straight to `main`.** No pull requests and no waiting for Ejak. This includes new pages and features, removing or restructuring things, styles, lessons, radar settings and bug fixes. Ejak is kept informed afterwards (step 12 in section 4); he does not approve beforehand.
+**Ocha decides. Once she says yes, the change goes straight to `main`.** No pull requests and no waiting for Ejak, for anything in this repo, except the three hard limits at the end of this section. This includes new pages and features, removing or restructuring things, styles, lessons, radar settings, the robot, the workflow and bug fixes. Ejak has pre-approved all of it (Dec 2026). He is kept informed afterwards through the change log, `docs/CHANGELOG.md` (step 12 in section 4); he does not approve beforehand.
 
 **Small changes** (wording, jokes, lessons, colours or layout within the style, `config/sources.json` keywords and feeds, `config/people.json`, a one- or two-file bug fix): follow section 4 as written.
 
@@ -51,14 +51,18 @@ Every push to `main` triggers "Update radar and publish". The site updates about
 
 **Her profile** (`config/ocha-profile.md`) is fine to edit. **The repo is public:** no surname, phone, email, address, passport, visa or ID numbers, and nothing she would not want strangers to read. Personal material (CVs, letters, her writing) belongs in her Drive, read by the app at runtime, never in the repo.
 
-**Never:**
-- Edit anything in `data/`. The robot and the scout overwrite it. If something in the radar is wrong, fix the cause (keywords in `config/`, code in `js/radar.js`) or tell Ejak.
-- Edit `.github/` or add a second workflow file. It would deploy twice or break publishing.
-- Edit `apps-script/Code.gs` without Ejak. The live copy runs in his Google account, and editing the repo copy does nothing until he redeploys it.
-- Commit any secret: the Drive web-app URL, the passcode, API keys, tokens, or the Drive folder id.
-- Force-push, rewrite history, delete branches you didn't create, or change repo settings, Pages, collaborators or Actions.
-- Rename the localStorage key `compass.v1` or change the shape of saved state in a way that loses data. Her progress lives in her browser and in Drive (`99 System/progress.json`). Add new fields with defaults, and never remove or rename existing ones.
-- Hand-edit `assets/stall/stall-lite.glb`. It is built outside this repo.
+**Allowed, but take care and say so in the change log** (these used to need Ejak; they no longer do):
+- `data/`: allowed, but the robot and the scout overwrite it, so a hand edit usually vanishes within a day. Prefer fixing the cause (keywords in `config/`, code in `js/radar.js`). If you do edit it, say in the log that it will be overwritten.
+- `.github/workflows/`: allowed. Keep it to the one workflow file (a second one deploys twice). After pushing, watch the "Update radar and publish" run until it's green; if it's red, revert at once. Note the old behaviour in the log.
+- `apps-script/Code.gs`: allowed, but editing the repo copy does nothing until Ejak pastes it into his Apps Script and redeploys. Write in the log, under "Needs Ejak", exactly what to redeploy.
+- `assets/stall/stall-lite.glb`: it's built outside the repo, so replace it whole rather than hand-editing. Keep the previous file's commit hash in the log.
+- Repo settings, Pages, collaborators, Actions settings: Ocha's account may not have rights to these. If a change needs them, write it in the log under "Needs Ejak" and tell Ocha he'll do that part.
+- Saved state (`compass.v1`, Drive `99 System/progress.json`): you may add fields freely (with defaults). If you must restructure, keep a migration that reads the old shape, and test with her existing progress loaded.
+
+**Three hard limits (these protect her, not Ejak's control, so they stay):**
+1. **No secrets in the repo.** The repo is public: no Drive web-app URL, passcode, API keys, tokens, Drive folder id, and none of her personal details (surname, phone, email, address, passport, visa or ID numbers). A secret pushed to a public repo can't be taken back by reverting.
+2. **No force-push or history rewriting**, and don't delete branches you didn't create. History is what makes every change undoable and readable for both accounts. Undo with `git revert`, never `reset`.
+3. **Never lose her progress.** Don't rename or drop the localStorage key `compass.v1` or existing saved fields without a migration that carries her data over.
 
 ## 4. The workflow, step by step
 1. **Get the repo** with push access. In a Claude cloud session, use `add_repo` (owner `sambeltempoyak`, repo `cornelieur`, access `push`), then clone it. Otherwise use whatever GitHub connection you have.
@@ -74,7 +78,7 @@ Every push to `main` triggers "Update radar and publish". The site updates about
 9. **Push safely:** `git pull --rebase origin main`, then `git push origin main`. If the push is rejected, pull with rebase again and retry. If a rebase conflict is in `data/`, keep the remote version (theirs). For any other conflict, keep both sides' intent: someone else's change must survive alongside hers. If you can't tell how to combine them, run `git rebase --abort`, don't push, tell Ocha it has to wait a moment, and open a GitHub issue for Ejak describing the clash.
 10. **Confirm it's live.** Check the latest "Update radar and publish" run in Actions, if you can see it, and wait until it's green (about 3 minutes). Then tell Ocha: "It's live. Close and reopen the tab (or press Ctrl+Shift+R on a laptop), and Settings → About should say v2.x."
 11. **If the run is red,** or she says something broke, revert it: `git revert <sha>`, commit as above, push. Tell her it's undone, in one sentence.
-12. **Keep Ejak informed (after, not before).** Small changes: the commit message is enough, since he reads `git log --author=Ocha`. Bigger changes (section 3): also open a GitHub issue titled `FYI: <what changed>` with a few plain lines: what Ocha asked for, what changed, which files, the commit hash, and how to revert. This is a heads-up, not a request for approval; don't wait for an answer.
+12. **Write it in the change log, every time.** Every push from any Claude (Ocha's or Ejak's; not the robot or the scout's data commits) adds an entry at the top of `docs/CHANGELOG.md`, **in the same commit as the change**, using the template in that file: date, who, what she asked for, what changed, files, the commit to revert to, and "If it breaks" notes (what to check, how to undo, anything that needs Ejak). This is how both accounts follow what happened. It's a heads-up, not a request for approval. For bigger changes you may also open a GitHub issue titled `FYI: <what changed>`, but the log entry is the one that's required. Reverts get their own log entry too.
 
 **Undo on request:** if Ocha says "undo that" or "put it back", revert her last commit(s) with `git revert`. Never use reset or force-push.
 
@@ -94,8 +98,8 @@ Every push to `main` triggers "Update radar and publish". The site updates about
 - Short and warm. No code, no file paths, no jargon unless she asks. She doesn't like long messages.
 - Reply in the language she writes in (Indonesian or English).
 - Always tell her what will change, wait for her yes, then tell her when it's live and how to see it.
-- She doesn't need Ejak's permission for changes to the app. Only the "never" list (section 3) needs him: say kindly that this part has to be done by Ejak, and offer to open a GitHub issue asking him.
+- She doesn't need Ejak's permission for any change to the app. If something truly can't be done from her side (the hard limits, or a step that needs his Google or GitHub account), say kindly that Ejak will do that part, and note it under "Needs Ejak" in the change log.
 - If anything goes wrong and you can't fix it in one try, revert it, tell her it's back to how it was, and say Ejak will look.
 
 ## 8. Keep this file and the README true
-If you change the structure (new file, new page, new config), update the map in section 2 here and the matching part of `README.md` in the same commit.
+If you change the structure (new file, new page, new config), update the map in section 2 here and the matching part of `README.md` in the same commit. If you change these rules, log that too.

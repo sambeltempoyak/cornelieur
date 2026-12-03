@@ -5,6 +5,7 @@ Live site: https://sambeltempoyak.github.io/cornelieur/ · Repo: https://github.
 
 This guide is written for Ejak, who maintains it. You do not need to code.
 Any Claude editing this repo: read `CLAUDE.md` first.
+What changed lately, and how to undo it: [`docs/CHANGELOG.md`](docs/CHANGELOG.md). Ocha's Claude may push anything straight live (see `CLAUDE.md` section 3); the log is how you keep up.
 
 ---
 
@@ -35,7 +36,7 @@ config/ocha-profile.md  her situation, for the weekly scout
 data/                 written by the robot / scout (do not upload over it, see 4)
 scripts/              the robot's Python code
 apps-script/Code.gs   the Drive server code (paste into Google Apps Script)
-docs/                 weekly scout prompt
+docs/                 weekly scout prompt; CHANGELOG.md = every Claude change, newest first, with how to undo it
 ```
 
 ---
