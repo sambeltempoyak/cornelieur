@@ -32,7 +32,7 @@ data/             written by the robot and the scout (hand edits get overwritten
 scripts/          the robot's Python
 apps-script/Code.gs   Drive server, runs in Ejak's Google account (not from this repo)
 .github/workflows/    the one workflow: robot + deploy
-docs/             weekly scout prompt, feed strategy, CHANGELOG.md (the shared change log)
+docs/             weekly scout prompt, feed strategy, CHANGELOG.md (the shared change log), drive-server-v3/ (GitHub sign-in server code + setup steps for Ejak)
 ```
 Every push to `main` triggers "Update radar and publish". The site updates about 3 minutes later.
 

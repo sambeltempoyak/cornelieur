@@ -21,6 +21,21 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-03 · Sign in with GitHub (app side), calmer Files icon, fuller Library
+- **Who:** Ocha (via Claude)
+- **Asked for:** a safer Drive login than the shared passcode, using GitHub; a Files icon that matches the others; every file of hers mapped in the Library.
+- **What changed:**
+  - Settings → Google Drive shows "Sign in with GitHub" when the Drive server offers it. A signed-in device keeps its own private session key instead of the passcode, shows "@username", and has Sign out. A new `#/signedin` page receives the session after GitHub.
+  - With today's (v2) server the app falls back to the passcode exactly as before.
+  - The Files icon is now a line icon like the rest.
+  - Library documents show where each file lives, mark private papers 🔒 and dim duplicate scans.
+  - New server code and setup steps are in `docs/drive-server-v3/`.
+  - Version v2.3.
+- **Files:** `js/drive.js`, `js/app.js`, `js/library.js`, `css/style.css`, `index.html`, `docs/drive-server-v3/Code.gs`, `docs/drive-server-v3/README.md`, `CLAUDE.md` (map), `README.md` (3.6), `docs/CHANGELOG.md`
+- **Revert to:** b984635
+- **If it breaks:** check Settings → Google Drive still connects with the passcode. If it doesn't, revert this commit; her Drive data is untouched. Library data comes from Drive (`04 Library`, written by Claude), not from this repo.
+- **Needs Ejak:** install Drive server v3 by following `docs/drive-server-v3/README.md` (about 10 minutes: create a GitHub OAuth App, add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` to Script properties, paste the code, keep your ROOT_ID and PASSCODE, deploy a new version). Later, set `ALLOW_PASSCODE = false` once every device is signed in with GitHub.
+
 ### 2026-12-03 · Ocha's Claude may push anything; shared change log starts
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak trusts Ocha's Claude to make any change, with every change logged for both accounts.

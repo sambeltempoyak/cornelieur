@@ -12,7 +12,7 @@ export const STATE_FILE = DIR.sys + '/progress.json';
 /* ---- connection settings (kept only in this browser, never in the GitHub repo) ---- */
 export const driveCfg = () => { try { return JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); } catch (_) { return null; } };
 export const setDriveCfg = c => { if (c) localStorage.setItem(CFG_KEY, JSON.stringify(c)); else localStorage.removeItem(CFG_KEY); };
-export const connected = () => !!(driveCfg() && driveCfg().url && driveCfg().key);
+export const connected = () => { const c = driveCfg(); return !!(c && c.url && (c.token || c.key)); };
 
 export async function call(action, payload = {}) {
   const c = driveCfg();
@@ -20,15 +20,26 @@ export async function call(action, payload = {}) {
   let r;
   try {
     // No custom headers on purpose: keeps this a "simple" request so the browser does not need a CORS pre-flight.
-    r = await fetch(c.url, { method: 'POST', body: JSON.stringify({ key: c.key, action, ...payload }) });
+    r = await fetch(c.url, { method: 'POST', body: JSON.stringify({ key: c.key || '', token: c.token || '', action, ...payload }) });
   } catch (e) { throw new Error('Could not reach your Drive script (offline, or the URL is wrong).'); }
   let j;
   try { j = await r.json(); } catch (_) { throw new Error('The Drive script answered with something unexpected. Check the Web app URL and that access is set to "Anyone".'); }
-  if (!j.ok) { const err = new Error(j.error || 'Drive error'); err.notFound = !!j.notFound; throw err; }
+  if (!j.ok) { const err = new Error(j.signedOut ? 'You are signed out of Drive on this device. Sign in again in Settings.' : (j.error || 'Drive error')); err.notFound = !!j.notFound; err.signedOut = !!j.signedOut; throw err; }
   return j;
 }
 
 export const ping = () => call('ping');
+/** Which sign-in methods the Drive server offers. Servers before v3 only know the passcode. */
+export async function authMethods(url) {
+  try {
+    const r = await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'hello' }) });
+    const j = await r.json();
+    return j.ok && Array.isArray(j.auth) ? j.auth : ['passcode'];
+  } catch (_) { return ['passcode']; }
+}
+/** Start "Sign in with GitHub": the Drive server sends her to GitHub and back to #/signedin/… */
+export const githubLoginUrl = url => url + (url.includes('?') ? '&' : '?') + 'action=login';
+export async function signOut() { try { await call('logout'); } catch (_) {} const c = driveCfg(); if (c) { delete c.token; delete c.login; setDriveCfg(c); } }
 export const list = path => call('list', { path: path || '' }).then(j => j.files);
 export const putText = (path, text, mime = 'text/plain') => call('put', { path, text, mime }).then(j => j.file);
 export const getText = async path => { try { return (await call('get', { path })).text; } catch (e) { if (e.notFound) return null; throw e; } };

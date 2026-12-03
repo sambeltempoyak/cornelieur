@@ -93,6 +93,9 @@ The workflow file is in `.github/workflows/`. Actions tab → "Update radar and 
 ### 3.4 What is secret
 The Web app URL + passcode work as a key to the Drive folder. They are **never** stored in the repo. They live in the Apps Script file in your Google account and in Ocha's browser. If you think they leaked: change `PASSCODE` in the script, redeploy (see 5), and re-connect her devices.
 
+### 3.6 Sign in with GitHub (Drive server v3)
+The app can sign in with GitHub instead of the passcode. Setup (about 10 minutes, in your GitHub settings and your Apps Script): `docs/drive-server-v3/README.md`. Until you install it, the app keeps using the passcode.
+
 ### 3.5 Weekly scout (optional)
 Follow `docs/weekly-scout-prompt.md`. It also explains how to update her profile when something changes.
 

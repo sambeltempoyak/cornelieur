@@ -6,7 +6,7 @@ import { jokeOfDay, randomJoke } from './jokes.js';
 import { renderFiles } from './files.js';
 import { renderLibrary, loadLibrary } from './library.js';
 import { renderProgress } from './progress.js';
-import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState } from './drive.js';
+import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, authMethods, githubLoginUrl, signOut } from './drive.js';
 import { VERDICT } from './analyze.js';
 import { getStall, SLOTS, stallMode, setStallPref, POSTER } from './stall.js';
 
@@ -35,7 +35,7 @@ const app = document.getElementById('app');
 function route() {
   const hash = location.hash.replace(/^#\/?/, '') || 'home';
   const [page, ...rest] = hash.split('/');
-  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page || (page === 'lesson' && a.dataset.nav === 'learn') || (page === 'setup' && a.dataset.nav === 'learn') || (page === 'connect' && a.dataset.nav === 'settings')));
+  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page || (page === 'lesson' && a.dataset.nav === 'learn') || (page === 'setup' && a.dataset.nav === 'learn') || ((page === 'connect' || page === 'signedin') && a.dataset.nav === 'settings')));
   getStall().detach();
   app.innerHTML = '';
   document.querySelectorAll('.modal-bg').forEach(m => m.remove());
@@ -53,6 +53,7 @@ function route() {
       case 'library': renderLibrary(app, sub); break;
       case 'progress': renderProgress(app); break;
       case 'connect': connectLink(sub[0]); break;
+      case 'signedin': signedIn(sub); break;
       case 'settings': renderSettings(app); break;
       default: renderHome(app);
     }
@@ -349,7 +350,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.2 · 3 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.3 · 3 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
@@ -376,30 +377,57 @@ function renderSettings(el) {
 function driveCard() {
   const box = $('#driveBody'); if (!box) return;
   const c = driveCfg();
+  const viaGh = !!(c && c.token);
   box.innerHTML = `<p class="muted" style="margin-top:0">Your Drive folder is where everything you upload and everything Cornelieur writes is kept, so it is the same on your phone and laptop.</p>
     <div class="drive-state" id="dState"><span class="dot ${c ? '' : 'bad'}"></span>${c ? 'Checking the connection…' : 'Not connected yet'}</div>
+    ${viaGh ? `<p style="margin:10px 0 0">Signed in with GitHub as <b>@${esc(c.login || '')}</b>.</p>` : ''}
     <label class="f">Web app URL (from the Apps Script)</label><input type="text" id="dUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(c ? c.url : '')}">
-    <label class="f">Passcode</label><input type="text" id="dKey" placeholder="the passcode you chose in the script" value="${esc(c ? c.key : '')}" autocomplete="off">
+    <div id="dAuth"></div>
     <label class="f" style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="dSync" ${!c || c.sync !== false ? 'checked' : ''}> Keep my progress in sync between devices</label>
-    <div class="row" style="margin-top:10px"><button class="btn" id="dSave">Save &amp; test</button>
-      ${c ? '<button class="btn soft" id="dPush">Save progress to Drive now</button><button class="btn ghost" id="dPull">Load progress from Drive</button><button class="btn ghost" id="dOff" style="color:var(--bad);border-color:var(--bad)">Disconnect</button>' : ''}</div>
-    ${c ? `<p class="muted" style="font-size:12.5px;margin:12px 0 0">Setting up another device? Open this link there once: <button class="btn sm ghost" id="dLink">Copy connect link</button><br>Anyone with the link can use your Drive folder through Cornelieur, so only send it to yourself.</p>` : ''}`;
+    <div class="row" style="margin-top:10px">${viaGh ? '' : '<button class="btn" id="dSave">Save &amp; test</button>'}
+      ${c ? `<button class="btn soft" id="dPush">Save progress to Drive now</button><button class="btn ghost" id="dPull">Load progress from Drive</button>${viaGh ? '<button class="btn ghost" id="dOut">Sign out</button>' : ''}<button class="btn ghost" id="dOff" style="color:var(--bad);border-color:var(--bad)">Disconnect</button>` : ''}</div>
+    ${c && !viaGh ? `<p class="muted" style="font-size:12.5px;margin:12px 0 0">Setting up another device? Open this link there once: <button class="btn sm ghost" id="dLink">Copy connect link</button><br>Anyone with the link can use your Drive folder through Cornelieur, so only send it to yourself.</p>` : ''}`;
   const state = $('#dState');
   if (c) ping().then(r => { state.innerHTML = `<span class="dot ok"></span>Connected to “${esc(r.root)}”`; }).catch(e => { state.innerHTML = `<span class="dot bad"></span>${esc(e.message)}`; });
-  $('#dSave').onclick = async () => {
-    const url = $('#dUrl').value.trim(), key = $('#dKey').value.trim();
+  const drawAuth = async () => {
+    const url = $('#dUrl').value.trim(), auth = $('#dAuth');
+    if (viaGh) { auth.innerHTML = ''; return; }
+    const methods = /^https:\/\/script\.google\.com\//.test(url) ? await authMethods(url) : ['passcode'];
+    const gh = methods.includes('github'), pass = methods.includes('passcode');
+    auth.innerHTML = (gh ? `<div class="row" style="margin-top:12px"><a class="btn" id="dGh" href="${esc(githubLoginUrl(url))}">Sign in with GitHub</a><small class="muted">Safest: only your GitHub account can open your Drive.</small></div>` : '') +
+      (pass ? `<label class="f">${gh ? 'Or the old passcode' : 'Passcode'}</label><input type="text" id="dKey" placeholder="the passcode you chose in the script" value="${esc(c && c.key ? c.key : '')}" autocomplete="off">` : '');
+    const ghBtn = $('#dGh'); if (ghBtn) ghBtn.onclick = () => setDriveCfg({ ...(driveCfg() || {}), url, sync: $('#dSync').checked });
+    const sv = $('#dSave'); if (sv) sv.hidden = !pass;
+  };
+  drawAuth(); $('#dUrl').onchange = drawAuth;
+  const sv = $('#dSave'); if (sv) sv.onclick = async () => {
+    const url = $('#dUrl').value.trim(), key = ($('#dKey') || {}).value?.trim();
     if (!/^https:\/\/script\.google\.com\//.test(url) || !key) return toast('Paste the Web app URL (starts with https://script.google.com) and the passcode');
     setDriveCfg({ url, key, sync: $('#dSync').checked });
     try { const r = await ping(); toast('Connected to ' + r.root); } catch (e) { setDriveCfg(null); toast(e.message); }
     renderSettings(app);
   };
-  const off = $('#dOff'); if (off) off.onclick = () => { if (confirm('Disconnect Drive on this device? Nothing is deleted from Drive.')) { setDriveCfg(null); renderSettings(app); } };
+  const out = $('#dOut'); if (out) out.onclick = async () => { await signOut(); toast('Signed out on this device'); renderSettings(app); };
+  const off = $('#dOff'); if (off) off.onclick = async () => { if (confirm('Disconnect Drive on this device? Nothing is deleted from Drive.')) { if (viaGh) await signOut(); setDriveCfg(null); renderSettings(app); } };
   const push = $('#dPush'); if (push) push.onclick = () => pushState(true);
   const pull = $('#dPull'); if (pull) pull.onclick = async () => {
     try { const j = await pullState(); if (!j) return toast('Nothing saved in Drive yet'); if (confirm('Replace this device\'s progress with the version saved on ' + new Date(j.updatedAt).toLocaleString('en-GB') + '?')) { replaceState(j.state); toast('Loaded'); location.reload(); } } catch (e) { toast(e.message); }
   };
   const lk = $('#dLink'); if (lk) lk.onclick = () => copyText(location.origin + location.pathname + '#/connect/' + btoa(unescape(encodeURIComponent(JSON.stringify({ u: c.url, k: c.key })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
 }
+
+/* Back from "Sign in with GitHub": #/signedin/<session>/<login>/<base64url of the Drive URL> */
+function signedIn(sub) {
+  const [token, login, u64] = sub;
+  let url = (driveCfg() || {}).url;
+  try { if (u64) url = atob(u64.replace(/-/g, '+').replace(/_/g, '/')); } catch (_) {}
+  history.replaceState(null, '', location.pathname + '#/settings');
+  if (!token || !/^[a-f0-9]{32,}$/i.test(token) || !/^https:\/\/script\.google\.com\//.test(url || '')) { toast('That sign-in did not finish. Try again in Settings.'); route(); return; }
+  const prev = driveCfg() || {};
+  setDriveCfg({ url, token, login: login || '', sync: prev.sync !== false });
+  toast('Signed in with GitHub' + (login ? ' as @' + login : '')); route(); initSync();
+}
+
 function connectLink(code) {
   try {
     const j = JSON.parse(decodeURIComponent(escape(atob(String(code || '').replace(/-/g, '+').replace(/_/g, '/')))));

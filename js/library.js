@@ -94,10 +94,10 @@ function documents(el, L, sub) {
     const groups = {}; list.forEach(d => (groups[key(d)] = groups[key(d)] || []).push(d));
     const order = Object.keys(groups).sort((a, b) => by === 'date' ? b.localeCompare(a) : a.startsWith('Not tied') ? 1 : b.startsWith('Not tied') ? -1 : a.localeCompare(b));
     $('#docList', el).innerHTML = order.map(g => `<details open><summary>${esc(g)} <span class="pill-n">${groups[g].length}</span></summary>
-      ${groups[g].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(d => `<div class="lib-doc">
-        <div><b>${esc(d.title)}</b><small class="muted">${fmtDate(d.date)}${d.words ? ' · ' + d.words + ' words' : ''}</small>
+      ${groups[g].sort((a, b) => (!!a.duplicateOf - !!b.duplicateOf) || (b.date || '').localeCompare(a.date || '')).map(d => `<div class="lib-doc${d.duplicateOf ? ' dup' : ''}">
+        <div><b>${d.sensitive ? '🔒 ' : ''}${esc(d.title)}</b><small class="muted">${fmtDate(d.date)}${d.words ? ' · ' + d.words + ' words' : ''}${d.location ? ' · ' + esc(d.location) : ''}</small>
         <p>${esc(d.summary || '')}</p>${d.reuse ? `<p class="lib-reuse">↺ ${esc(d.reuse)}</p>` : ''}
-        <div class="row">${authChip(d.authorship)}${voiceChip(d.voice)}</div></div>
+        <div class="row">${authChip(d.authorship)}${voiceChip(d.voice)}${d.duplicateOf ? '<span class="chip">Duplicate scan</span>' : ''}${d.sensitive ? '<span class="chip">Private · opens only for you</span>' : ''}</div></div>
         ${d.url ? `<a class="btn sm ghost" href="${esc(d.url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`).join('')}</details>`).join('') || `<div class="empty">Nothing here yet.</div>`;
   };
   el.innerHTML = `<div class="row" style="margin-bottom:10px">${[['all', 'All', '']].concat(cats.map(c => [c.id, c.label, c.icon])).map(([id, l, i]) => `<button class="chip ${cat === id ? 'on' : ''}" data-cat="${id}">${i ? i + ' ' : ''}${esc(l)}</button>`).join('')}</div>

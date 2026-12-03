@@ -702,3 +702,4 @@ html[data-theme=dark] .lib-legend{color:var(--ink)}
 .from-claude b{color:var(--forest)}
 .from-claude em{margin-left:auto;font-style:normal;color:var(--indigo);font-weight:600;white-space:nowrap}
 .fc-dot{color:var(--indigo)}
+.lib-doc.dup{opacity:.6}
