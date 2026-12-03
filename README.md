@@ -4,6 +4,7 @@ Cornelieur is a free personal web app for Ocha: find a funded UK PhD or a visa-s
 Live site: https://sambeltempoyak.github.io/cornelieur/ · Repo: https://github.com/sambeltempoyak/cornelieur (public)
 
 This guide is written for Ejak, who maintains it. You do not need to code.
+Any Claude editing this repo: read `CLAUDE.md` first.
 
 ---
 
@@ -152,14 +153,14 @@ If a patch changes `apps-script/Code.gs`: open your script, replace everything w
   pink spray = paper of the day, hydrangea = the joke; the awning = her week (streak, XP). The price tags on the crate say what is inside.
 - 3D loads after the page shows (three.js 0.160 from jsDelivr, via the import map in index.html). Frames run only while something moves.
   If a phone is slow, or has data saver on, or has no WebGL2, the stall falls back to the painting by itself; the "Painting / 3D" chip switches by hand.
-- The model is rebuilt from her painting outside this repo (Ejak's vault: Little Ocha 3D). Don't hand-edit the GLB; bump `?v=` in js/stall.js when replacing it.
+- The model is rebuilt from her painting outside this repo, from Ejak's own build files. Don't hand-edit the GLB; bump `?v=` in js/stall.js when replacing it.
 
 ## 7. Known limits (honest list)
 - The advert reader is rule-based, not an AI. It finds deadlines and common eligibility phrases well, but can miss unusual wording. Every summary says "confirm on the advert".
 - Some university pages need JavaScript and cannot be read; those fall back to the feed summary.
 - LinkedIn cannot be connected (no official way). The app offers pre-filled search links that open in her own logged-in browser.
 - Scanned PDFs are not OCR'd. Very large files (over about 12 MB) keep only the Markdown copy.
-- Her files sit in your Drive folder, and you could open them. Tell her this plainly. If she prefers a private Drive of her own, the app can later switch to Google sign-in (OAuth), which needs a Google Cloud project.
+- Her files are stored in a Drive folder owned by Ejak's Google account, which he manages. If she prefers a private Drive of her own, the app can later switch to Google sign-in (OAuth), which needs a Google Cloud project.
 - The robot's feed addresses were not all verified from GitHub's servers; check the report after the first runs.
 
 ---

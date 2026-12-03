@@ -9,7 +9,7 @@ Last reviewed: 19 Nov 2026
 ## Who she is
 - Pharmacy graduate with an MSc in Biotechnology and Pharmaceutics.
 - Indonesian citizen, living in or near London. Needs a UK visa route (international student or Skilled Worker sponsorship).
-- About two years of unsuccessful UK job applications. Not a registered UK pharmacist (no GPhC registration).
+- Has been applying for UK roles for a while; looking for one that sponsors a visa and builds a research profile. Not a registered UK pharmacist (no GPhC registration).
 - Beginner in R, Python, statistics and machine learning (learning in the Cornelieur app).
 
 ## What she wants (in order)
