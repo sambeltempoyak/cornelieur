@@ -21,6 +21,19 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-03 · My files moves into the Library
+- **Who:** Ocha (via Claude)
+- **Asked for:** remove the separate documents page, since the Library is now where her documents live.
+- **What changed:**
+  - "My files" is gone from the menu. Its upload box and the list of filed files are now the Library's "Upload & read" tab.
+  - Old links to `#/files` open that tab, and the Read page's link points there.
+  - Uploading, the readable copies and Drive filing all work as before.
+  - Version v2.5.
+- **Files:** `index.html`, `js/app.js`, `js/library.js`, `js/files.js`, `js/read.js`, `CLAUDE.md` (map), `README.md`, `docs/CHANGELOG.md`
+- **Revert to:** 91197a6
+- **If it breaks:** open Library → Upload & read and drop a small PDF; it should file to Drive. If it doesn't, revert this commit. No saved data changed.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-03 · Progress: application pack, in-app reading and a to-do list
 - **Who:** Ocha (via Claude)
 - **Asked for:** pick a PhD from the radar, draft every file it needs in her voice, and show the drafts and what's left to do inside the app.

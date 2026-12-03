@@ -94,13 +94,13 @@ export async function readEntry(entry) {
 }
 
 /* ---------- the page ---------- */
-export async function renderFiles(el, sub) {
+export async function renderFiles(el, sub, opts = {}) {
   let idx = { files: [] }, loadErr = '';
   const state = { cat: 'all', q: '' };
-  el.innerHTML = `
+  el.innerHTML = (opts.embedded ? `<p class="muted" style="margin-top:0">Drop a CV, transcript, draft or journal paper. Cornelieur files it in your Drive, makes a phone-friendly copy, and Claude adds it to your Library shelves at the next check.</p>` : `
     <div class="eyebrow">My files</div>
     <h1>Drop it here. I'll file it.</h1>
-    <p class="lede">CVs, transcripts, drafts, journal papers: upload anything, once. Cornelieur works out what it is, files it in the right folder in your Google Drive, and makes an easy-to-read copy for your phone.</p>
+    <p class="lede">CVs, transcripts, drafts, journal papers: upload anything, once. Cornelieur works out what it is, files it in the right folder in your Google Drive, and makes an easy-to-read copy for your phone.</p>`) + `
     <div id="fStatus"></div>
     <label class="dropzone" id="fdz"><input type="file" id="ff" multiple accept=".pdf,.docx,.txt,.md,.markdown" hidden>
       <span class="dz-ico">📥</span><b>Drop files here, or tap to choose</b><small class="muted">PDF · Word (.docx) · text · Markdown</small></label>

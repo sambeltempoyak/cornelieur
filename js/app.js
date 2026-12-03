@@ -35,7 +35,7 @@ const app = document.getElementById('app');
 function route() {
   const hash = location.hash.replace(/^#\/?/, '') || 'home';
   const [page, ...rest] = hash.split('/');
-  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page || (page === 'lesson' && a.dataset.nav === 'learn') || (page === 'setup' && a.dataset.nav === 'learn') || ((page === 'connect' || page === 'signedin') && a.dataset.nav === 'settings')));
+  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page || (page === 'lesson' && a.dataset.nav === 'learn') || (page === 'setup' && a.dataset.nav === 'learn') || ((page === 'connect' || page === 'signedin') && a.dataset.nav === 'settings') || (page === 'files' && a.dataset.nav === 'library')));
   getStall().detach();
   app.innerHTML = '';
   document.querySelectorAll('.modal-bg').forEach(m => m.remove());
@@ -49,7 +49,7 @@ function route() {
       case 'lesson': renderLesson(app, sub[0]); break;
       case 'setup': renderSetup(app, sub[0]); break;
       case 'read': renderRead(app, sub); break;
-      case 'files': renderFiles(app, sub); break;
+      case 'files': renderLibrary(app, ['upload', ...sub]); break;   // My files now lives inside Library
       case 'library': renderLibrary(app, sub); break;
       case 'progress': renderProgress(app); break;
       case 'connect': connectLink(sub[0]); break;
@@ -350,7 +350,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.4 · 3 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.5 · 3 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;

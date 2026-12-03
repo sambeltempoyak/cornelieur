@@ -5,6 +5,7 @@ import { esc, $, $$, fmtDate, toast } from './util.js';
 import { connected, list, getText, FILE_INDEX } from './drive.js';
 import { DIR_MAP } from './folders.js';
 import { renderMd } from './md.js';
+import { renderFiles } from './files.js';
 
 const ROOT = DIR_MAP.lib;
 let cache = null, cacheAt = 0;
@@ -31,15 +32,16 @@ const AUTH = { self: ['Written by me', 'good'], assisted: ['Mine + AI help', 'wa
 const VOICE = { high: ['Strong voice', 'good'], medium: ['Some voice', 'water'], low: ['Generic', 'warn'], none: ['', ''] };
 const authChip = a => { const x = AUTH[a] || AUTH.unclear; return `<span class="chip ${x[1]}">${x[0]}</span>`; };
 const voiceChip = v => { const x = VOICE[v] || VOICE.none; return x[0] ? `<span class="chip ${x[1]}">${x[0]}</span>` : ''; };
-const TABS = [['', 'Overview'], ['documents', 'Documents'], ['voice', 'My voice'], ['experience', 'Experience'], ['stories', 'Stories']];
+const TABS = [['', 'Overview'], ['documents', 'Documents'], ['upload', 'Upload & read'], ['voice', 'My voice'], ['experience', 'Experience'], ['stories', 'Stories']];
 
 export async function renderLibrary(el, sub = []) {
   const tab = sub[0] || '';
   el.innerHTML = `<div class="eyebrow">Library</div><h1>Your words, your record</h1>
-    <p class="lede">Every document you've made, how you write, and what you've done. Claude reads this before writing anything for an application, so it sounds like you and only uses true facts. New file? Drop it in <a href="#/files">My files</a> and Claude adds it here.</p>
+    <p class="lede">Every document you've made, how you write, and what you've done. Claude reads this before writing anything for an application, so it sounds like you and only uses true facts. New file? Drop it in <a href="#/library/upload">Upload &amp; read</a>.</p>
     <nav class="tabs">${TABS.map(([id, l]) => `<a href="#/library${id ? '/' + id : ''}" class="${tab === id ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <div id="libBody"><p class="muted">Opening your library…</p></div>`;
   const body = $('#libBody', el);
+  if (tab === 'upload') { body.innerHTML = ''; return renderFiles(body, sub.slice(1), { embedded: true }); }
   if (!connected()) { body.innerHTML = `<div class="notice">Your library lives in your private Google Drive. Connect Drive on this device first (<a href="#/settings">Settings → Google Drive</a>), then come back.</div>`; return; }
   let L;
   try { L = await loadLibrary(); } catch (e) { body.innerHTML = `<div class="notice dew">Couldn't open the library: ${esc(e.message)}</div>`; return; }

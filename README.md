@@ -158,6 +158,7 @@ If a patch changes `apps-script/Code.gs`: open your script, replace everything w
 ---
 
 ## 6a. Library and Progress (Dec 2026)
+- **Library** also holds the old **My files** page as its "Upload & read" tab (Dec 2026); the menu item is gone and `#/files` opens that tab.
 - **Library** shows what Claude keeps in Drive `04 Library`: every document she has written (with who wrote it: her, her + AI, AI, someone else), her writing voice, her experience facts and stories. Claude uses it to write applications in her own voice.
 - **Progress** shows every application: what is prepared, what was sent, and who answered. Claude adds steps from her chats and from a daily email check. The page works out "gone quiet" and "likely ghosted" by itself.
 - Both use the existing Drive actions (list/get). **No Apps Script change is needed.** Claude can only *add* files there, so each update is a new dated snapshot and the app reads the newest.
