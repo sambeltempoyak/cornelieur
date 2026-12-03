@@ -36,22 +36,20 @@ docs/             weekly scout prompt, feed strategy
 ```
 Every push to `main` triggers "Update radar and publish". The site updates about 3 minutes later.
 
-## 3. What you may change, what needs Ejak, what you never touch
+## 3. What you may change, and what you never touch
 
-**Fine to do when Ocha asks (push to `main` once she says yes):**
-- Wording, labels, help text, the jokes (`js/jokes.js`), lesson text and exercises (`js/lessons.js`).
-- Small layout or style tweaks in `css/style.css` that stay inside the Cornelieur style (section 5).
-- Radar keywords and feeds in `config/sources.json`, and researcher settings in `config/people.json`.
-- Her profile in `config/ocha-profile.md`. **The repo is public:** no surname, phone, email, address, passport, visa or ID numbers, and nothing she would not want strangers to read.
-- Small bug fixes that touch one or two files.
+**Ocha decides. Once she says yes, the change goes straight to `main`.** No pull requests and no waiting for Ejak. This includes new pages and features, removing or restructuring things, styles, lessons, radar settings and bug fixes. Ejak is kept informed afterwards (step 12 in section 4); he does not approve beforehand.
 
-**Bigger changes: put them on a branch and open a pull request for Ejak.** Don't push these to `main`:
-- A new page or feature, removing a feature, or restructuring a page.
-- Anything in `js/util.js` (the saved state), `js/drive.js` or the Drive sync, `js/stall.js` or `assets/stall/`.
-- Adding a library or CDN, or changing a pinned version.
-- Anything in `scripts/` (the robot).
-- Anything that changes how her progress is saved.
-- Branch name: `ocha/<short-topic>`, for example `ocha/bigger-font-learn`. In the PR description, write in plain words what changed and why she asked for it. Then tell Ocha: "This one is bigger, so I've sent it to Ejak to check. He'll put it live."
+**Small changes** (wording, jokes, lessons, colours or layout within the style, `config/sources.json` keywords and feeds, `config/people.json`, a one- or two-file bug fix): follow section 4 as written.
+
+**Bigger changes need extra care, but still no approval.** These are: a new page or feature; removing or restructuring something; anything in `js/util.js`, `js/drive.js` or the Drive sync, `js/stall.js` or `assets/stall/`; adding a library or CDN, or changing a pinned version; anything in `scripts/` (the robot); anything that touches how her progress is saved. For these:
+- Before you start, tell Ocha in plain words what will change and anything she would lose or notice, e.g. "the Files tab moves into the More menu". Wait for her yes.
+- Test in a real browser (section 6), not only `node --check`. Check every page you touched at phone and desktop width, and check that her existing progress still loads.
+- Note the commit hash from before your change, so you can revert to it at once if something breaks.
+- Push it as one commit (or a few clear ones) so a single revert can undo it.
+- After it is live, open the site yourself if you can and click through the changed pages once more.
+
+**Her profile** (`config/ocha-profile.md`) is fine to edit. **The repo is public:** no surname, phone, email, address, passport, visa or ID numbers, and nothing she would not want strangers to read. Personal material (CVs, letters, her writing) belongs in her Drive, read by the app at runtime, never in the repo.
 
 **Never:**
 - Edit anything in `data/`. The robot and the scout overwrite it. If something in the radar is wrong, fix the cause (keywords in `config/`, code in `js/radar.js`) or tell Ejak.
@@ -68,14 +66,15 @@ Every push to `main` triggers "Update radar and publish". The site updates about
 3. **Understand before editing.** Read the files involved. Don't rewrite a file you haven't read in full. Keep each change small and focused on what she asked for.
 4. **Restate the change to Ocha in one or two plain sentences** ("I'll make the Learn text bigger and change the button to blush pink"). For anything visual, show her a screenshot or describe the before and after.
 5. **Test** (section 6).
-6. **Bump the version** for any change she can see: in `js/app.js`, About section, `v2.1 · 27 Nov 2026` → next minor (`v2.2 · <today's date>`). She can then check Settings → About to confirm the update arrived.
+6. **Bump the version** for any change she can see: in `js/app.js`, About section, raise the minor number and set today's date (e.g. `v2.2 · 3 Dec 2026` → `v2.3 · <today's date>`). She can then check Settings → About to confirm the update arrived.
 7. **Ask her "Shall I put it live?"** and wait for a yes. Do not push without it.
 8. **Commit:**
    - Author: `git -c user.name="Ocha (via Claude)" -c user.email="<her GitHub noreply email>" commit ...`. Ejak's sessions then find her changes with `git log --author=Ocha`.
    - Message: a short summary line, then a blank line, then what changed and why, in plain English. Example: `Learn: bigger lesson text on phones` followed by `Ocha found the lesson text too small on her iPhone; raised from 15px to 17px.`
-9. **Push safely:** `git pull --rebase origin main`, then `git push origin main`. If the push is rejected, pull with rebase again and retry. If a rebase conflict is in `data/`, keep the remote version (theirs). For any other conflict, stop and tell Ocha you've asked Ejak to look, then open a PR from a branch instead.
+9. **Push safely:** `git pull --rebase origin main`, then `git push origin main`. If the push is rejected, pull with rebase again and retry. If a rebase conflict is in `data/`, keep the remote version (theirs). For any other conflict, keep both sides' intent: someone else's change must survive alongside hers. If you can't tell how to combine them, run `git rebase --abort`, don't push, tell Ocha it has to wait a moment, and open a GitHub issue for Ejak describing the clash.
 10. **Confirm it's live.** Check the latest "Update radar and publish" run in Actions, if you can see it, and wait until it's green (about 3 minutes). Then tell Ocha: "It's live. Close and reopen the tab (or press Ctrl+Shift+R on a laptop), and Settings → About should say v2.x."
 11. **If the run is red,** or she says something broke, revert it: `git revert <sha>`, commit as above, push. Tell her it's undone, in one sentence.
+12. **Keep Ejak informed (after, not before).** Small changes: the commit message is enough, since he reads `git log --author=Ocha`. Bigger changes (section 3): also open a GitHub issue titled `FYI: <what changed>` with a few plain lines: what Ocha asked for, what changed, which files, the commit hash, and how to revert. This is a heads-up, not a request for approval; don't wait for an answer.
 
 **Undo on request:** if Ocha says "undo that" or "put it back", revert her last commit(s) with `git revert`. Never use reset or force-push.
 
@@ -95,7 +94,7 @@ Every push to `main` triggers "Update radar and publish". The site updates about
 - Short and warm. No code, no file paths, no jargon unless she asks. She doesn't like long messages.
 - Reply in the language she writes in (Indonesian or English).
 - Always tell her what will change, wait for her yes, then tell her when it's live and how to see it.
-- If she asks for something on the "Ejak" or "never" lists, say kindly that this part needs Ejak, and offer to send it to him as a pull request.
+- She doesn't need Ejak's permission for changes to the app. Only the "never" list (section 3) needs him: say kindly that this part has to be done by Ejak, and offer to open a GitHub issue asking him.
 - If anything goes wrong and you can't fix it in one try, revert it, tell her it's back to how it was, and say Ejak will look.
 
 ## 8. Keep this file and the README true
