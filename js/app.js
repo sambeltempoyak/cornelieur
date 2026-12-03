@@ -4,7 +4,7 @@ import { renderLearn, renderLesson, nextLesson, renderSetup, reviewCount } from 
 import { renderRead, paperOfDay } from './read.js';
 import { jokeOfDay, randomJoke } from './jokes.js';
 import { renderFiles } from './files.js';
-import { renderLibrary } from './library.js';
+import { renderLibrary, loadLibrary } from './library.js';
 import { renderProgress } from './progress.js';
 import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState } from './drive.js';
 import { VERDICT } from './analyze.js';
@@ -178,6 +178,18 @@ function stallCardHTML(H, sel) {
   </div>`;
 }
 
+/* One quiet line on Today: the newest thing Claude added to the Library or Progress (last 14 days). */
+async function fromClaude(el) {
+  if (!connected()) return;
+  try {
+    const L = await loadLibrary(), a = (L.index.activity || [])[0];
+    const box = el.querySelector('#fromClaude'); if (!box || !a || daysLeft(a.date) < -14) return;
+    box.innerHTML = `<span class="fc-dot">✦</span><span><b>New from Claude</b> · ${esc(a.text)}</span><em>${/progress|application|reply|submitted/i.test(a.text) ? 'Progress' : 'Library'} ›</em>`;
+    if (!/progress|application|reply|submitted/i.test(a.text)) box.href = '#/library';
+    box.hidden = false;
+  } catch (_) { /* offline: stay quiet */ }
+}
+
 async function renderHome(el) {
   const s = S();
   const low = s.energy === 'low';
@@ -202,6 +214,7 @@ async function renderHome(el) {
       </div>
     </div>
   </div>
+  <a class="from-claude" id="fromClaude" href="#/progress" hidden></a>
   <section class="stall" aria-label="Your flower stall">
     <div class="stall-view" id="stallView" tabindex="0" data-mode="${mode}" aria-label="Your flower stall: each pot holds one part of today. Use the tags, or the arrow keys to browse.">
       <img class="stall-poster" src="${POSTER}" alt="Your watercolour flower stall: a striped awning over five pots of flowers on a wooden crate" draggable="false">
@@ -248,6 +261,7 @@ async function renderHome(el) {
     <div class="eyebrow">${pot('paper', 'xs')}Paper of the day</div>
     <div id="homePaper"><p class="muted">Finding one open-access review in your interests…</p></div>
   </section>`;
+  fromClaude(el);
 
   $('[data-theme-btn]', el).onclick = cycleTheme;
   const newJoke = () => { H.joke = randomJoke(); $('#joke', el).textContent = H.joke; const sj = $('#scJoke', el); if (sj) sj.textContent = H.joke; stall.hearts('relief', 5); };

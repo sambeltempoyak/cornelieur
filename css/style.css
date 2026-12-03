@@ -697,3 +697,8 @@ html[data-theme=dark] .pg-fig{background:#1F3436}html[data-theme=dark] .pg-fig.w
 html[data-theme=dark] .pg-fig.bad{background:#3A2A2D}html[data-theme=dark] .pg-fig.good{background:#1F3527}
 html[data-theme=dark] .lib-fact.unconf{background:linear-gradient(90deg,#3A2F1F,transparent 70%)}
 html[data-theme=dark] .lib-legend{color:var(--ink)}
+.from-claude{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:12px;padding:9px 14px;margin:-4px 0 14px;text-decoration:none;color:var(--ink);font-size:14px}
+.from-claude[hidden]{display:none}
+.from-claude b{color:var(--forest)}
+.from-claude em{margin-left:auto;font-style:normal;color:var(--indigo);font-weight:600;white-space:nowrap}
+.fc-dot{color:var(--indigo)}
