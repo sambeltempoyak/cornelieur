@@ -1,108 +1,99 @@
 {
  "_help": "Written by the weekly Claude scout (docs/weekly-scout-prompt.md). Same item format as opportunities.json, plus optional 'why', 'steps' and, for PhDs, 'research' (supervisors, publications, reading, angle). Top-level 'enrich' maps robot item ids to a research object.",
- "updated": "2026-11-26",
+ "updated": "2026-12-03",
  "items": [
   {
-   "id": "scout-lido-dtp-2027",
-   "title": "LIDo BBSRC Doctoral Training Partnership: fully funded biosciences PhDs (2027 entry)",
-   "org": "London Interdisciplinary Biosciences Consortium (LIDo), admissions via UCL",
-   "link": "https://www.lido-dtp.ac.uk/apply",
+   "id": "scout-ljmu-vc-phd-2027",
+   "title": "Vice-Chancellor PhD Scholarship (LJMU VC PhD Scholarships 2027)",
+   "org": "Liverpool John Moores University",
+   "link": "https://www.ljmu.ac.uk/research/phd-studentship-application",
    "type": "phd",
-   "summary": "London consortium offering about 26 four-year BBSRC studentships, with a stipend at the UKRI London rate (£23,805). Up to 7 places cover full overseas fees for international students; visa and relocation costs are not covered. Needs a first/high 2:1 or a relevant Master's and IELTS 7.0 (6.5 per part); closes 1 Dec 2026 at 17:00.",
-   "deadline": "2026-12-01",
-   "location": "London",
+   "summary": "LJMU's university-wide PhD scholarship round: a permanent LJMU academic applies together with the student on a project they shape jointly. Open to UK and non-UK citizens; a full-time award runs 3 years and pays course fees, a stipend and a £1,600/yr bench fee (confirm international fee cover with LJMU).",
+   "deadline": "2027-01-29",
+   "location": "Liverpool",
    "source": "found by weekly scout",
    "intl": true,
-   "published": "2026-11-19",
-   "why": "London-based, King's Institute of Pharmaceutical Science recruits PhD students through LIDo, and her Master's meets the entry bar.",
+   "published": "2026-12-03",
+   "why": "Lets her pitch her own pharmaceutics or drug delivery project in LJMU's School of Pharmacy and Biomolecular Sciences, and it is open to international applicants.",
    "steps": [
-    "Today: browse the LIDo 2027 project list and shortlist rotations linked to drug delivery, pharmacology or antimicrobials (KCL/UCL groups)",
-    "Check the IELTS 7.0 requirement or whether her MSc counts as English evidence",
-    "Draft the personal statement around her pharmaceutics MSc and why interdisciplinary bioscience",
-    "Line up two referees now and ask them to submit early",
-    "Submit before 17:00 UK time on 1 Dec 2026"
+    "Read the LJMU pharmaceutics staff profiles in the research card and pick 1-2 whose work matches her MSc",
+    "Email them by mid-December with CV and a half-page project idea asking if they would be lead supervisor",
+    "Email LJMU International Admissions to confirm English test and that international fees are covered",
+    "Agree the proposal text with the supervisor so they can submit it before 5pm on 29 Jan 2027"
    ],
    "research": {
-    "checked": "2026-11-26",
-    "angle": "My MSc in Biotechnology and Pharmaceutics trained me in formulation and nanoparticle carriers; I would like to apply that to polymer and nanoscale delivery systems such as the electrospun fibres and printed dosage forms developed at the UCL School of Pharmacy.",
+    "checked": "2026-12-03",
+    "angle": "My MSc in Biotechnology and Pharmaceutics trained me in formulation and nanoparticle drug delivery, and I would like to build on that with your work on lipid and polymeric carriers and advanced dosage forms at LJMU.",
     "supervisors": [
      {
-      "name": "Dr Gareth R. Williams",
-      "role": "Senior Lecturer (as stated on the UCL page)",
-      "dept": "UCL School of Pharmacy, University College London",
-      "profile": "https://www.ucl.ac.uk/pharmacy/people/dr-gareth-williams",
-      "focus": "Electrospun and electrosprayed polymer systems for solubility and extended release, layered hydroxide carriers and vaccine adjuvants; UCL is a LIDo partner (not confirmed in the 2027 project list)."
+      "name": "Dr Iftikhar Khan",
+      "role": "Lecturer/Senior Lecturer in Pharmaceutics",
+      "dept": "School of Pharmacy and Biomolecular Sciences, Liverpool John Moores University",
+      "profile": "https://ljmu.ac.uk/about-us/staff-profiles/faculty-of-science/pharmacy-and-biomolecular-sciences/iftikhar-khan",
+      "focus": "Micro- and nano-scale lipid and polymeric drug delivery for the lung and oral routes, including scale-up; LJMU pharmacy staff, not named on the advert"
      },
      {
-      "name": "Prof Abdul W. Basit",
-      "role": "Professor of Pharmaceutics",
-      "dept": "UCL School of Pharmacy, University College London",
-      "profile": "https://www.ucl.ac.uk/pharmacy/people/professor-abdul-basit",
-      "focus": "Oral drug delivery, gut microbiome and 3D printing of medicines; leads a large group with PhD students (not confirmed in the 2027 project list)."
+      "name": "Dr Raida Al Kassas",
+      "role": "Academic staff",
+      "dept": "School of Pharmacy and Biomolecular Sciences, Liverpool John Moores University",
+      "profile": "https://www.ljmu.ac.uk/about-us/staff-profiles/faculty-of-science/pharmacy-and-biomolecular-sciences/raida-al-kassas",
+      "focus": "Nanoparticle and lipid-based carriers for eye, skin and oral delivery, including chitosan nanoparticles and implants; LJMU pharmacy staff, not named on the advert"
+     },
+     {
+      "name": "Dr Matt Roberts",
+      "role": "Reader in Pharmaceutics",
+      "dept": "School of Pharmacy and Biomolecular Sciences, Liverpool John Moores University",
+      "profile": "https://ljmu.ac.uk/about-us/staff-profiles/faculty-of-science/pharmacy-and-biomolecular-sciences/matt-roberts",
+      "focus": "Solid dosage form formulation and manufacture, sustained-release matrices, paediatric delivery and 3D-printed oral films; LJMU pharmacy staff, not named on the advert"
      }
     ],
     "publications": [
      {
-      "title": "Thermoresponsive electrospun fibres for anticancer drug delivery",
-      "by": "Fatimah & Williams",
-      "venue": "Next Materials",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/j.nxmate.2025.100492"
-     },
-     {
-      "title": "Layered terbium hydroxides for simultaneous drug delivery and imaging",
-      "by": "Strimaite, Harman, Duan, Wang, Davies & Williams",
-      "venue": "Dalton Transactions",
-      "year": 2021,
-      "link": "https://doi.org/10.1039/d1dt01251g"
-     },
-     {
-      "title": "Inkjet Printing of Pharmaceuticals",
-      "by": "Carou-Senra, Rodríguez-Pombo, Awad, Basit, Alvarez-Lorenzo & Goyanes",
-      "venue": "Advanced Materials",
+      "title": "Impact of dispersion media and carrier type on spray-dried proliposome powder formulations loaded with beclomethasone dipropionate for their pulmonary drug delivery via a next generation impactor",
+      "by": "Khan, Al-Hasani, Khan et al.",
+      "venue": "PLoS ONE",
       "year": 2023,
-      "link": "https://doi.org/10.1002/adma.202309164"
+      "link": "https://doi.org/10.1371/journal.pone.0281860"
      },
      {
-      "title": "Semi-solid extrusion 3D printing in drug delivery and biomedicine: Personalised solutions for healthcare challenges",
-      "by": "Seoane-Viaño, Januskaite, Alvarez-Lorenzo, Basit & Goyanes",
-      "venue": "Journal of Controlled Release",
+      "title": "Chitosan nanoparticles for enhancing drugs and cosmetic components penetration through the skin",
+      "by": "Ta, Ting, Harwood et al. & Al-Kassas",
+      "venue": "European Journal of Pharmaceutical Sciences",
       "year": 2021,
-      "link": "https://doi.org/10.1016/j.jconrel.2021.02.027"
+      "link": "https://doi.org/10.1016/j.ejps.2021.105765"
+     },
+     {
+      "title": "The Use of Micro-Ribbons and Micro-Fibres in the Formulation of 3D Printed Fast Dissolving Oral Films",
+      "by": "Algellay, Roberts, Bosworth et al.",
+      "venue": "Pharmaceuticals",
+      "year": 2023,
+      "link": "https://doi.org/10.3390/ph16010079"
      }
     ],
     "reading": [
      {
-      "title": "Characterisation of polymeric nanoparticles for drug delivery",
-      "authors": "Floyd et al.",
-      "year": 2025,
-      "link": "https://doi.org/10.1039/d5nr00071h",
-      "level": "start",
-      "why": "Open-access review co-written at UCL on the characterisation methods any nanocarrier project uses."
-     },
-     {
-      "title": "Technologies and Formulation Design of Polysaccharide-Based Hydrogels for Drug Delivery",
-      "authors": "Auriemma et al.",
+      "title": "Engineering precision nanoparticles for drug delivery",
+      "authors": "Mitchell et al.",
       "year": 2020,
-      "link": "https://doi.org/10.3390/molecules25143156",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7717100",
       "level": "start",
-      "why": "Readable open-access overview of formulation design for polymer delivery systems."
+      "why": "Clear overview of how nanoparticle design controls delivery; links her MSc work to all three groups"
      },
      {
-      "title": "Semi-solid extrusion 3D printing in drug delivery and biomedicine: Personalised solutions for healthcare challenges",
-      "authors": "Seoane-Viaño et al.",
-      "year": 2021,
-      "link": "https://doi.org/10.1016/j.jconrel.2021.02.027",
-      "level": "deeper",
-      "why": "The Basit group's approach to printed personalised dosage forms; free accepted manuscript on UCL Discovery."
+      "title": "Inhalable microparticles as drug delivery systems to the lungs in a dry powder formulations",
+      "authors": "Knap et al.",
+      "year": 2022,
+      "link": "https://doi.org/10.1093/rb/rbac099",
+      "level": "start",
+      "why": "Open-access review of dry powders for inhalation, background to Dr Khan's proliposome work"
      },
      {
-      "title": "Layered terbium hydroxides for simultaneous drug delivery and imaging",
-      "authors": "Strimaite et al.",
-      "year": 2021,
-      "link": "https://doi.org/10.1039/d1dt01251g",
+      "title": "Impact of dispersion media and carrier type on spray-dried proliposome powder formulations loaded with beclomethasone dipropionate for their pulmonary drug delivery via a next generation impactor",
+      "authors": "Khan et al.",
+      "year": 2023,
+      "link": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10010524/",
       "level": "deeper",
-      "why": "Open-access example of Williams' inorganic carrier work, useful for a first email."
+      "why": "Open-access example of the group's spray-drying and impactor methods, useful before the first email"
      }
     ]
    }
@@ -129,180 +120,91 @@
    ]
   },
   {
-   "id": "scout-ucl-amr-cdt-2027",
-   "title": "PhD Studentships in Engineering Solutions for Antimicrobial Resistance (EPSRC/BBSRC CDT, 2027 entry)",
-   "org": "UCL – EPSRC & BBSRC Centre for Doctoral Training in Engineering Solutions for AMR",
-   "link": "https://www.jobs.ac.uk/job/DTO944/",
+   "id": "scout-manchester-nanomip-brca2",
+   "title": "FSE PhD President's Doctoral Scholarship: Sensing BRCA2 Loss: Synthetic Antibodies for Precision Prostate Cancer Treatment",
+   "org": "University of Manchester, Faculty of Science and Engineering (Chemical Engineering)",
+   "link": "https://www.jobs.ac.uk/job/DTP664/fse-phd-president-s-doctoral-scholarship-sensing-brca2-loss-synthetic",
    "type": "phd",
-   "summary": "A four-year, fully funded UKRI PhD programme at UCL with nine 2027 projects; the 'Novel Therapies' ones (antibiotic-sensitising enzyme inhibitors, antibacterial peptide pseudo-capsids, a mycobacterial drug target) suit her best. International applicants are welcome, but places are limited and offers depend on the host university agreeing a fee waiver.",
-   "deadline": "2026-12-13",
-   "location": "London (UCL)",
+   "summary": "A 4-year funded PhD making molecularly imprinted polymer nanoparticles (nanoMIPs) that act like antibodies to detect BRCA2 loss in prostate cancer tissue, to help pick patients for PARP inhibitors. Open to home and international applicants; UKRI stipend plus £1,000/yr and a research budget, with fees covered by the President's scheme.",
+   "deadline": "2026-12-18",
+   "location": "Manchester",
    "source": "found by weekly scout",
    "intl": true,
-   "published": "2026-11-10",
-   "why": "Antimicrobial therapeutics in London, with a lead supervisor whose group also works on liposomal antibiotic delivery.",
+   "published": "2026-12-03",
+   "why": "Polymer nanoparticle synthesis and characterisation sits right next to her MSc nanoparticle and formulation training, and the scholarship is open to international students.",
    "steps": [
-    "Read the 'Available Projects' page and rank 2-3 Novel Therapies projects",
-    "Email Dr Castagnolo before applying, linking her MSc formulation work to the group's liposome antibiotic delivery paper",
-    "Ask the CDT team how many international places there are and how the fee waiver works",
-    "Draft the application form answers now",
-    "Submit by 23:59 on 13 Dec 2026 (interviews in Feb 2027)"
+    "Read the Peeters lab papers in the research card this week",
+    "Email Prof Marloes Peeters with CV and a short note on her nanoparticle work, as the advert recommends",
+    "Prepare transcripts, English test and two referees",
+    "Submit the Manchester application before 18 Dec 2026"
    ],
    "research": {
-    "checked": "2026-11-26",
-    "angle": "My MSc in Biotechnology and Pharmaceutics gave me formulation and microbiology-assay skills that fit the Castagnolo group's work on making antibiotics work again against Gram-negative and mycobacterial bacteria, including liposome-based delivery of moxifloxacin.",
+    "checked": "2026-12-03",
+    "angle": "My MSc in Biotechnology and Pharmaceutics focused on making and characterising nanoparticles, which fits your nanoMIP work; I would like to apply it to detecting BRCA2 loss for precision prostate cancer treatment.",
     "supervisors": [
      {
-      "name": "Dr Daniele Castagnolo",
-      "role": "Academic staff, Organic Chemistry & Chemical Biology",
-      "dept": "Department of Chemistry, UCL",
-      "profile": "https://www.ucl.ac.uk/chemistry/people/academic-staff",
-      "focus": "Antibacterial and antitubercular medicinal chemistry and antibiotic adjuvants; lead on a 2027 CDT project (cyclopropane fatty acid synthases)."
-     },
-     {
-      "name": "Dr Dimitrios Evangelopoulos",
-      "role": "Lecturer in Microbiology",
-      "dept": "UCL Eastman Dental Institute (UCL-TB network)",
-      "profile": "https://www.ucl.ac.uk/medical-sciences/divisions/infection-and-immunity/research/tuberculosis-research/about-us/people",
-      "focus": "Mycobacterial microbiology; co-supervisor on the same 2027 project."
-     },
-     {
-      "name": "Dr Rachael Dickman",
-      "role": "Academic staff",
-      "dept": "Pharmaceutical & Biological Chemistry, UCL School of Pharmacy",
-      "profile": "https://www.ucl.ac.uk/pharmacy/research/pharmaceutical-biological-chemistry",
-      "focus": "Peptide assemblies; co-supervisor on the 2027 antibacterial peptide pseudo-capsid project."
+      "name": "Prof Marloes Peeters",
+      "role": "Chair in Engineering Biology (main supervisor)",
+      "dept": "Chemical Engineering, University of Manchester",
+      "profile": "https://research.manchester.ac.uk/en/persons/marloes-peeters/",
+      "focus": "Molecularly imprinted polymer nanoparticles as synthetic antibodies for biosensing, diagnostics and targeted drug delivery"
      }
     ],
     "publications": [
      {
-      "title": "Liposome-siderophore conjugates loaded with moxifloxacin serve as a model for drug delivery against Mycobacterium tuberculosis",
-      "by": "Maringolo Ribeiro et al., Castagnolo, Chorilli & Pavan",
-      "venue": "International Journal of Pharmaceutics",
+      "title": "Double Imprinted Nanoparticles for Sequential Membrane-to-Nuclear Drug Delivery",
+      "by": "Singla, Broughton, Sullivan et al. & Peeters",
+      "venue": "Advanced Science",
       "year": 2024,
-      "link": "https://doi.org/10.1016/j.ijpharm.2024.124050"
+      "link": "https://doi.org/10.1002/advs.202309976"
      },
      {
-      "title": "Development of Novel Membrane Disrupting Lipoguanidine Compounds Sensitizing Gram-Negative Bacteria to Antibiotics",
-      "by": "Kim, Hind, Fernandes et al. & Castagnolo",
-      "venue": "ACS Medicinal Chemistry Letters",
-      "year": 2024,
-      "link": "https://doi.org/10.1021/acsmedchemlett.3c00460"
+      "title": "Future Perspectives on the Automation and Biocompatibility of Molecularly Imprinted Polymers for Healthcare Applications",
+      "by": "Garg, Singla, Kaur et al. & Peeters",
+      "venue": "Macromolecules",
+      "year": 2025,
+      "link": "https://doi.org/10.1021/acs.macromol.4c01621"
      },
      {
-      "title": "Oxazolidinones as versatile scaffolds in medicinal chemistry",
-      "by": "Fernandes, Scarim, Kim, Wu & Castagnolo",
-      "venue": "RSC Medicinal Chemistry",
-      "year": 2023,
-      "link": "https://doi.org/10.1039/d2md00415a"
+      "title": "Engineering molecularly imprinted polymers for receptor-specific cancer therapeutics",
+      "by": "Tiwari, Hutchinson, Singla et al. & Peeters",
+      "venue": "Nanoscale",
+      "year": 2026,
+      "link": "https://pubs.rsc.org/en/content/articlehtml/2026/nr/d6nr00511j"
      }
     ],
     "reading": [
      {
-      "title": "Oxazolidinones as versatile scaffolds in medicinal chemistry",
-      "authors": "Fernandes et al.",
+      "title": "Molecularly imprinted polymers (MIPs): emerging biomaterials for cancer theragnostic applications",
+      "authors": "Kang et al.",
       "year": 2023,
-      "link": "https://discovery.ucl.ac.uk/id/eprint/10168012/1/d2md00415a.pdf",
+      "link": "https://doi.org/10.1186/s40824-023-00388-5",
       "level": "start",
-      "why": "Open-access review from the lead supervisor's group on a key antibiotic class."
+      "why": "Open-access introduction to MIPs in cancer diagnosis and treatment"
      },
      {
-      "title": "Tuberculosis Drug Discovery: Challenges and New Horizons",
-      "authors": "Fernandes et al.",
-      "year": 2022,
-      "link": "https://doi.org/10.1021/acs.jmedchem.2c00227",
-      "level": "start",
-      "why": "Broad overview of TB drug discovery co-written by Castagnolo (paywalled)"
-     },
-     {
-      "title": "Liposome-siderophore conjugates loaded with moxifloxacin serve as a model for drug delivery against Mycobacterium tuberculosis",
-      "authors": "Maringolo Ribeiro et al.",
+      "title": "Homologous Recombination Repair Deficiency in Metastatic Prostate Cancer: New Therapeutic Opportunities",
+      "authors": "Piombino et al.",
       "year": 2024,
-      "link": "https://doi.org/10.1016/j.ijpharm.2024.124050",
-      "level": "deeper",
-      "why": "Formulation meets antimicrobials: the most direct bridge to her MSc, good for the first email (paywalled)"
-     }
-    ]
-   }
-  },
-  {
-   "id": "scout-swbio-dtp-2027",
-   "title": "SWBio BBSRC Doctoral Training Partnership – fully funded 4-year PhDs starting Sept 2027",
-   "org": "South West Biosciences DTP (Bath, Bristol, Cardiff, Exeter, UWE, Rothamsted)",
-   "link": "https://www.swbio.ac.uk/programme/projects-available",
-   "type": "phd",
-   "summary": "About 37 funded four-year BBSRC studentships across more than 130 advertised projects, including opioid receptor pharmacology and antimicrobial-production projects at Bath. Up to 30% of places go to international students, who do not pay the fee difference; visa and IHS are not covered.",
-   "deadline": "2026-12-02",
-   "location": "South West England / Cardiff",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-11-26",
-   "why": "International fees covered and real pharmacology/antimicrobial projects at Bath, but only 6 days left.",
-   "steps": [
-    "Today: read the Molecular Mechanisms & Pathways project list, especially Prof Bailey's opioid receptor project and Dr Denham's antimicrobial project",
-    "Email the chosen lead supervisor straight away with a short CV",
-    "Register on the application system and submit by midday on Wed 2 Dec 2026",
-    "Note she must start in person in Sept 2027 (no deferral)"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "My pharmacy training in pharmacology and my MSc lab skills fit Bath's opioid receptor pharmacology work, which also studies long-acting buprenorphine, a formulation link; microbiology skills fit Denham's antimicrobial resistance research.",
-    "supervisors": [
-     {
-      "name": "Prof Chris Bailey",
-      "role": "Professor",
-      "dept": "Department of Life Sciences, University of Bath",
-      "profile": "https://researchportal.bath.ac.uk/en/persons/chris-bailey/",
-      "focus": "Opioid receptor desensitisation, tolerance and biased agonism; lead on a SWBio 2027 project."
-     },
-     {
-      "name": "Dr Emma Denham",
-      "role": "Senior Lecturer (accepting doctoral students)",
-      "dept": "Department of Life Sciences, University of Bath",
-      "profile": "https://researchportal.bath.ac.uk/en/persons/emma-denham/",
-      "focus": "Bacterial regulatory RNAs, biofilms and antimicrobial and biocide resistance; lead on a SWBio 2027 project."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Electrophysiological analysis of paraventricular thalamic neurons co-expressing kappa and mu opioid receptors",
-      "by": "Kuijer, Bailey S, Heal, Smith, Wonnacott & Bailey C",
-      "venue": "Neuropharmacology",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/j.neuropharm.2025.110407"
-     },
-     {
-      "title": "A novel G protein-biased agonist at the μ opioid receptor induces substantial receptor desensitisation through G protein-coupled receptor kinase",
-      "by": "Groom et al., Kelly & Bailey",
-      "venue": "British Journal of Pharmacology",
-      "year": 2023,
-      "link": "https://doi.org/10.1111/bph.15334"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Opioid receptor desensitization: mechanisms and its link to tolerance",
-      "authors": "Allouche et al.",
-      "year": 2014,
-      "link": "https://www.frontiersin.org/articles/10.3389/fphar.2014.00280/full",
+      "link": "https://doi.org/10.3390/ijms25094624",
       "level": "start",
-      "why": "Open-access primer on the core idea behind the Bailey project."
+      "why": "Open-access review of BRCA2 loss and PARP inhibitors, the clinical side of the project"
      },
      {
-      "title": "A novel G protein-biased agonist at the μ opioid receptor induces substantial receptor desensitisation through G protein-coupled receptor kinase",
-      "authors": "Groom et al.",
+      "title": "Double Imprinted Nanoparticles for Sequential Membrane-to-Nuclear Drug Delivery",
+      "authors": "Singla et al.",
+      "year": 2024,
+      "link": "https://eprints.whiterose.ac.uk/id/eprint/214782/",
+      "level": "deeper",
+      "why": "The Peeters lab's nanoMIP synthesis and cell-targeting methods in detail, free on White Rose"
+     },
+     {
+      "title": "Modulation of EGFR Activity by Molecularly Imprinted Polymer Nanoparticles Targeting Intracellular Epitopes",
+      "authors": "Piletsky et al.",
       "year": 2023,
-      "link": "https://doi.org/10.1111/bph.15334",
+      "link": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10636853/",
       "level": "deeper",
-      "why": "Recent paper showing the lab's methods, useful before an interview."
-     },
-     {
-      "title": "Electrophysiological analysis of paraventricular thalamic neurons co-expressing kappa and mu opioid receptors",
-      "authors": "Kuijer et al.",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/j.neuropharm.2025.110407",
-      "level": "deeper",
-      "why": "The group's newest research."
+      "why": "Shows nanoMIPs aimed at intracellular protein targets, close to sensing BRCA2"
      }
     ]
    }
@@ -393,95 +295,6 @@
       "link": "https://doi.org/10.3390/antibiotics11121770",
       "level": "deeper",
       "why": "Open-access example of Rahman's antibiotic design work, if she leans towards antimicrobials."
-     }
-    ]
-   }
-  },
-  {
-   "id": "scout-nottingham-bbsrc-dtp-2027",
-   "title": "Nottingham BBSRC Doctoral Training Programme (2027 entry)",
-   "org": "University of Nottingham / Nottingham Trent University",
-   "link": "https://www.nottingham.ac.uk/bbdtp/documents/dla-recruitment/2027-applicant-guidance.pdf",
-   "type": "phd",
-   "summary": "Up to 30 four-year studentships covering fees and UKRI stipend. International applicants can apply (max 30% of the cohort) and successful ones get a scholarship covering the gap between home and international fees; visa and IHS not covered. Apply to one research cluster.",
-   "deadline": "2026-12-08",
-   "location": "Nottingham",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-11-19",
-   "why": "Nottingham is a strong pharmacy school on her list and the fee gap is covered for international winners.",
-   "steps": [
-    "Pick the one research cluster closest to pharmaceutics/biotech",
-    "Apply on the Nottingham portal naming the BBSRC DTP as research topic",
-    "Complete the Microsoft Form with the application number",
-    "Deadline 12 noon UK time, 8 Dec 2026; interviews week of 1 Feb 2027"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "My MSc in Biotechnology and Pharmaceutics fits the Nottingham and NTU carrier groups: degradable polyester nanocarriers (Taresco), CaCO3 microcarriers for biomolecules (Volodkin) and antimicrobial nanoparticles (Cave).",
-    "supervisors": [
-     {
-      "name": "Dr Vincenzo Taresco",
-      "role": "Nottingham Research Fellow / Assistant Professor",
-      "dept": "School of Chemistry, University of Nottingham",
-      "profile": "https://www.nottingham.ac.uk/Chemistry/people/vincenzo.taresco",
-      "focus": "Sustainable degradable polymers for drug delivery; programme partner staff (the 2027 DLA is cluster-based, no named projects)."
-     },
-     {
-      "name": "Dr Dmitry Volodkin",
-      "role": "Associate Professor",
-      "dept": "Chemistry and Forensics, Nottingham Trent University",
-      "profile": "https://www.ntu.ac.uk/staff-profiles/science-technology/dmitry-volodkin",
-      "focus": "Stimuli-responsive CaCO3-templated carriers for drugs, proteins and nucleic acids; group offers PhD research."
-     },
-     {
-      "name": "Dr Gareth Cave",
-      "role": "Academic, Chemistry",
-      "dept": "Chemistry, Nottingham Trent University",
-      "profile": "https://www.ntu.ac.uk/staff-profiles/science-technology/gareth-cave",
-      "focus": "Nanoscale drug transport vehicles and antimicrobial nanoparticle coatings; fits the 'Microbes: Friend or Foe' cluster."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
-      "by": "Jacob et al., Howdle & Taresco",
-      "venue": "Journal of Colloid and Interface Science",
-      "year": 2023,
-      "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
-     },
-     {
-      "title": "Surface-functionalised copper oxide nanoparticles: a pathway to multidrug-resistant pathogen control in medical devices",
-      "by": "Hall, Mekapothula, Coxhill, Craske, Varney, Cave & McLean",
-      "venue": "Nanomaterials",
-      "year": 2024,
-      "link": "https://doi.org/10.3390/nano14231899"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Hard, Soft, and Hard-and-Soft Drug Delivery Carriers Based on CaCO3 and Alginate Biomaterials: Synthesis, Properties, Pharmaceutical Applications",
-      "authors": "Huang et al.",
-      "year": 2022,
-      "link": "https://doi.org/10.3390/pharmaceutics14050909",
-      "level": "start",
-      "why": "Open-access primer on the CaCO3 carriers at the centre of Volodkin's work."
-     },
-     {
-      "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
-      "authors": "Jacob et al.",
-      "year": 2023,
-      "link": "https://doi.org/10.1016/j.jcis.2023.03.124",
-      "level": "deeper",
-      "why": "Taresco's core polyester nanocarrier work, open access."
-     },
-     {
-      "title": "Surface-functionalised copper oxide nanoparticles: a pathway to multidrug-resistant pathogen control in medical devices",
-      "authors": "Hall et al.",
-      "year": 2024,
-      "link": "https://doi.org/10.3390/nano14231899",
-      "level": "deeper",
-      "why": "Links nanoparticle formulation with antimicrobials for the microbes cluster; open access."
      }
     ]
    }
@@ -628,184 +441,109 @@
    }
   },
   {
-   "id": "scout-yorkshire-bioscience-dtp-2027",
-   "title": "Yorkshire Bioscience DTP 2027, incl. 'A modular adhiron-VLP platform for targeted molecular delivery' (Huddersfield)",
-   "org": "Yorkshire Bioscience DTP (University of Huddersfield project)",
-   "link": "https://www.yorkshirebiosciencedtp.ac.uk/apply/",
+   "id": "scout-manchester-ipp-2027",
+   "title": "International Partnership PhD Studentships (FBMH) – October 2027 start",
+   "org": "University of Manchester – Faculty of Biology, Medicine and Health",
+   "link": "https://www.bmh.manchester.ac.uk/study/research/funding-fees/funded-programmes/international-partnership-phd/",
    "type": "phd",
-   "summary": "BBSRC DTP open for 2027 entry; one listed project at Huddersfield builds virus-like particles for targeted delivery. International applicants are accepted at Huddersfield, Bradford, Hull, Leeds, Sheffield and Teesside, but fees are paid at the UK rate unless she wins one of a few very competitive international bursaries; visa and IHS are not covered.",
-   "deadline": null,
-   "location": "Huddersfield (and other Yorkshire universities)",
+   "summary": "Fully funded four-year PhDs with time at a partner university (Sapienza Rome, Stockholm or Vienna). They cover a UKRI-rate stipend, home or international tuition, research costs and travel. International applicants can apply, but awards for them go to 'exceptional' candidates.",
+   "deadline": "2026-12-11",
+   "location": "Manchester + EU partner",
    "source": "found by weekly scout",
    "intl": true,
-   "published": "2026-11-19",
-   "why": "The VLP project is squarely targeted drug delivery, her core subject, though international places are very scarce.",
+   "published": "2026-11-26",
+   "why": "International fees paid in a big pharmacy and pharmacology faculty; check the project list for a pharmacology fit.",
    "steps": [
-    "Confirm the expression of interest deadline on the DTP site (a secondary site says 6 Jan 2027; not verified)",
-    "Email the project supervisor at Huddersfield to ask about international eligibility",
-    "Submit the expression of interest naming this project"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "My biotech and pharmaceutics MSc maps onto the Huddersfield adhiron-VLP targeted delivery project: protein-engineered carriers on the biotech side and Huddersfield's Pharmaceutics and Drug Delivery Centre on the formulation side.",
-    "supervisors": [
-     {
-      "name": "Dr Nicholas McCaul",
-      "role": "Senior Lecturer in Biological Sciences",
-      "dept": "Department of Physical and Life Sciences, University of Huddersfield",
-      "profile": "https://pure.hud.ac.uk/en/persons/nicholas-mccaul/",
-      "focus": "Protein folding and single-domain antibodies; named as contact for the adhiron-VLP delivery project on a third-party listing (official project page not opened)."
-     },
-     {
-      "name": "Prof Barbara Conway",
-      "role": "Professor and Head of Pharmacy",
-      "dept": "Department of Pharmacy, University of Huddersfield",
-      "profile": "https://pure.hud.ac.uk/en/persons/barbara-conway/",
-      "focus": "Drug and antimicrobial delivery, solubility enhancement and nanoparticles; accepting PhD students. DTP partner staff."
-     },
-     {
-      "name": "Dr Kofi Asare-Addo",
-      "role": "Reader in Pharmaceutics",
-      "dept": "Department of Pharmacy, University of Huddersfield",
-      "profile": "https://pure.hud.ac.uk/en/persons/kofi-asare-addo/",
-      "focus": "Dissolution imaging, matrix tablets, solid dispersions and inhaler particles. DTP partner staff."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Chitosan nanoparticles for nasal drug delivery",
-      "by": "Alghareeb, Ekenna, Asare-Addo, Conway & Adebisi",
-      "venue": "Journal of Drug Delivery Science and Technology",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/j.jddst.2025.106623"
-     },
-     {
-      "title": "Drug delivery and formulation development of hesperidin: a systematic review",
-      "by": "Hoang, Timmins, Smith, Conway & Ghori",
-      "venue": "Expert Opinion on Drug Delivery",
-      "year": 2026,
-      "link": "https://doi.org/10.1080/17425247.2025.2581839"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Virus-like particles: preparation, immunogenicity and their roles as nanovaccines and drug nanocarriers",
-      "authors": "Nooraei et al.",
-      "year": 2021,
-      "link": "https://pubmed.ncbi.nlm.nih.gov/33632278/",
-      "level": "start",
-      "why": "Open-access primer on VLPs as drug carriers, the core of the adhiron-VLP project."
-     },
-     {
-      "title": "Chitosan nanoparticles for nasal drug delivery",
-      "authors": "Alghareeb et al.",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/j.jddst.2025.106623",
-      "level": "start",
-      "why": "Review by the Huddersfield pharmaceutics group (paywalled)"
-     },
-     {
-      "title": "Affimer reagents enable targeted delivery of therapeutic agents and RNA via Virus-Like Particles",
-      "authors": "Roberts et al.",
-      "year": 2024,
-      "link": "https://doi.org/10.1016/j.isci.2024.110461",
-      "level": "deeper",
-      "why": "Closest precedent for adhiron/Affimer-targeted VLP delivery; open access."
-     }
-    ]
-   }
+    "Browse the 2027 International Partnership projects and filter for pharmacy/pharmacology",
+    "Email the supervisor of the best-fit project this week",
+    "Submit by Fri 11 Dec 2026 (interviews week of 22 Feb 2027)"
+   ]
   },
   {
-   "id": "scout-bbsrc-nwdp-2027",
-   "title": "BBSRC North West Doctoral Programme in Bioscience (2027/28 entry)",
-   "org": "University of Manchester (with Liverpool)",
-   "link": "https://www.bmh.manchester.ac.uk/study/research/funding-fees/funded-programmes/bbsrc-nwdp/",
+   "id": "scout-portsmouth-islet-signalling",
+   "title": "Decoding cellular signalling networks in pancreatic endocrine function",
+   "org": "University of Portsmouth, School of Medicine, Pharmacy and Biomedical Sciences",
+   "link": "https://www.port.ac.uk/study/postgraduate-research/research-degrees/phd/explore-our-projects/decoding-cellular-signalling-networks-in-pancreatic-endocrine-function",
    "type": "phd",
-   "summary": "Four-year fully funded studentships (fees and UKRI stipend). Non-UK applicants can apply but full awards for international students are limited to exceptional candidates.",
-   "deadline": "2026-12-04",
-   "location": "Manchester / Liverpool",
+   "summary": "A competition-funded 3-year PhD on how receptor signalling in pancreatic islet cells controls hormone release, and why drugs such as antipsychotics cause metabolic side effects. Open to UK and international students; the bursary covers fees and stipend but not visa or IHS, and only a few bursaries are awarded.",
+   "deadline": "2027-01-15",
+   "location": "Portsmouth",
    "source": "found by weekly scout",
    "intl": true,
-   "published": "2026-11-19",
-   "why": "Manchester and Liverpool are on her list and both have drug delivery groups; international applicants are eligible.",
+   "published": "2026-12-03",
+   "why": "A pharmacology project in a pharmacy school that values her pharmacy degree; less formulation-heavy, so she should lead with her pharmacology training.",
    "steps": [
-    "Check the NWDP project list for drug delivery, biotech or antimicrobial projects",
-    "Confirm English language evidence meets the requirement",
-    "Submit by 4 Dec 2026"
+    "Read the Aslanoglou papers on dopamine and islet secretion in the research card",
+    "Email Dr Despoina Aslanoglou with CV and a short note on her pharmacology background",
+    "Apply online quoting project code MPB51020127 before 15 Jan 2027",
+    "Budget separately for visa and IHS, which the bursary does not cover"
    ],
    "research": {
-    "checked": "2026-11-26",
-    "angle": "My pharmaceutics MSc fits Manchester and Liverpool's lipid nanoparticle and long-acting delivery work (McDonald, Rannard) and biologics formulation (Pluen).",
+    "checked": "2026-12-03",
+    "angle": "As a pharmacy graduate with an MSc in Biotechnology and Pharmaceutics, I am interested in how drugs such as antipsychotics affect islet hormone secretion, and would like to add receptor pharmacology to my formulation and biopharmaceutics background.",
     "supervisors": [
      {
-      "name": "Prof Tom McDonald",
-      "role": "Professor in Sustainable Polymer Materials",
-      "dept": "Department of Materials / Chemistry, University of Manchester",
-      "profile": "https://research.manchester.ac.uk/en/persons/tom-mcdonald/",
-      "focus": "Long-acting therapeutics, lipid and polymer nanoparticles; profile shows him accepting PhD students."
+      "name": "Dr Despoina Aslanoglou",
+      "role": "Lecturer in Pharmacology (lead supervisor)",
+      "dept": "School of Medicine, Pharmacy and Biomedical Sciences, University of Portsmouth",
+      "profile": "https://researchportal.port.ac.uk/en/persons/despoina-aslanoglou/",
+      "focus": "Dopamine and adrenergic receptor signalling in human pancreatic islets, studied with BRET assays, to explain drug-induced metabolic side effects"
      },
      {
-      "name": "Dr Alain Pluen",
-      "role": "Senior Lecturer in Pharmacy; PGR Tutor",
-      "dept": "Division of Pharmacy and Optometry, University of Manchester",
-      "profile": "https://research.manchester.ac.uk/en/persons/alain.pluen/",
-      "focus": "Aggregation of biologics, RNA lipid nanoparticles and peptide-based delivery."
-     },
-     {
-      "name": "Dr Richard Campbell",
-      "role": "Senior Lecturer in Physical Pharmacy",
-      "dept": "Division of Pharmacy and Optometry, University of Manchester",
-      "profile": "https://research.manchester.ac.uk/en/persons/richard.campbell/",
-      "focus": "Drug-membrane interactions at interfaces and lung surfactant models; accepts PhD students."
-     },
-     {
-      "name": "Prof Steve Rannard",
-      "role": "Professor",
-      "dept": "Department of Chemistry, University of Liverpool (NWDP partner)",
-      "profile": "https://liverpool.ac.uk/people/steven-rannard",
-      "focus": "Nanomedicine and long-acting HIV formulations in clinical trials."
+      "name": "Prof Darek Gorecki",
+      "role": "Professor of Molecular Medicine (co-supervisor)",
+      "dept": "School of Medicine, Pharmacy and Biomedical Sciences, University of Portsmouth",
+      "profile": "https://www.port.ac.uk/about-us/structure-and-governance/our-people/our-staff/darek-gorecki",
+      "focus": "Purinergic (P2X7) receptor signalling, muscular dystrophy and non-viral gene therapy"
      }
     ],
     "publications": [
      {
-      "title": "Capturing the dynamic integrity of carbocyanine fluorophore-based lipid nanoparticles using the FRET technique",
-      "by": "Long, Turner, Hamill, Natrajan & McDonald",
-      "venue": "Journal of Materials Chemistry B",
-      "year": 2025,
-      "link": "https://doi.org/10.1039/d4tb02653e"
+      "title": "Dopamine regulates pancreatic glucagon and insulin secretion via adrenergic and dopaminergic receptors",
+      "by": "Aslanoglou, Bertera et al. & Freyberg",
+      "venue": "Translational Psychiatry",
+      "year": 2021,
+      "link": "https://doi.org/10.1038/s41398-020-01171-z"
      },
      {
-      "title": "High drug loading solid lipid nanoparticles, nanostructured lipid carriers and nanoemulsions for the dual drug delivery of the HIV drugs darunavir and ritonavir",
-      "by": "Elkateb, Cauldbeck, Niezabitowska, Hogarth, Arnold, Rannard & McDonald",
-      "venue": "JCIS Open",
-      "year": 2023,
-      "link": "https://doi.org/10.1016/j.jciso.2023.100087"
+      "title": "Dual pancreatic adrenergic and dopaminergic signaling as a therapeutic target of bromocriptine",
+      "by": "Aslanoglou, Bertera et al. & Freyberg",
+      "venue": "iScience",
+      "year": 2022,
+      "link": "https://doi.org/10.1016/j.isci.2022.104771"
+     },
+     {
+      "title": "Development of Novel Tools for Dissection of Central Versus Peripheral Dopamine D2-Like Receptor Signaling in Dysglycemia",
+      "by": "Bonifazi, Ellenberger, Farino, Aslanoglou et al.",
+      "venue": "Diabetes",
+      "year": 2024,
+      "link": "https://doi.org/10.2337/db24-0175"
      }
     ],
     "reading": [
      {
-      "title": "Lipid Nanocarriers for Anti-HIV Therapeutics: A Focus on Physicochemical Properties and Biotechnological Advances",
-      "authors": "Faria et al.",
-      "year": 2021,
-      "link": "https://doi.org/10.3390/pharmaceutics13081294",
-      "level": "start",
-      "why": "Open-access overview of SLN/NLC carriers, background for McDonald and Rannard."
-     },
-     {
-      "title": "High drug loading solid lipid nanoparticles, nanostructured lipid carriers and nanoemulsions for the dual drug delivery of the HIV drugs darunavir and ritonavir",
-      "authors": "Elkateb et al.",
-      "year": 2023,
-      "link": "https://doi.org/10.1016/j.jciso.2023.100087",
-      "level": "deeper",
-      "why": "Concrete formulation study joining both groups."
-     },
-     {
-      "title": "Capturing the dynamic integrity of carbocyanine fluorophore-based lipid nanoparticles using the FRET technique",
-      "authors": "Long et al.",
+      "title": "Biological mechanisms of dopamine D2-like receptor agonist therapy in diabetes",
+      "authors": "Freyberg & Codario",
       "year": 2025,
-      "link": "https://doi.org/10.1039/d4tb02653e",
+      "link": "https://doi.org/10.3389/fendo.2025.1532414",
+      "level": "start",
+      "why": "Short open-access review that frames the project's biology"
+     },
+     {
+      "title": "Second-Generation Antipsychotics and Dysregulation of Glucose Metabolism: Beyond Weight Gain",
+      "authors": "Grajales et al.",
+      "year": 2019,
+      "link": "https://doi.org/10.3390/cells8111336",
+      "level": "start",
+      "why": "Open-access review of why antipsychotics disturb glucose control, the clinical problem behind the project"
+     },
+     {
+      "title": "Dopamine signalling in pancreatic islet cells and role in adaptations to metabolic stress",
+      "authors": "Sridhar et al.",
+      "year": 2024,
+      "link": "https://doi.org/10.1093/jpp/rgae049",
       "level": "deeper",
-      "why": "Recent McDonald method for tracking nanoparticle stability; open access."
+      "why": "Recent islet dopamine work from another UK group, good for interview depth; free accepted version on Ulster's repository"
      }
     ]
    }
@@ -894,63 +632,190 @@
    }
   },
   {
-   "id": "scout-manchester-ipp-2027",
-   "title": "International Partnership PhD Studentships (FBMH) – October 2027 start",
-   "org": "University of Manchester – Faculty of Biology, Medicine and Health",
-   "link": "https://www.bmh.manchester.ac.uk/study/research/funding-fees/funded-programmes/international-partnership-phd/",
+   "id": "scout-nottingham-bbsrc-dtp-2027",
+   "title": "Nottingham BBSRC Doctoral Training Programme (2027 entry)",
+   "org": "University of Nottingham / Nottingham Trent University",
+   "link": "https://www.nottingham.ac.uk/bbdtp/documents/dla-recruitment/2027-applicant-guidance.pdf",
    "type": "phd",
-   "summary": "Fully funded four-year PhDs with time at a partner university (Sapienza Rome, Stockholm or Vienna). They cover a UKRI-rate stipend, home or international tuition, research costs and travel. International applicants can apply, but awards for them go to 'exceptional' candidates.",
-   "deadline": "2026-12-11",
-   "location": "Manchester + EU partner",
+   "summary": "Up to 30 four-year studentships covering fees and UKRI stipend. International applicants can apply (max 30% of the cohort) and successful ones get a scholarship covering the gap between home and international fees; visa and IHS not covered. Apply to one research cluster.",
+   "deadline": "2026-12-08",
+   "location": "Nottingham",
    "source": "found by weekly scout",
    "intl": true,
-   "published": "2026-11-26",
-   "why": "International fees paid in a big pharmacy and pharmacology faculty; check the project list for a pharmacology fit.",
+   "published": "2026-11-19",
+   "why": "Nottingham is a strong pharmacy school on her list and the fee gap is covered for international winners.",
    "steps": [
-    "Browse the 2027 International Partnership projects and filter for pharmacy/pharmacology",
-    "Email the supervisor of the best-fit project this week",
-    "Submit by Fri 11 Dec 2026 (interviews week of 22 Feb 2027)"
-   ]
+    "Pick the one research cluster closest to pharmaceutics/biotech",
+    "Apply on the Nottingham portal naming the BBSRC DTP as research topic",
+    "Complete the Microsoft Form with the application number",
+    "Deadline 12 noon UK time, 8 Dec 2026; interviews week of 1 Feb 2027"
+   ],
+   "research": {
+    "checked": "2026-11-26",
+    "angle": "My MSc in Biotechnology and Pharmaceutics fits the Nottingham and NTU carrier groups: degradable polyester nanocarriers (Taresco), CaCO3 microcarriers for biomolecules (Volodkin) and antimicrobial nanoparticles (Cave).",
+    "supervisors": [
+     {
+      "name": "Dr Vincenzo Taresco",
+      "role": "Nottingham Research Fellow / Assistant Professor",
+      "dept": "School of Chemistry, University of Nottingham",
+      "profile": "https://www.nottingham.ac.uk/Chemistry/people/vincenzo.taresco",
+      "focus": "Sustainable degradable polymers for drug delivery; programme partner staff (the 2027 DLA is cluster-based, no named projects)."
+     },
+     {
+      "name": "Dr Dmitry Volodkin",
+      "role": "Associate Professor",
+      "dept": "Chemistry and Forensics, Nottingham Trent University",
+      "profile": "https://www.ntu.ac.uk/staff-profiles/science-technology/dmitry-volodkin",
+      "focus": "Stimuli-responsive CaCO3-templated carriers for drugs, proteins and nucleic acids; group offers PhD research."
+     },
+     {
+      "name": "Dr Gareth Cave",
+      "role": "Academic, Chemistry",
+      "dept": "Chemistry, Nottingham Trent University",
+      "profile": "https://www.ntu.ac.uk/staff-profiles/science-technology/gareth-cave",
+      "focus": "Nanoscale drug transport vehicles and antimicrobial nanoparticle coatings; fits the 'Microbes: Friend or Foe' cluster."
+     }
+    ],
+    "publications": [
+     {
+      "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+      "by": "Jacob et al., Howdle & Taresco",
+      "venue": "Journal of Colloid and Interface Science",
+      "year": 2023,
+      "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
+     },
+     {
+      "title": "Surface-functionalised copper oxide nanoparticles: a pathway to multidrug-resistant pathogen control in medical devices",
+      "by": "Hall, Mekapothula, Coxhill, Craske, Varney, Cave & McLean",
+      "venue": "Nanomaterials",
+      "year": 2024,
+      "link": "https://doi.org/10.3390/nano14231899"
+     }
+    ],
+    "reading": [
+     {
+      "title": "Hard, Soft, and Hard-and-Soft Drug Delivery Carriers Based on CaCO3 and Alginate Biomaterials: Synthesis, Properties, Pharmaceutical Applications",
+      "authors": "Huang et al.",
+      "year": 2022,
+      "link": "https://doi.org/10.3390/pharmaceutics14050909",
+      "level": "start",
+      "why": "Open-access primer on the CaCO3 carriers at the centre of Volodkin's work."
+     },
+     {
+      "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+      "authors": "Jacob et al.",
+      "year": 2023,
+      "link": "https://doi.org/10.1016/j.jcis.2023.03.124",
+      "level": "deeper",
+      "why": "Taresco's core polyester nanocarrier work, open access."
+     },
+     {
+      "title": "Surface-functionalised copper oxide nanoparticles: a pathway to multidrug-resistant pathogen control in medical devices",
+      "authors": "Hall et al.",
+      "year": 2024,
+      "link": "https://doi.org/10.3390/nano14231899",
+      "level": "deeper",
+      "why": "Links nanoparticle formulation with antimicrobials for the microbes cluster; open access."
+     }
+    ]
+   }
   },
   {
-   "id": "scout-imperial-vlp-yeast-ra",
-   "title": "Research Associate in Low-Cost Vaccine Manufacturing in Yeast (Research Assistant grade if no PhD)",
-   "org": "Imperial College London, Department of Chemical Engineering",
-   "link": "https://www.jobs.ac.uk/job/DTS526/research-associate-in-low-cost-vaccine-manufacturing-in-yeast",
-   "type": "job",
-   "summary": "A fixed-term post to Feb 2028 in the Future Vaccine Manufacturing Research Hub, engineering yeast to make virus-like particle vaccines and developing small-scale production and purification with a Bangladeshi manufacturer. Applicants without a PhD are appointed at Research Assistant grade (£45,399-£48,876), above the usual Skilled Worker threshold.",
-   "deadline": "2027-01-03",
-   "location": "South Kensington, London (hybrid)",
-   "source": "found by weekly scout",
-   "intl": null,
-   "published": "2026-11-20",
-   "why": "Biotech/bioprocess role at a big sponsor with no PhD needed at RA grade; a stretch because it assumes yeast strain engineering.",
-   "steps": [
-    "Read the job description and check each essential criterion against her MSc lab work",
-    "Email the hiring lead to ask whether an MSc graduate without yeast experience would be considered and whether the post can be sponsored",
-    "Tailor her CV to protein expression, purification and analytical characterisation",
-    "Write a supporting statement answering each criterion",
-    "Apply before 3 Jan 2027"
-   ]
-  },
-  {
-   "id": "scout-bath-amr-simulation",
-   "title": "Combatting antimicrobial resistance using biomolecular simulations and machine learning",
-   "org": "University of Bath",
-   "link": "https://www.postgraduatestudentships.co.uk/opportunity/combatting-antimicrobial-resistance-using-biomolecular-simulations-and-machine-learning/113442",
+   "id": "scout-ucl-amr-cdt-2027",
+   "title": "PhD Studentships in Engineering Solutions for Antimicrobial Resistance (EPSRC/BBSRC CDT, 2027 entry)",
+   "org": "UCL – EPSRC & BBSRC Centre for Doctoral Training in Engineering Solutions for AMR",
+   "link": "https://www.jobs.ac.uk/job/DTO944/",
    "type": "phd",
-   "summary": "A 3.5-year Bath studentship using molecular dynamics and machine learning to predict how mutations in drug-binding sites cause resistance. Open to home and international students, covering tuition, a £21,805 stipend and training; visa and IHS are not covered.",
-   "deadline": "2027-01-06",
-   "location": "Bath",
+   "summary": "A four-year, fully funded UKRI PhD programme at UCL with nine 2027 projects; the 'Novel Therapies' ones (antibiotic-sensitising enzyme inhibitors, antibacterial peptide pseudo-capsids, a mycobacterial drug target) suit her best. International applicants are welcome, but places are limited and offers depend on the host university agreeing a fee waiver.",
+   "deadline": "2026-12-13",
+   "location": "London (UCL)",
    "source": "found by weekly scout",
    "intl": true,
-   "published": "2026-11-26",
-   "why": "Antimicrobial drug design with international fees covered, but fully computational, so a stretch for a coding beginner.",
+   "published": "2026-11-10",
+   "why": "Antimicrobial therapeutics in London, with a lead supervisor whose group also works on liposomal antibiotic delivery.",
    "steps": [
-    "Ask Dr Charlotte Lynch informally whether coding beginners are considered",
-    "Do a short Python/molecular dynamics tutorial to show commitment",
-    "Apply by 6 Jan 2027 (it may close early)"
-   ]
+    "Read the 'Available Projects' page and rank 2-3 Novel Therapies projects",
+    "Email Dr Castagnolo before applying, linking her MSc formulation work to the group's liposome antibiotic delivery paper",
+    "Ask the CDT team how many international places there are and how the fee waiver works",
+    "Draft the application form answers now",
+    "Submit by 23:59 on 13 Dec 2026 (interviews in Feb 2027)"
+   ],
+   "research": {
+    "checked": "2026-11-26",
+    "angle": "My MSc in Biotechnology and Pharmaceutics gave me formulation and microbiology-assay skills that fit the Castagnolo group's work on making antibiotics work again against Gram-negative and mycobacterial bacteria, including liposome-based delivery of moxifloxacin.",
+    "supervisors": [
+     {
+      "name": "Dr Daniele Castagnolo",
+      "role": "Academic staff, Organic Chemistry & Chemical Biology",
+      "dept": "Department of Chemistry, UCL",
+      "profile": "https://www.ucl.ac.uk/chemistry/people/academic-staff",
+      "focus": "Antibacterial and antitubercular medicinal chemistry and antibiotic adjuvants; lead on a 2027 CDT project (cyclopropane fatty acid synthases)."
+     },
+     {
+      "name": "Dr Dimitrios Evangelopoulos",
+      "role": "Lecturer in Microbiology",
+      "dept": "UCL Eastman Dental Institute (UCL-TB network)",
+      "profile": "https://www.ucl.ac.uk/medical-sciences/divisions/infection-and-immunity/research/tuberculosis-research/about-us/people",
+      "focus": "Mycobacterial microbiology; co-supervisor on the same 2027 project."
+     },
+     {
+      "name": "Dr Rachael Dickman",
+      "role": "Academic staff",
+      "dept": "Pharmaceutical & Biological Chemistry, UCL School of Pharmacy",
+      "profile": "https://www.ucl.ac.uk/pharmacy/research/pharmaceutical-biological-chemistry",
+      "focus": "Peptide assemblies; co-supervisor on the 2027 antibacterial peptide pseudo-capsid project."
+     }
+    ],
+    "publications": [
+     {
+      "title": "Liposome-siderophore conjugates loaded with moxifloxacin serve as a model for drug delivery against Mycobacterium tuberculosis",
+      "by": "Maringolo Ribeiro et al., Castagnolo, Chorilli & Pavan",
+      "venue": "International Journal of Pharmaceutics",
+      "year": 2024,
+      "link": "https://doi.org/10.1016/j.ijpharm.2024.124050"
+     },
+     {
+      "title": "Development of Novel Membrane Disrupting Lipoguanidine Compounds Sensitizing Gram-Negative Bacteria to Antibiotics",
+      "by": "Kim, Hind, Fernandes et al. & Castagnolo",
+      "venue": "ACS Medicinal Chemistry Letters",
+      "year": 2024,
+      "link": "https://doi.org/10.1021/acsmedchemlett.3c00460"
+     },
+     {
+      "title": "Oxazolidinones as versatile scaffolds in medicinal chemistry",
+      "by": "Fernandes, Scarim, Kim, Wu & Castagnolo",
+      "venue": "RSC Medicinal Chemistry",
+      "year": 2023,
+      "link": "https://doi.org/10.1039/d2md00415a"
+     }
+    ],
+    "reading": [
+     {
+      "title": "Oxazolidinones as versatile scaffolds in medicinal chemistry",
+      "authors": "Fernandes et al.",
+      "year": 2023,
+      "link": "https://discovery.ucl.ac.uk/id/eprint/10168012/1/d2md00415a.pdf",
+      "level": "start",
+      "why": "Open-access review from the lead supervisor's group on a key antibiotic class."
+     },
+     {
+      "title": "Tuberculosis Drug Discovery: Challenges and New Horizons",
+      "authors": "Fernandes et al.",
+      "year": 2022,
+      "link": "https://doi.org/10.1021/acs.jmedchem.2c00227",
+      "level": "start",
+      "why": "Broad overview of TB drug discovery co-written by Castagnolo (paywalled)"
+     },
+     {
+      "title": "Liposome-siderophore conjugates loaded with moxifloxacin serve as a model for drug delivery against Mycobacterium tuberculosis",
+      "authors": "Maringolo Ribeiro et al.",
+      "year": 2024,
+      "link": "https://doi.org/10.1016/j.ijpharm.2024.124050",
+      "level": "deeper",
+      "why": "Formulation meets antimicrobials: the most direct bridge to her MSc, good for the first email (paywalled)"
+     }
+    ]
+   }
   },
   {
    "id": "scout-wessex-one-health-2027",
@@ -1025,6 +890,135 @@
      }
     ]
    }
+  },
+  {
+   "id": "scout-yorkshire-bioscience-dtp-2027",
+   "title": "Yorkshire Bioscience DTP 2027, incl. 'A modular adhiron-VLP platform for targeted molecular delivery' (Huddersfield)",
+   "org": "Yorkshire Bioscience DTP (University of Huddersfield project)",
+   "link": "https://www.yorkshirebiosciencedtp.ac.uk/apply/",
+   "type": "phd",
+   "summary": "BBSRC DTP open for 2027 entry; one listed project at Huddersfield builds virus-like particles for targeted delivery. International applicants are accepted at Huddersfield, Bradford, Hull, Leeds, Sheffield and Teesside, but fees are paid at the UK rate unless she wins one of a few very competitive international bursaries; visa and IHS are not covered.",
+   "deadline": null,
+   "location": "Huddersfield (and other Yorkshire universities)",
+   "source": "found by weekly scout",
+   "intl": true,
+   "published": "2026-11-19",
+   "why": "The VLP project is squarely targeted drug delivery, her core subject, though international places are very scarce.",
+   "steps": [
+    "Confirm the expression of interest deadline on the DTP site (a secondary site says 6 Jan 2027; not verified)",
+    "Email the project supervisor at Huddersfield to ask about international eligibility",
+    "Submit the expression of interest naming this project"
+   ],
+   "research": {
+    "checked": "2026-11-26",
+    "angle": "My biotech and pharmaceutics MSc maps onto the Huddersfield adhiron-VLP targeted delivery project: protein-engineered carriers on the biotech side and Huddersfield's Pharmaceutics and Drug Delivery Centre on the formulation side.",
+    "supervisors": [
+     {
+      "name": "Dr Nicholas McCaul",
+      "role": "Senior Lecturer in Biological Sciences",
+      "dept": "Department of Physical and Life Sciences, University of Huddersfield",
+      "profile": "https://pure.hud.ac.uk/en/persons/nicholas-mccaul/",
+      "focus": "Protein folding and single-domain antibodies; named as contact for the adhiron-VLP delivery project on a third-party listing (official project page not opened)."
+     },
+     {
+      "name": "Prof Barbara Conway",
+      "role": "Professor and Head of Pharmacy",
+      "dept": "Department of Pharmacy, University of Huddersfield",
+      "profile": "https://pure.hud.ac.uk/en/persons/barbara-conway/",
+      "focus": "Drug and antimicrobial delivery, solubility enhancement and nanoparticles; accepting PhD students. DTP partner staff."
+     },
+     {
+      "name": "Dr Kofi Asare-Addo",
+      "role": "Reader in Pharmaceutics",
+      "dept": "Department of Pharmacy, University of Huddersfield",
+      "profile": "https://pure.hud.ac.uk/en/persons/kofi-asare-addo/",
+      "focus": "Dissolution imaging, matrix tablets, solid dispersions and inhaler particles. DTP partner staff."
+     }
+    ],
+    "publications": [
+     {
+      "title": "Chitosan nanoparticles for nasal drug delivery",
+      "by": "Alghareeb, Ekenna, Asare-Addo, Conway & Adebisi",
+      "venue": "Journal of Drug Delivery Science and Technology",
+      "year": 2025,
+      "link": "https://doi.org/10.1016/j.jddst.2025.106623"
+     },
+     {
+      "title": "Drug delivery and formulation development of hesperidin: a systematic review",
+      "by": "Hoang, Timmins, Smith, Conway & Ghori",
+      "venue": "Expert Opinion on Drug Delivery",
+      "year": 2026,
+      "link": "https://doi.org/10.1080/17425247.2025.2581839"
+     }
+    ],
+    "reading": [
+     {
+      "title": "Virus-like particles: preparation, immunogenicity and their roles as nanovaccines and drug nanocarriers",
+      "authors": "Nooraei et al.",
+      "year": 2021,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/33632278/",
+      "level": "start",
+      "why": "Open-access primer on VLPs as drug carriers, the core of the adhiron-VLP project."
+     },
+     {
+      "title": "Chitosan nanoparticles for nasal drug delivery",
+      "authors": "Alghareeb et al.",
+      "year": 2025,
+      "link": "https://doi.org/10.1016/j.jddst.2025.106623",
+      "level": "start",
+      "why": "Review by the Huddersfield pharmaceutics group (paywalled)"
+     },
+     {
+      "title": "Affimer reagents enable targeted delivery of therapeutic agents and RNA via Virus-Like Particles",
+      "authors": "Roberts et al.",
+      "year": 2024,
+      "link": "https://doi.org/10.1016/j.isci.2024.110461",
+      "level": "deeper",
+      "why": "Closest precedent for adhiron/Affimer-targeted VLP delivery; open access."
+     }
+    ]
+   }
+  },
+  {
+   "id": "scout-oxford-cmd-ra-pharmacologist",
+   "title": "Research Assistant – Protein Biochemist & Molecular Pharmacologist",
+   "org": "University of Oxford, Centre for Medicines Discovery (ARUK Oxford Drug Discovery Institute)",
+   "link": "https://jobrxiv.org/job/research-assistant-protein-biochemist-molecular-pharmacologist/",
+   "type": "job",
+   "summary": "Fixed-term research assistant post (to April 2031) developing cell, biochemical and biophysical assays for Alzheimer's drug discovery. Needs a biology-related degree such as pharmacology and assay experience; no PhD required. Oxford Research Grade 6; the advert says nothing about visa sponsorship.",
+   "deadline": "2026-12-14",
+   "location": "Oxford",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-12-03",
+   "why": "A drug-discovery lab job at a salary grade that may meet Skilled Worker rules, building research experience for a later PhD.",
+   "steps": [
+    "Open the Oxford advert (ref 189987) and check the selection criteria",
+    "Ask Oxford's Staff Immigration Team or HR whether the post can be sponsored",
+    "Write a supporting statement answering each criterion with her MSc lab assays",
+    "Apply before 12 midday on 14 Dec 2026"
+   ]
+  },
+  {
+   "id": "scout-imperial-vlp-yeast-ra",
+   "title": "Research Associate in Low-Cost Vaccine Manufacturing in Yeast (Research Assistant grade if no PhD)",
+   "org": "Imperial College London, Department of Chemical Engineering",
+   "link": "https://www.jobs.ac.uk/job/DTS526/research-associate-in-low-cost-vaccine-manufacturing-in-yeast",
+   "type": "job",
+   "summary": "A fixed-term post to Feb 2028 in the Future Vaccine Manufacturing Research Hub, engineering yeast to make virus-like particle vaccines and developing small-scale production and purification with a Bangladeshi manufacturer. Applicants without a PhD are appointed at Research Assistant grade (£45,399-£48,876), above the usual Skilled Worker threshold.",
+   "deadline": "2027-01-03",
+   "location": "South Kensington, London (hybrid)",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-11-20",
+   "why": "Biotech/bioprocess role at a big sponsor with no PhD needed at RA grade; a stretch because it assumes yeast strain engineering.",
+   "steps": [
+    "Read the job description and check each essential criterion against her MSc lab work",
+    "Email the hiring lead to ask whether an MSc graduate without yeast experience would be considered and whether the post can be sponsored",
+    "Tailor her CV to protein expression, purification and analytical characterisation",
+    "Write a supporting statement answering each criterion",
+    "Apply before 3 Jan 2027"
+   ]
   }
  ],
  "enrich": {}
