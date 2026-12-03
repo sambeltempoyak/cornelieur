@@ -9,5 +9,6 @@ export const DIR_MAP = {
   ref: '02 My documents/References & letters',
   other: '02 My documents/Other',
   papers: '03 Papers',
+  lib: '04 Library',                    // written by Claude (catalogue, voice, experience, progress snapshots); the app only reads it
   sys: '99 System',
 };

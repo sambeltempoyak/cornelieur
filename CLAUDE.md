@@ -22,6 +22,8 @@ js/analyze.js     rule-based advert reader
 js/learn.js, lessons.js, coderunner.js   Learn (R via webR, Python via Pyodide)
 js/read.js, reader.js, md.js             Read (papers)
 js/files.js, classify.js, pdf2md.js, folders.js, drive.js   My files + Google Drive sync
+js/library.js     Library (#/library): documents, voice, experience, stories, read from Drive "04 Library" (written by Claude)
+js/progress.js    Progress (#/progress): application infographic; merges Claude's Drive snapshot into S().tracker
 js/stall.js       the 3D flower stall on Today (three.js) with painting fallback
 js/jokes.js       jokes on Today
 assets/           stall model and pictures, logo, favicons
