@@ -728,6 +728,10 @@ html[data-theme=dark] .pg-next{background:#223033}
 .pg-files small{flex-basis:100%;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .pg-meter{height:8px;border-radius:99px;background:var(--paper);overflow:hidden;margin-top:8px}
 .pg-meter i{display:block;height:100%;background:var(--g-main);border-radius:99px;min-width:4px}
+.ad-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ad-steps{margin:4px 0 0;padding-left:20px;line-height:1.55}
+.ad-steps li{margin:4px 0}
+.ad-pick{display:grid;gap:10px}
 .pg-cheer{margin:8px 0 0;padding:9px 12px;border-radius:12px;background:var(--water);color:var(--forest);font-size:14px}
 html[data-theme=dark] .pg-cheer{background:#223033}
 html[data-theme=dark] .pg-meter{background:#223033}

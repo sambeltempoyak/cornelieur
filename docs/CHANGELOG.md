@@ -21,6 +21,19 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-04 · Auto-draft with my Claude (one click, then paste back)
+- **Who:** Reza (via Claude)
+- **Asked for:** a one-click auto-draft in Progress that opens Ocha's Claude with a ready prompt, and brings Claude's drafts back into Progress (route B).
+- **What changed:**
+  - New "✨ Draft with my Claude" button on every radar advert, and "✨ Auto-draft an application" + "Paste a pack" on Progress → Ongoing (picker shows the 4 highest-rated adverts she hasn't started).
+  - The prompt = `docs/auto-draft-rules.md` + the advert + her voice, experience facts and story headings (fetched from Drive at runtime). It opens `claude.ai/new?q=…` already typed in, and is also copied.
+  - Claude replies with a "CORNELIEUR PACK v1" block. "Paste pack" saves the files to Drive `04 Library/3 Documents/Applications/`, writes a new library-index snapshot, and fills the tracker entry (pack, to-do list, timeline). While waiting, the card says "Next: send the prompt in Claude, then paste its pack here".
+  - New tracker field `autodraft` (`waiting`/`done`); additive, old entries unaffected. Version v2.10.
+- **Files:** `js/autodraft.js` (new), `docs/auto-draft-rules.md` (new), `js/progress.js`, `js/radar.js`, `css/style.css`, `js/app.js`, `CLAUDE.md` (map), `README.md` (6a), `docs/CHANGELOG.md`
+- **Revert to:** 91ee209
+- **If it breaks:** tested in headless Chrome with a mock Drive (prompt ~11,900 chars; pack filed; drafts open in the reader; bad paste gives a clear message). If claude.ai stops accepting `?q=`, the prompt is still on her clipboard: paste it. If Paste pack fails, her paste stays in the box; nothing is half-saved in the tracker until all files are in Drive. Undo with `git revert` of this commit; files already filed in Drive stay and are harmless.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-04 · Installed app: sign-in hands over from the browser
 - **Who:** Reza (via Claude)
 - **Asked for:** in the installed web app, "Sign in with GitHub" finished in the browser and the browser version got signed in, while the app stayed on the sign-in screen.

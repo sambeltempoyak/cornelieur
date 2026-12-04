@@ -101,11 +101,18 @@ function cheer(left, next) {
   const lines = [`Come on, you can do it: ${n} left.`, `You're closer than it feels: ${n} to go.`, `One at a time, Ocha: ${n} left.`];
   return lines[left % lines.length] + (next ? ` Next: ${next.text.charAt(0).toLowerCase() + next.text.slice(1)}.` : '');
 }
+const AD_BAR = `<div class="ad-bar"><button class="btn soft sm" data-adpick>✨ Auto-draft an application</button><button class="btn ghost sm" data-adpaste>Paste a pack</button></div>`;
+function wireAd(el, redraw) {
+  const p = $('[data-adpick]', el), q = $('[data-adpaste]', el);
+  if (p) p.onclick = () => import('./autodraft.js').then(m => m.pickAndDraft(redraw));
+  if (q) q.onclick = () => import('./autodraft.js').then(m => m.pastePack(null, redraw));
+}
 function drawOngoing(el) {
   const T = S().tracker.map(x => ({ x, s: statusOf(x) })).filter(isOngoing)
     .sort((a, b) => (a.x.deadline || '9').localeCompare(b.x.deadline || '9'));
-  if (!T.length) { el.innerHTML = `<div class="empty">Nothing in progress right now. Pick one from the <a href="#/radar">radar</a>, or ask Claude to start an application with you. Everything else is in <a href="#/progress/all">Overall progress</a>.</div>`; return; }
-  el.innerHTML = `<div class="pg-index">${T.map(({ x, s }) => {
+  const redraw = () => refreshAfterPack(el);
+  if (!T.length) { el.innerHTML = `${AD_BAR}<div class="empty">Nothing in progress right now. Tap ✨ Auto-draft and Claude will start the highest-rated one from your <a href="#/radar">radar</a> with you. Everything else is in <a href="#/progress/all">Overall progress</a>.</div>`; wireAd(el, redraw); return; }
+  el.innerHTML = `${AD_BAR}<div class="pg-index">${T.map(({ x, s }) => {
     const req = x.required || [], ready = req.filter(r => r.status === 'ready' || r.status === 'sent');
     const files = req.length ? ready.map(r => r.short || r.label) : (x.docs || []).map(id => (DOCS[id] || {}).title || '').filter(Boolean);
     const left = todoLeft(x), dl = x.deadline ? daysLeft(x.deadline) : null;
@@ -118,6 +125,16 @@ function drawOngoing(el) {
       <p class="pg-cheer">${esc(cheer(x.todo && x.todo.length ? left.length : 0, left[0]))}</p></button>`; }).join('')}</div>
     <p class="muted" style="font-size:13px;margin-top:14px">Tap a card for its files and to-do list. Sent, quiet and finished applications are in <a href="#/progress/all">Overall progress</a>.</p>`;
   $$('[data-pg]', el).forEach(b => b.onclick = () => openApp(b.dataset.pg, () => drawOngoing(el)));
+  wireAd(el, redraw);
+}
+/* after a pack is filed: re-read the Library so the new drafts open in the reader */
+async function reloadDocs() {
+  if (!connected()) return;
+  try { const L = await loadLibrary(true); DOCS = Object.fromEntries(((L.index && L.index.documents) || []).map(d => [d.id, d])); } catch (_) {}
+}
+async function refreshAfterPack(el) {
+  drawOngoing(el); await reloadDocs();
+  if (document.body.contains(el)) drawOngoing(el);
 }
 
 function draw(el) {
@@ -203,6 +220,7 @@ function openApp(id, onChange) {
       <button class="btn sm soft" data-a="submitted">📮 I submitted it</button><button class="btn sm soft" data-a="reply">💬 They replied</button>
       <button class="btn sm soft" data-a="interview">🎤 Interview</button><button class="btn sm soft" data-a="followup">↻ I followed up</button>
       <button class="btn sm soft" data-a="offer">🌷 Offer</button><button class="btn sm soft" data-a="rejected">🍂 Declined</button><button class="btn sm soft" data-a="ghosted">👻 Call it ghosted</button></div>
+    ${x.autodraft && x.autodraft.state === 'waiting' ? `<div class="notice" style="margin-top:14px">✨ Claude is drafting this one in your Claude chat. When it has finished, copy its whole answer and <button class="btn sm soft" data-adpaste>Paste pack</button></div>` : ''}
     ${x.required && x.required.length ? `<h3 style="margin-top:18px">Your application pack</h3>
       <div class="pg-pack">${x.required.map(r => { const p = PACK[r.status] || PACK.todo; return `<div class="pg-item">
         <div><b>${esc(r.label)}</b>${r.note ? `<small class="muted">${esc(r.note)}</small>` : ''}</div>
@@ -213,6 +231,7 @@ function openApp(id, onChange) {
     <h3 style="margin-top:18px">Timeline</h3>
     <ul class="pg-ev full">${x.events.slice().sort((a, b) => b.date.localeCompare(a.date)).map(e => `<li><span>${(EV[e.type] || EV.note)[1]}</span>${esc(e.label || (EV[e.type] || EV.note)[0])}<small> · ${fmtDate(e.date)} · ${esc(e.by || '')}</small></li>`).join('') || '<li class="muted">No steps recorded yet.</li>'}</ul>`, (m, close) => {
     $$('[data-doc]', m).forEach(b => b.onclick = () => { close(); openDoc(b.dataset.doc, () => openApp(id, onChange)); });
+    const ap = $('[data-adpaste]', m); if (ap) ap.onclick = () => { close(); import('./autodraft.js').then(mod => mod.pastePack(id, async () => { await reloadDocs(); onChange(); })); };
     $$('[data-todo]', m).forEach(b => b.onchange = () => {
       x.todoDone = x.todoDone || {};
       if (b.checked) x.todoDone[b.dataset.todo] = today(); else delete x.todoDone[b.dataset.todo];

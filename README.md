@@ -165,6 +165,7 @@ If a patch changes `apps-script/Code.gs`: open your script, replace everything w
 - **Progress** shows every application: what is prepared, what was sent, and who answered. Claude adds steps from her chats and from a daily email check. The page works out "gone quiet" and "likely ghosted" by itself.
 - Both use the existing Drive actions (list/get). **No Apps Script change is needed.** Claude can only *add* files there, so each update is a new dated snapshot and the app reads the newest.
 - Her own changes in Progress are saved in her tracker (`99 System/progress.json`), which Claude reads.
+- **Auto-draft (Dec 2026, route B):** "✨ Draft with my Claude" (radar detail) or "✨ Auto-draft an application" (Progress) builds one prompt from `docs/auto-draft-rules.md`, the advert and her Library (read from Drive in her browser, never stored in the repo), and opens `claude.ai/new?q=…` with it typed in (claude.ai cuts `q` at about 14,000 characters; today's prompt is ~12,000; it is also copied). Claude answers with a `CORNELIEUR PACK v1` block; "Paste pack" saves each file to `04 Library/3 Documents/Applications/YYYY-MM Org - Role/`, writes a new `library-index <stamp>.json`, and fills her tracker entry (pack, to-do list, timeline). Change the drafting behaviour by editing the rules file only. The app now *writes* to `04 Library` too (new files only, never edits Claude's).
 
 ## 6b. The flower stall on Today
 - Each pot is one part of the day: orange blossoms = fresh picks (radar), red tulips = applications (tracker), the succulent = Learn,

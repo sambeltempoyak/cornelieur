@@ -25,6 +25,7 @@ js/read.js, reader.js, md.js             Read (papers)
 js/files.js, classify.js, pdf2md.js, folders.js, drive.js   uploads (now the Library's "Upload & read" tab; #/files redirects there) + Google Drive sync
 js/library.js     Library (#/library): documents, upload & read, voice, experience, stories; reads Drive "04 Library" (written by Claude)
 js/progress.js    Progress (#/progress): application infographic, per-application pack + to-do list, in-app reader for Claude drafts; merges Claude's Drive snapshot into S().tracker
+js/autodraft.js   "Draft with my Claude": builds the prompt (rules + advert + her Library), opens claude.ai, files the pasted pack to Drive + tracker
 js/stall.js       the 3D flower stall on Today (three.js) with painting fallback
 js/jokes.js       jokes on Today
 assets/           stall model and pictures, logo, favicons
@@ -34,7 +35,7 @@ data/             written by the robot and the scout (hand edits get overwritten
 scripts/          the robot's Python
 apps-script/Code.gs   Drive server, runs in Ejak's Google account (not from this repo)
 .github/workflows/    the one workflow: robot + deploy
-docs/             weekly scout prompt, feed strategy, CHANGELOG.md (the shared change log), drive-server-v3/ (GitHub sign-in server code + setup steps for Ejak)
+docs/             weekly scout prompt, feed strategy, auto-draft-rules.md (what any Claude follows when drafting a pack; the app pastes it into the prompt), CHANGELOG.md (the shared change log), drive-server-v3/ (GitHub sign-in server code + setup steps for Ejak)
 ```
 Every push to `main` triggers "Update radar and publish". The site updates about 3 minutes later.
 

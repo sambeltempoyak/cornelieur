@@ -418,6 +418,7 @@ async function detail(el, id) {
       <section class="card"><p style="margin-top:0"><b>Next step:</b> ${esc(a.nextStep)}</p>
         <div class="row">
           <button class="btn" id="dTrack">${S().tracker.some(t => t.oppId === o.id) ? '✓ In your tracker' : 'Track + step-by-step plan'}</button>
+          <button class="btn soft" id="dDraft">✨ Draft with my Claude</button>
           ${fl ? '' : '<button class="btn ghost" id="dFlag">🚩 Not relevant</button>'}
           <button class="btn ghost" id="dMd">📖 Read as Markdown</button>
           <a class="btn ghost" href="${esc(o.link)}" target="_blank" rel="noopener">Open the original advert ↗</a>
@@ -425,6 +426,7 @@ async function detail(el, id) {
         <p class="muted" style="font-size:12.5px;margin:10px 0 0" id="dNote">${note || (a.source === 'page' ? `Read from the full advert on ${fmtDate(a.analysedAt)}.` : 'Quick read from the short feed summary only.')} Always confirm dates and eligibility on the advert itself.</p>
       </section>`;
     $('#dTrack', el).onclick = () => { trackOpp(o); draw(); };
+    $('#dDraft', el).onclick = () => import('./autodraft.js').then(m => m.startDraft(o, draw));
     $('#dMd', el).onclick = () => openReader({ title: o.title, md: toMarkdown(a) + researchMd(o), key: 'an:' + o.id, subtitle: 'Advert summary', filename: safeName(o.title) + ' (summary).md' });
     const f = $('#dFlag', el); if (f) f.onclick = () => flagModal(o, () => { draw(); });
     const r = $('#dRestore', el); if (r) r.onclick = () => { unflag(o); draw(); };
