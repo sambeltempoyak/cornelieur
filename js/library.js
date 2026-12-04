@@ -48,6 +48,19 @@ export async function renderLibrary(el, sub = []) {
   ({ '': overview, documents, voice, experience, stories })[tab] ? ({ '': overview, documents, voice, experience, stories })[tab](body, L, sub.slice(1)) : overview(body, L);
 }
 
+/* ---------- Key work: the documents Claude marks as featured (paper, dissertation) ---------- */
+function keyWork(L) {
+  const D = L.index.documents || [], byId = Object.fromEntries(D.map(d => [d.id, d]));
+  const F = (L.index.featured || []).map(f => ({ ...f, d: byId[f.id] })).filter(f => f.d);
+  if (!F.length) return '';
+  return `<section class="lib-key" aria-label="Your key work"><h3>⭐ Your key work</h3>
+    <div class="lib-keygrid">${F.map(({ label, d }) => `<article class="lib-keycard">
+      <span class="chip good">${esc(label)}</span><b>${esc(d.title)}</b>
+      ${d.highlight ? `<p class="lib-keyline">${esc(d.highlight)}</p>` : ''}<p>${esc(d.summary || '')}</p>
+      <div class="row">${d.paperUrl ? `<a class="btn sm" href="${esc(d.paperUrl)}" target="_blank" rel="noopener">Read the paper ↗</a>` : ''}${d.url ? `<a class="btn sm ${d.paperUrl ? 'ghost' : ''}" href="${esc(d.url)}" target="_blank" rel="noopener">${/doi\.org/.test(d.url) ? 'Journal page ↗' : 'Open ↗'}</a>` : ''}${d.textUrl ? `<a class="btn sm ghost" href="${esc(d.textUrl)}" target="_blank" rel="noopener">Text ↗</a>` : ''}</div>
+    </article>`).join('')}</div></section>`;
+}
+
 /* ---------- Overview ---------- */
 function overview(el, L) {
   const D = L.index.documents || [], cats = L.index.categories || [];
@@ -55,7 +68,7 @@ function overview(el, L) {
   const facts = (L.ledger && L.ledger.facts) || [], toConfirm = facts.filter(f => f.confirmed === false).length;
   const fresh = new Set(D.map(d => d.url));
   const uncat = L.uploads.filter(u => !fresh.has(u.url)).length;
-  el.innerHTML = `
+  el.innerHTML = `${keyWork(L)}
   <div class="lib-hero card">
     <div class="lib-figs">
       <a href="#/library/documents"><b>${D.length}</b><small>documents</small></a>
@@ -91,21 +104,28 @@ function documents(el, L, sub) {
   const apps = Object.fromEntries(((L.progress && L.progress.applications) || []).map(a => [a.id, `${a.org} · ${a.title}`]));
   let cat = sub[0] || 'all', by = 'application', q = '';
   const draw = () => {
-    const list = D.filter(d => (cat === 'all' || d.category === cat) && (!q || (d.title + ' ' + (d.summary || '')).toLowerCase().includes(q)));
-    const key = d => by === 'date' ? (d.date || '').slice(0, 4) || 'Undated' : by === 'track' ? (tracks[d.track] || 'General') : (d.application ? (apps[d.application] || d.application) : 'Not tied to an application');
+    const list = D.filter(d => (cat === 'all' || d.category === cat) && (!q || (d.title + ' ' + (d.summary || '') + ' ' + (d.org || '') + ' ' + (d.role || '') + ' ' + (d.keywords || []).join(' ')).toLowerCase().includes(q)));
+    const key = d => by === 'date' ? (d.date || '').slice(0, 4) || 'Undated' : by === 'track' ? (tracks[d.track] || 'General') : (d.application && apps[d.application]) || d.applicationLabel || (d.application ? d.application : 'Not tied to an application');
     const groups = {}; list.forEach(d => (groups[key(d)] = groups[key(d)] || []).push(d));
-    const order = Object.keys(groups).sort((a, b) => by === 'date' ? b.localeCompare(a) : a.startsWith('Not tied') ? 1 : b.startsWith('Not tied') ? -1 : a.localeCompare(b));
-    $('#docList', el).innerHTML = order.map(g => `<details open><summary>${esc(g)} <span class="pill-n">${groups[g].length}</span></summary>
-      ${groups[g].sort((a, b) => (!!a.duplicateOf - !!b.duplicateOf) || (b.date || '').localeCompare(a.date || '')).map(d => `<div class="lib-doc${d.duplicateOf ? ' dup' : ''}">
+    const newest = g => groups[g].reduce((m, d) => (d.date || '') > m ? d.date : m, '');
+    const order = Object.keys(groups).sort((a, b) => by === 'date' ? b.localeCompare(a) : a.startsWith('Not tied') ? 1 : b.startsWith('Not tied') ? -1 : by === 'application' ? newest(b).localeCompare(newest(a)) : a.localeCompare(b));
+    const row = d => `<div class="lib-doc${d.duplicateOf ? ' dup' : ''}">
         <div><b>${d.sensitive ? '🔒 ' : ''}${esc(d.title)}</b><small class="muted">${fmtDate(d.date)}${d.words ? ' · ' + d.words + ' words' : ''}${d.location ? ' · ' + esc(d.location) : ''}</small>
-        <p>${esc(d.summary || '')}</p>${d.reuse ? `<p class="lib-reuse">↺ ${esc(d.reuse)}</p>` : ''}
-        <div class="row">${authChip(d.authorship)}${voiceChip(d.voice)}${d.duplicateOf ? '<span class="chip">Duplicate scan</span>' : ''}${d.sensitive ? '<span class="chip">Private · opens only for you</span>' : ''}</div></div>
-        ${d.url ? `<a class="btn sm ghost" href="${esc(d.url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`).join('')}</details>`).join('') || `<div class="empty">Nothing here yet.</div>`;
+        <p>${esc(d.summary || '')}</p>${d.reuse ? `<p class="lib-reuse">↺ ${esc(d.reuse)}</p>` : ''}${(d.lessons || []).length ? `<p class="lib-reuse">⚑ ${esc(d.lessons.join(' · '))}</p>` : ''}
+        <div class="row">${d.featured ? '<span class="chip good">⭐ Key work</span>' : ''}${authChip(d.authorship)}${voiceChip(d.voice)}${d.duplicateOf ? '<span class="chip">Duplicate scan</span>' : ''}${d.sensitive ? '<span class="chip">Private · opens only for you</span>' : ''}${d.zip ? `<span class="chip">In backup: ${esc(d.zip.replace(/^Originals /, ''))}</span>` : ''}</div></div>
+        <span class="row" style="flex-direction:column;gap:6px">${d.textUrl ? `<a class="btn sm soft" href="${esc(d.textUrl)}" target="_blank" rel="noopener" title="${esc(d.textNote || '')}">Text ↗</a>` : ''}${d.url ? `<a class="btn sm ghost" href="${esc(d.url)}" target="_blank" rel="noopener">${d.zip ? 'Backup ↗' : 'Open ↗'}</a>` : ''}</span></div>`;
+    $('#docList', el).innerHTML = order.map((g, gi) => {
+      const items = groups[g].sort((a, b) => (!!a.duplicateOf - !!b.duplicateOf) || (b.date || '').localeCompare(a.date || ''));
+      const seen = new Set(), main = [], older = [];
+      items.forEach(d => { const k = d.kind || d.category; (by === 'application' && seen.has(k) ? older : main).push(d); seen.add(k); });
+      return `<details${gi < 3 || q ? ' open' : ''}><summary>${esc(g)} <span class="pill-n">${items.length}</span></summary>
+      ${main.map(row).join('')}${older.length ? `<details class="lib-older"><summary>${older.length} older version${older.length === 1 ? '' : 's'}</summary>${older.map(row).join('')}</details>` : ''}</details>`;
+    }).join('') || `<div class="empty">Nothing here yet.</div>`;
   };
   el.innerHTML = `<div class="row" style="margin-bottom:10px">${[['all', 'All', '']].concat(cats.map(c => [c.id, c.label, c.icon])).map(([id, l, i]) => `<button class="chip ${cat === id ? 'on' : ''}" data-cat="${id}">${i ? i + ' ' : ''}${esc(l)}</button>`).join('')}</div>
-    <div class="row between" style="margin-bottom:12px"><div class="searchbar" style="flex:1;min-width:200px"><input type="search" id="docQ" placeholder="Search titles and summaries"></div>
+    <div class="row between" style="margin-bottom:12px"><div class="searchbar" style="flex:1;min-width:200px"><input type="search" id="docQ" placeholder="Search: organisation, role, skill…"></div>
     <div class="energy" role="group" aria-label="Group by">${[['application', 'By application'], ['track', 'By theme'], ['date', 'By year']].map(([v, l]) => `<button data-by="${v}" class="${by === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
-    <div id="docList"></div>`;
+    ${cat === 'all' ? keyWork(L) : ''}<div id="docList"></div>`;
   $$('[data-cat]', el).forEach(b => b.onclick = () => { cat = b.dataset.cat; $$('[data-cat]', el).forEach(x => x.classList.toggle('on', x === b)); history.replaceState(null, '', '#/library/documents' + (cat === 'all' ? '' : '/' + cat)); draw(); });
   $$('[data-by]', el).forEach(b => b.onclick = () => { by = b.dataset.by; $$('[data-by]', el).forEach(x => x.classList.toggle('on', x === b)); draw(); });
   $('#docQ', el).oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };

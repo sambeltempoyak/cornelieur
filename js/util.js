@@ -26,6 +26,7 @@ const DEFAULT_STATE = {
   review: [],                  // missed questions for spaced review: {lesson, idx, due}
   seen: {},                    // opportunity id -> 'saved'|'skip'|'later'
   tracker: [],                 // tracked opportunities with plan
+  changeLog: [],               // her own edits in Progress/tracker {at, app, org, title, what}; Claude reads it
   papers: [],                  // saved papers
   customOpps: [],              // added manually
   flags: {},                   // opportunity id -> {reason, note, at}  (marked not relevant)
@@ -58,6 +59,12 @@ function deepMerge(base, add) {
   return base;
 }
 export const S = () => state;
+/** Every change she makes in the app is kept in S().changeLog (synced to Drive), so Claude can see it next visit. */
+export function logChange(x, what) {
+  const st = S();
+  st.changeLog = (st.changeLog || []).concat({ at: new Date().toISOString(), app: x.claudeId || x.id, org: x.org || '', title: x.title || '', what }).slice(-300);
+}
+
 export function save() {
   state.updatedAt = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(state)); window.dispatchEvent(new Event('cornelieur:saved')); } catch (e) { toast('Could not save — browser storage is full or blocked'); }

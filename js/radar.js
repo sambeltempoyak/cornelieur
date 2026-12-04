@@ -1,4 +1,4 @@
-import { S, save, esc, $, $$, toast, fmtDate, daysLeft, uid, getJSON, modal, copyText, addXP, today } from './util.js';
+import { S, save, esc, $, $$, toast, fmtDate, daysLeft, uid, getJSON, modal, copyText, addXP, today, logChange } from './util.js';
 import { analyse, toMarkdown, VERDICT, explainPriority } from './analyze.js';
 import { connected, fetchPage, putText, del, list as driveList, getJSONFile, putJSONFile, safeName, DIR } from './drive.js';
 import { openReader } from './reader.js';
@@ -734,10 +734,10 @@ function openTracked(id, onChange) {
       if (x.stage === 'Saved' && cb.checked) { x.stage = 'Preparing'; $('#tStage', m).value = 'Preparing'; }
       save(); onChange();
     });
-    $('#tStage', m).onchange = e => { x.stage = e.target.value; save(); onChange(); };
+    $('#tStage', m).onchange = e => { const from = x.stage; x.stage = e.target.value; x.statusByMe = today(); logChange(x, `Stage changed: ${from} → ${x.stage}`); save(); onChange(); };
     $('#tDl', m).onchange = e => { x.deadline = e.target.value; save(); onChange(); };
     $('#tNotes', m).oninput = e => { x.notes = e.target.value; save(); };
-    $('#tDel', m).onclick = () => { if (confirm('Remove from tracker?')) { S().tracker = S().tracker.filter(t => t.id !== x.id); save(); close(); onChange(); } };
+    $('#tDel', m).onclick = () => { if (confirm('Remove from tracker?')) { logChange(x, 'Removed from tracker'); S().tracker = S().tracker.filter(t => t.id !== x.id); save(); close(); onChange(); } };
     $$('[data-tpl]', m).forEach(b => b.onclick = () => copyText(template(b.dataset.tpl, x)));
   });
 }

@@ -21,6 +21,20 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-04 · Library key work spotlight; Progress status editing, "Not this time", change log; tidier Library list
+- **Who:** Ocha (via Claude)
+- **Asked for:** her published paper and MSc dissertation highlighted in the Library; a gentler word than "rejected"; a way to correct any application's status in the app; every in-app change recorded so Claude sees it next visit; a tidier document list in the Library.
+- **What changed:**
+  - "Declined" now reads "Not this time" everywhere in Progress (the saved value is still `rejected`).
+  - Each application's sheet has **Change the status** (stage + result + Save). It adds a timeline note and sets `statusByMe`; Claude's snapshots no longer override stage/result once she has set it herself.
+  - New saved field `changeLog` (last 300 of her edits: status changes, the submitted/reply/interview buttons, ticked to-dos, tracker stage changes and removals). Shown under Overall progress as "Your changes"; synced to Drive with the rest of her state.
+  - Library: a "⭐ Your key work" spotlight at the top of Overview and Documents, read from the index's new `featured` list (her Pharmaceuticals 2025 paper and MSc dissertation), with a ⭐ chip on those entries.
+  - Library → Documents: groups ordered newest first, only the first three open, older versions of the same kind folded under "N older versions"; Text and Backup buttons; lessons shown; search also matches organisation, role and keywords. Version v2.12.
+- **Files:** `js/progress.js`, `js/library.js`, `js/radar.js`, `js/util.js`, `css/style.css`, `js/app.js`, `docs/CHANGELOG.md`
+- **Revert to:** 5f90b8f
+- **If it breaks:** tested in headless Chrome at 390 px and desktop with a stand-in Drive (17 applications merged, a status change saved and kept after a re-merge, log shown, 175 Library groups render). New fields are additive with defaults; reverting leaves `changeLog`/`statusByMe` in her state, harmless.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-04 · Auto-draft with my Claude (one click, then paste back)
 - **Who:** Reza (via Claude)
 - **Asked for:** a one-click auto-draft in Progress that opens Ocha's Claude with a ready prompt, and brings Claude's drafts back into Progress (route B).

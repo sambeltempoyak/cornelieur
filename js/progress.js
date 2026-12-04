@@ -2,7 +2,7 @@
 // Data = Ocha's tracker (S().tracker, synced to Drive) merged with Claude's snapshot in Drive "04 Library/4 Progress".
 // Claude and the daily check add events (CV made, statement written, submitted, reply...); the page works out
 // which applications are waiting, quiet or likely ghosted. New tracker fields are optional and additive.
-import { S, save, esc, $, $$, fmtDate, today, uid, daysBetween, daysLeft, toast, modal } from './util.js';
+import { S, save, esc, $, $$, fmtDate, today, uid, daysBetween, daysLeft, toast, modal, logChange } from './util.js';
 import { connected, getText } from './drive.js';
 import { loadLibrary } from './library.js';
 import { renderMd } from './md.js';
@@ -12,9 +12,9 @@ const GHOST = { job: 35, phd: 56, programme: 70 };
 const EV = {
   saved: ['Saved', '🔖'], cv: ['CV tailored', '📄'], cover: ['Cover letter', '✉️'], statement: ['Statement', '🖋'], form: ['Form filled', '🗒'],
   submitted: ['Submitted', '📮'], followup: ['Followed up', '↻'], reply: ['Reply', '💬'], interview: ['Interview', '🎤'],
-  offer: ['Offer', '🌷'], rejected: ['Declined', '🍂'], note: ['Note', '·']
+  offer: ['Offer', '🌷'], rejected: ['Not this time', '🍂'], note: ['Note', '·']
 };
-const RESULT = { offer: ['Offer', 'good'], rejected: ['Declined', 'bad'], closed: ['Closed by them', ''], withdrawn: ['Withdrawn', ''], ghosted: ['Ghosted', 'bad'] };
+const RESULT = { offer: ['Offer', 'good'], rejected: ['Not this time', ''], closed: ['Closed by them', ''], withdrawn: ['Withdrawn', ''], ghosted: ['Ghosted', 'bad'] };
 const STEPS = [['cv', 'Tailor your CV'], ['cover', 'Write the cover letter or statement'], ['form', 'Fill in the application form'], ['submitted', 'Submit'], ['followup', 'Follow up if it goes quiet']];
 const has = (x, ...types) => (x.events || []).some(e => types.includes(e.type));
 const PACK = { ready: ['Draft ready', 'good'], needs: ['Needs you', 'warn'], sent: ['Sent', 'good'], todo: ['Not started', ''] };
@@ -40,8 +40,10 @@ function mergeSnapshot(snap) {
     st.claudeMerged[c.id] = true; t.claudeId = c.id; t.events = t.events || [];
     const ids = new Set(t.events.map(e => e.id));
     for (const e of c.events || []) if (!ids.has(e.id)) { t.events.push(e); changed++; }
-    if (STAGES.indexOf(c.stage) > STAGES.indexOf(t.stage)) { t.stage = c.stage; changed++; }
-    if (c.result && !t.result) { t.result = c.result; changed++; }
+    if (!t.statusByMe) {                                          // she set the status herself: Claude never overrides it
+      if (STAGES.indexOf(c.stage) > STAGES.indexOf(t.stage)) { t.stage = c.stage; changed++; }
+      if (c.result && !t.result) { t.result = c.result; changed++; }
+    }
     if (c.applied && !t.applied) t.applied = c.applied;
     t.docs = [...new Set([...(t.docs || []), ...(c.docs || [])])];
     if (Array.isArray(c.required) && JSON.stringify(c.required) !== JSON.stringify(t.required || null)) { t.required = c.required; changed++; }
@@ -150,7 +152,7 @@ function draw(el) {
   /* 2. pipeline */
   const stageN = STAGES.map(s => T.filter(t => t.x.stage === s).length), maxN = Math.max(1, ...stageN);
   /* 3. outcomes of everything sent */
-  const outKeys = [['offer', 'Offer'], ['interview', 'Interview'], ['replied', 'Replied'], ['waiting', 'Waiting'], ['quiet', 'Quiet'], ['ghosted', 'Ghosted'], ['rejected', 'Declined'], ['closed', 'Closed']];
+  const outKeys = [['offer', 'Offer'], ['interview', 'Interview'], ['replied', 'Replied'], ['waiting', 'Waiting'], ['quiet', 'Quiet'], ['ghosted', 'Ghosted'], ['rejected', 'Not this time'], ['closed', 'Closed']];
   /* 4. waiting room */
   const waiting = T.filter(t => ['waiting', 'quiet', 'ghosted'].includes(t.s.key)).sort((a, b) => b.s.days - a.s.days);
   /* 5. activity by week (last 52 weeks) */
@@ -176,6 +178,9 @@ function draw(el) {
       <div class="pg-clock"><i class="${s.cls}" style="width:${Math.min(100, s.days / (s.lim * 1.3) * 100)}%"></i><em style="left:${100 / 1.3}%"></em></div><span class="chip ${s.cls}">${s.days}d · ${s.label}</span></div>`).join('')}</div>` : ''}
   <h3 style="margin-top:22px">All applications</h3>
   <div class="pg-list">${T.sort((a, b) => lastDate(b.x).localeCompare(lastDate(a.x))).map(({ x, s }) => card(x, s)).join('')}</div>
+  ${(S().changeLog || []).length ? `<details class="card flat pg-log" style="margin-top:16px"><summary>Your changes <span class="pill-n">${S().changeLog.length}</span></summary>
+    <p class="muted" style="margin:6px 0">Everything you changed here. Claude reads this at the start of each chat.</p>
+    <ul class="pg-ev full">${S().changeLog.slice(-30).reverse().map(c => `<li><span>✎</span>${esc(c.org)} · ${esc(c.what)}<small> · ${fmtDate(c.at.slice(0, 10))}</small></li>`).join('')}</ul></details>` : ''}
   <p class="muted" style="font-size:13px;margin-top:14px">The step-by-step plans and email templates are still in <a href="#/radar/tracker">Radar → My tracker</a>.</p>`;
   $$('[data-pg]', el).forEach(b => b.onclick = () => openApp(b.dataset.pg, () => draw(el)));
 }
@@ -212,14 +217,14 @@ async function openDoc(docId, back) {
 function openApp(id, onChange) {
   const x = S().tracker.find(t => t.id === id); if (!x) return;
   x.events = x.events || [];
-  const add = (type, label, extra = {}) => { x.events.push({ id: 'me-' + uid(), date: $('#pgDate').value || today(), type, label, by: 'me' }); Object.assign(x, extra); syncSteps(x); save(); onChange(); };
+  const add = (type, label, extra = {}) => { x.events.push({ id: 'me-' + uid(), date: $('#pgDate').value || today(), type, label, by: 'me' }); Object.assign(x, extra); if (extra.stage || 'result' in extra) x.statusByMe = today(); logChange(x, label); syncSteps(x); save(); onChange(); };
   modal(`<div class="row between"><div class="eyebrow">${esc(x.org)}</div><button class="btn sm ghost" data-close>Close</button></div>
     <h2>${esc(x.title)}</h2><p class="muted">${statusOf(x).label}${x.link ? ` · <a href="${esc(x.link)}" target="_blank" rel="noopener">advert ↗</a>` : ''}</p>
     <label class="f" for="pgDate">What happened, and when?</label><input type="date" id="pgDate" value="${today()}">
     <div class="row" style="margin-top:10px">
       <button class="btn sm soft" data-a="submitted">📮 I submitted it</button><button class="btn sm soft" data-a="reply">💬 They replied</button>
       <button class="btn sm soft" data-a="interview">🎤 Interview</button><button class="btn sm soft" data-a="followup">↻ I followed up</button>
-      <button class="btn sm soft" data-a="offer">🌷 Offer</button><button class="btn sm soft" data-a="rejected">🍂 Declined</button><button class="btn sm soft" data-a="ghosted">👻 Call it ghosted</button></div>
+      <button class="btn sm soft" data-a="offer">🌷 Offer</button><button class="btn sm soft" data-a="rejected">🍂 Not this time</button><button class="btn sm soft" data-a="ghosted">👻 Call it ghosted</button></div>
     ${x.autodraft && x.autodraft.state === 'waiting' ? `<div class="notice" style="margin-top:14px">✨ Claude is drafting this one in your Claude chat. When it has finished, copy its whole answer and <button class="btn sm soft" data-adpaste>Paste pack</button></div>` : ''}
     ${x.required && x.required.length ? `<h3 style="margin-top:18px">Your application pack</h3>
       <div class="pg-pack">${x.required.map(r => { const p = PACK[r.status] || PACK.todo; return `<div class="pg-item">
@@ -228,13 +233,29 @@ function openApp(id, onChange) {
     ${x.todo && x.todo.length ? `<h3 style="margin-top:18px">What's left to do <small class="muted" id="pgLeft">${todoLeft(x).length} of ${x.todo.length} left</small></h3>
       <div class="pg-todo">${x.todo.map(t => `<label class="pg-tick"><input type="checkbox" data-todo="${esc(t.id)}"${(x.todoDone || {})[t.id] ? ' checked' : ''}>
         <span>${esc(t.text)}${t.due ? ` <small class="muted">· by ${fmtDate(t.due)}</small>` : ''}</span></label>`).join('')}</div>` : ''}
+    <h3 style="margin-top:18px">Change the status</h3>
+    <div class="row pg-status"><select id="pgStage" aria-label="Stage">${STAGES.map(s => `<option${x.stage === s ? ' selected' : ''}>${s}</option>`).join('')}</select>
+      <select id="pgResult" aria-label="Result"><option value="">Still open</option>${Object.entries(RESULT).map(([k, v]) => `<option value="${k}"${x.result === k ? ' selected' : ''}>${v[0]}</option>`).join('')}</select>
+      <button class="btn sm" data-setstatus>Save status</button></div>
+    <small class="muted">Fix anything Claude guessed. Your change is kept in your log, and Claude won't overwrite it.</small>
     <h3 style="margin-top:18px">Timeline</h3>
     <ul class="pg-ev full">${x.events.slice().sort((a, b) => b.date.localeCompare(a.date)).map(e => `<li><span>${(EV[e.type] || EV.note)[1]}</span>${esc(e.label || (EV[e.type] || EV.note)[0])}<small> · ${fmtDate(e.date)} · ${esc(e.by || '')}</small></li>`).join('') || '<li class="muted">No steps recorded yet.</li>'}</ul>`, (m, close) => {
     $$('[data-doc]', m).forEach(b => b.onclick = () => { close(); openDoc(b.dataset.doc, () => openApp(id, onChange)); });
     const ap = $('[data-adpaste]', m); if (ap) ap.onclick = () => { close(); import('./autodraft.js').then(mod => mod.pastePack(id, async () => { await reloadDocs(); onChange(); })); };
+    $('[data-setstatus]', m).onclick = () => {
+      const from = statusOf(x).label; let stage = $('#pgStage', m).value; const result = $('#pgResult', m).value;
+      if (result && stage !== 'Outcome') stage = 'Outcome';
+      if (!result && stage === 'Outcome') stage = 'Applied';
+      x.stage = stage; x.result = result; x.statusByMe = today();
+      if (STAGES.indexOf(stage) >= 2 && !x.applied) x.applied = $('#pgDate', m).value || today();
+      const to = statusOf(x).label, label = `Status changed: ${from} → ${to}`;
+      x.events.push({ id: 'me-' + uid(), date: today(), type: 'note', label, by: 'me' });
+      logChange(x, label); save(); toast('Saved. Claude will see it next time.'); close(); onChange();
+    };
     $$('[data-todo]', m).forEach(b => b.onchange = () => {
       x.todoDone = x.todoDone || {};
       if (b.checked) x.todoDone[b.dataset.todo] = today(); else delete x.todoDone[b.dataset.todo];
+      logChange(x, (b.checked ? 'Ticked: ' : 'Unticked: ') + ((x.todo || []).find(t => t.id === b.dataset.todo) || {}).text);
       save(); onChange(); const h = $('#pgLeft', m); if (h) h.textContent = `${todoLeft(x).length} of ${x.todo.length} left`;
     });
     $$('[data-a]', m).forEach(b => b.onclick = () => {
@@ -242,7 +263,7 @@ function openApp(id, onChange) {
       if (a === 'submitted') add('submitted', 'Submitted', { stage: STAGES.indexOf(x.stage) < 2 ? 'Applied' : x.stage, applied: x.applied || $('#pgDate', m).value });
       else if (a === 'interview') add('interview', 'Interview', { stage: 'Interview' });
       else if (a === 'offer') add('offer', 'Offer!', { stage: 'Outcome', result: 'offer' });
-      else if (a === 'rejected') add('rejected', 'Declined', { stage: 'Outcome', result: 'rejected' });
+      else if (a === 'rejected') add('rejected', 'Not this time', { stage: 'Outcome', result: 'rejected' });
       else if (a === 'ghosted') add('note', 'Marked as ghosted', { stage: 'Outcome', result: 'ghosted' });
       else add(a, (EV[a] || EV.note)[0]);
       toast('Noted. Claude will see it next time.'); close();
