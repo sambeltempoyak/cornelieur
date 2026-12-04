@@ -58,6 +58,22 @@ export async function authMethods(url) {
     return j.ok && Array.isArray(j.auth) ? j.auth : ['passcode'];
   } catch (_) { return ['passcode']; }
 }
+/** Everything the server's "hello" says (v4 adds pair: true = it can hand a sign-in over to the installed app). */
+const helloMem = {};
+export async function serverInfo(url) {
+  if (helloMem[url]) return helloMem[url];
+  try {
+    const j = await (await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'hello' }) })).json();
+    if (j && j.ok) return (helloMem[url] = j);
+  } catch (_) {}
+  return { ok: false, auth: ['passcode'] };
+}
+export const serverInfoNow = url => helloMem[url] || null;
+/** The installed app asks whether the browser has finished signing in for its pair code. */
+export async function claimSession(url, pair) {
+  try { return await (await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'claim', pair }) })).json(); }
+  catch (_) { return { ok: false, offline: true }; }
+}
 /** Start "Sign in with GitHub": the Drive server sends her to GitHub and back to #/signedin/… */
 export const githubLoginUrl = url => url + (url.includes('?') ? '&' : '?') + 'action=login';
 export async function signOut() { try { await call('logout'); } catch (_) {} const c = driveCfg(); if (c) { delete c.token; delete c.login; setDriveCfg(c); } }

@@ -6,7 +6,7 @@ import { jokeOfDay, randomJoke } from './jokes.js';
 import { renderFiles } from './files.js';
 import { renderLibrary, loadLibrary } from './library.js';
 import { renderProgress } from './progress.js';
-import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, authMethods, githubLoginUrl, signOut, signedInGh, loadPublicUrl } from './drive.js';
+import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, authMethods, githubLoginUrl, signOut, signedInGh, loadPublicUrl, serverInfo, serverInfoNow, claimSession } from './drive.js';
 import { VERDICT } from './analyze.js';
 import { getStall, SLOTS, stallMode, setStallPref, POSTER } from './stall.js';
 
@@ -350,7 +350,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.8 · 4 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.9 · 4 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
@@ -396,7 +396,7 @@ function driveCard() {
     const gh = methods.includes('github'), pass = methods.includes('passcode');
     auth.innerHTML = (gh ? `<div class="row" style="margin-top:12px"><a class="btn" id="dGh" href="${esc(githubLoginUrl(url))}">Sign in with GitHub</a><small class="muted">Safest: only your GitHub account can open your Drive.</small></div>` : '') +
       (pass ? `<label class="f">${gh ? 'Or the old passcode' : 'Passcode'}</label><input type="text" id="dKey" placeholder="the passcode you chose in the script" value="${esc(c && c.key ? c.key : '')}" autocomplete="off">` : '');
-    const ghBtn = $('#dGh'); if (ghBtn) ghBtn.onclick = () => setDriveCfg({ ...(driveCfg() || {}), url, sync: $('#dSync').checked });
+    const ghBtn = $('#dGh'); if (ghBtn) { serverInfo(url); ghBtn.onclick = ev => { setDriveCfg({ ...(driveCfg() || {}), url, sync: $('#dSync').checked }); handOver(url, ev); }; }
     const sv = $('#dSave'); if (sv) sv.hidden = !pass;
   };
   drawAuth(); $('#dUrl').onchange = drawAuth;
@@ -444,13 +444,14 @@ const GATE_SKIP = 'cornelieur.gateSkip';   // "Not now", remembered for this tab
 let gateBusy = false;
 async function gate() {
   const page = location.hash.replace(/^#\/?/, '').split('/')[0];
-  if (gateBusy || page === 'signedin' || page === 'connect' || signedInGh() || sessionStorage.getItem(GATE_SKIP) || document.querySelector('.gate')) return false;
+  if (waiting !== null || gateBusy || page === 'signedin' || page === 'connect' || signedInGh() || sessionStorage.getItem(GATE_SKIP) || document.querySelector('.gate')) return false;
   gateBusy = true;
   try { return await showGate(); } finally { gateBusy = false; }
 }
 async function showGate() {
   const url = await loadPublicUrl(); if (!url) return false;
-  if (!(await authMethods(url)).includes('github')) return false;
+  const info = await serverInfo(url);
+  if (!(info.auth || []).includes('github')) return false;
   if (signedInGh() || document.querySelector('.gate')) return false;
   const g = document.createElement('div');
   g.className = 'gate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Sign in to Cornelieur');
@@ -464,9 +465,62 @@ async function showGate() {
     </div>`;
   document.body.appendChild(g);
   g.querySelector('.gate-skip').onclick = () => { sessionStorage.setItem(GATE_SKIP, '1'); g.remove(); };
+  g.querySelector('.gate-go').onclick = ev => handOver(url, ev);
   return true;
 }
+
+/* ---- Installed app (home-screen / desktop app): GitHub sign-in happens in the browser, which can't pass the
+   session back. So the app sends a one-time pair code along, and collects the session with it afterwards. ---- */
+const PAIR_KEY = 'cornelieur.pair';
+const isInstalled = () => navigator.standalone === true ||
+  (!!window.matchMedia && ['standalone', 'window-controls-overlay', 'minimal-ui', 'fullscreen'].some(m => matchMedia('(display-mode: ' + m + ')').matches));
+function handOver(url, ev) {
+  // Normal browser tab: the plain link signs in and comes back here. Server before v4: no hand-over, same as before.
+  const info = serverInfoNow(url);   // fetched when the button was drawn
+  if (!isInstalled() || !(info && info.pair)) return;
+  ev.preventDefault();
+  const pair = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
+  localStorage.setItem(PAIR_KEY, JSON.stringify({ url, pair, t: Date.now() }));
+  window.open(githubLoginUrl(url) + '&pair=' + pair, '_blank', 'noopener');
+  waitForHandOver();
+}
+let waiting = null;
+function waitForHandOver() {
+  let p; try { p = JSON.parse(localStorage.getItem(PAIR_KEY) || 'null'); } catch (_) { p = null; }
+  if (!p || Date.now() - p.t > 10 * 60e3) { localStorage.removeItem(PAIR_KEY); return; }
+  let g = document.querySelector('.gate');
+  if (!g) { g = document.createElement('div'); g.className = 'gate'; g.setAttribute('role', 'dialog'); document.body.appendChild(g); }
+  g.setAttribute('aria-label', 'Finishing sign-in');
+  g.innerHTML = `<div class="gate-card">
+      <img src="assets/logo/stall-logo-160.png" width="96" height="96" alt="">
+      <h1>Almost there</h1>
+      <p class="muted">Finish signing in in the browser window that opened, then come back here. Cornelieur picks it up by itself 🌸</p>
+      <p class="gate-wait"><span class="gate-dot"></span> Waiting for GitHub…</p>
+      <a class="btn soft gate-again" href="${esc(githubLoginUrl(p.url) + '&pair=' + p.pair)}" target="_blank" rel="noopener">Open the sign-in again</a>
+      <button type="button" class="gate-skip">Cancel</button>
+    </div>`;
+  g.querySelector('.gate-skip').onclick = () => { localStorage.removeItem(PAIR_KEY); clearInterval(waiting); waiting = null; g.remove(); sessionStorage.setItem(GATE_SKIP, '1'); };
+  const check = async () => {
+    let cur; try { cur = JSON.parse(localStorage.getItem(PAIR_KEY) || 'null'); } catch (_) { cur = null; }
+    if (!cur || cur.pair !== p.pair) { clearInterval(waiting); waiting = null; return; }
+    if (Date.now() - cur.t > 10 * 60e3) { localStorage.removeItem(PAIR_KEY); clearInterval(waiting); waiting = null; g.remove(); gate(); return; }
+    const r = await claimSession(p.url, p.pair);
+    if (r && r.ok && r.token && /^[a-f0-9]{32,}$/i.test(r.token)) {
+      localStorage.removeItem(PAIR_KEY); clearInterval(waiting); waiting = null;
+      const prev = driveCfg() || {};
+      setDriveCfg({ url: p.url, token: r.token, login: r.login || '', sync: prev.sync !== false });
+      document.querySelectorAll('.gate').forEach(x => x.remove());
+      toast('Signed in' + (r.login ? ' as @' + r.login : '') + ' · your Drive is on');
+      location.hash = '#/home'; route(); initSync();
+    }
+  };
+  clearInterval(waiting); waiting = setInterval(() => { if (document.visibilityState === 'visible') check(); }, 2500);
+  window.addEventListener('focus', check, { once: true });
+  check();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && waiting === null && localStorage.getItem(PAIR_KEY)) waitForHandOver(); });
 window.addEventListener('cornelieur:signedout', () => { sessionStorage.removeItem(GATE_SKIP); gate(); });
 
 route();
-loadPublicUrl().then(gate).then(shown => { if (!shown) initSync(); }).catch(() => initSync());
+if (localStorage.getItem(PAIR_KEY) && !signedInGh()) waitForHandOver();
+loadPublicUrl().then(() => (document.querySelector('.gate') ? true : gate())).then(shown => { if (!shown) initSync(); }).catch(() => initSync());

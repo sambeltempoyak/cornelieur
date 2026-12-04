@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-04 · Installed app: sign-in hands over from the browser
+- **Who:** Reza (via Claude)
+- **Asked for:** in the installed web app, "Sign in with GitHub" finished in the browser and the browser version got signed in, while the app stayed on the sign-in screen.
+- **What changed:** when Cornelieur runs as an installed app, the GitHub button opens the browser with a one-time pair code and shows "Almost there · Waiting for GitHub…". When she finishes in the browser, the server keeps the session for 10 minutes under that code (not signing the browser in) and the app collects it once (`claim`). If the phone closes the app meanwhile, it resumes waiting on reopen. Normal browser tabs sign in exactly as before. Drive server version 4 (`docs/drive-server-v3/Code.gs`). App v2.9.
+- **Files:** `js/app.js`, `js/drive.js`, `css/style.css`, `docs/drive-server-v3/Code.gs`, `docs/drive-server-v3/README.md`, `README.md`, `docs/CHANGELOG.md`
+- **Revert to:** 9842cd5
+- **If it breaks:** with the old server (v3) the app behaves as before (no hand-over). To undo the app part, revert this commit; to undo the server, pick the previous version in Manage deployments.
+- **Needs Ejak:** paste the new `docs/drive-server-v3/Code.gs` into Apps Script (keep ROOT_ID, PASSCODE, ALLOW_PASSCODE = false), deploy a new version.
+
 ### 2026-12-04 · Start-up GitHub sign-in switched on
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak switched the passcode off and asked to publish the script address so every device opens on "Sign in with GitHub".

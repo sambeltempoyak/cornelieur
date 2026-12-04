@@ -23,11 +23,11 @@ const GITHUB_ALLOWED = ['cornelieur', 'sambeltempoyak'];  // GitHub usernames th
 const APP_URL = 'https://sambeltempoyak.github.io/cornelieur/';
 const SESSION_DAYS = 90;                                  // a device stays signed in this long
 const MAX_FETCH_CHARS = 700000;
-const VERSION = 3;
+const VERSION = 4;   // 4: hand-over for the installed app (pair + claim)
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.action === 'login') return login_();
+  if (p.action === 'login') return login_(p.pair);
   if (p.code && p.state) return callback_(p);
   return handle_(p);
 }
@@ -39,7 +39,8 @@ function doPost(e) {
 
 function handle_(req) {
   try {
-    if (req.action === 'hello') return out_({ ok: true, version: VERSION, auth: methods_() });   // no secrets: tells the app which sign-in to show
+    if (req.action === 'hello') return out_({ ok: true, version: VERSION, auth: methods_(), pair: true });   // no secrets: tells the app which sign-in to show
+    if (req.action === 'claim') return out_(claim_(req.pair));   // the installed app collects its sign-in (the pair code is the key)
     var who = whoIs_(req);
     if (!who) return out_({ ok: false, error: req.token ? 'Signed out' : 'Wrong passcode', signedOut: !!req.token });
     switch (req.action) {
@@ -85,11 +86,12 @@ function hash_(s) {
 }
 
 /* ---------- Sign in with GitHub ---------- */
-function login_() {
+function login_(pair) {
   var id = props_().getProperty('GITHUB_CLIENT_ID');
   if (!id) return page_('GitHub sign-in is not set up yet. Use the passcode for now.', APP_URL + '#/settings');
   var state = Utilities.getUuid();
-  CacheService.getScriptCache().put('st_' + state, '1', 600);          // valid for 10 minutes, once
+  // valid for 10 minutes, once. An installed app sends a one-time pair code so it can collect the sign-in afterwards.
+  CacheService.getScriptCache().put('st_' + state, okPair_(pair) ? String(pair) : '1', 600);
   var url = 'https://github.com/login/oauth/authorize?client_id=' + encodeURIComponent(id) +
     '&redirect_uri=' + encodeURIComponent(selfUrl_()) +
     '&scope=read:user&allow_signup=false&state=' + encodeURIComponent(state);
@@ -97,7 +99,8 @@ function login_() {
 }
 function callback_(p) {
   var cache = CacheService.getScriptCache();
-  if (!cache.get('st_' + p.state)) return page_('That sign-in link expired. Please try again from Settings.', APP_URL + '#/settings');
+  var pair = cache.get('st_' + p.state);
+  if (!pair) return page_('That sign-in link expired. Please try again.', APP_URL);
   cache.remove('st_' + p.state);
   var P = props_();
   var res = UrlFetchApp.fetch('https://github.com/login/oauth/access_token', {
@@ -116,8 +119,21 @@ function callback_(p) {
   pruneSessions_();
   var session = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');   // 64 hex characters
   P.setProperty('sess_' + hash_(session), JSON.stringify({ login: login, exp: Date.now() + SESSION_DAYS * 864e5 }));   // only the hash is stored
+  if (okPair_(pair)) {   // started in the installed app: leave the session for it to collect, don't sign this browser in
+    cache.put('pr_' + hash_(pair), JSON.stringify({ token: session, login: login }), 600);
+    return page_('Signed in as @' + login + '. Go back to the Cornelieur app — it opens your Drive by itself. You can close this page.', null);
+  }
   var url64 = Utilities.base64EncodeWebSafe(selfUrl_()).replace(/=+$/, '');
   return page_('Signed in as @' + login + '.', APP_URL + '#/signedin/' + session + '/' + encodeURIComponent(login) + '/' + url64, true, 'Back to Cornelieur');
+}
+function okPair_(pair) { return /^[a-f0-9]{32,128}$/i.test(String(pair || '')); }
+function claim_(pair) {
+  if (!okPair_(pair)) return { ok: false, error: 'Bad pair code' };
+  var cache = CacheService.getScriptCache(), k = 'pr_' + hash_(pair), v = cache.get(k);
+  if (!v) return { ok: true, pending: true };   // not signed in yet: the app asks again in a moment
+  cache.remove(k);                               // hand over once only
+  var o = JSON.parse(v);
+  return { ok: true, token: o.token, login: o.login };
 }
 function pruneSessions_() {
   var all = props_().getProperties(), now = Date.now();
@@ -131,8 +147,8 @@ function page_(msg, href, auto, label) {
   var html = '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<body style="font:16px/1.5 system-ui,sans-serif;padding:36px 22px;color:#2B3A3C;background:#F8F4F1;max-width:520px;margin:auto">' +
     '<h2 style="font-family:Georgia,serif;color:#34474A">Cornelieur</h2><p>' + e(msg) + '</p>' +
-    '<p><a target="_top" href="' + e(href) + '" style="display:inline-block;background:#4D7B90;color:#fff;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600">' + e(label || 'Continue') + '</a></p>' +
-    (auto ? '<script>try{window.top.location.href=' + JSON.stringify(href).replace(/</g, '\\u003c') + '}catch(e){}</script>' : '') + '</body>';
+    (href ? '<p><a target="_top" href="' + e(href) + '" style="display:inline-block;background:#4D7B90;color:#fff;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600">' + e(label || 'Continue') + '</a></p>' : '') +
+    (auto && href ? '<script>try{window.top.location.href=' + JSON.stringify(href).replace(/</g, '\\u003c') + '}catch(e){}</script>' : '') + '</body>';
   return HtmlService.createHtmlOutput(html).setTitle('Cornelieur');
 }
 

@@ -1,5 +1,7 @@
 # Drive server v3: "Sign in with GitHub" (for Ejak)
 
+**Update 4 Dec 2026 (server version 4):** adds the hand-over for the installed app (home-screen or desktop app). There, GitHub sign-in opens in the browser, so the app sends a one-time pair code and collects the session with it (`claim`). To update: paste the new `Code.gs` over the old one, keep your `ROOT_ID` and `PASSCODE` lines (and `ALLOW_PASSCODE = false`), then Deploy → Manage deployments → ✏ → New version. Script properties stay as they are.
+
 **Status:** the app side is live (v2.3, 3 Dec 2026). The new server code is in this folder. It goes live once you install it.
 **Why:** Ocha asked for a safer login than the shared passcode. With v3, only the GitHub accounts you list can open her Drive folder. Each device gets its own private session key (90 days, revocable with Sign out), and the passcode can then be switched off.
 

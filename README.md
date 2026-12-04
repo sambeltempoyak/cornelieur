@@ -96,7 +96,7 @@ The Web app URL + passcode work as a key to the Drive folder. They are **never**
 ### 3.6 Sign in with GitHub (Drive server v3)
 The app can sign in with GitHub instead of the passcode. Setup (about 10 minutes, in your GitHub settings and your Apps Script): `docs/drive-server-v3/README.md`. Until you install it, the app keeps using the passcode.
 
-**Start-up sign-in (v2.8):** when `config/drive.json` holds the script's `/exec` URL, every device opens on a "Sign in with GitHub" screen until it has signed in once; after that, Drive and progress load by themselves for 90 days. An expired or signed-out device sees the screen again. "Not now" skips it for that tab. Order matters: first set `ALLOW_PASSCODE = false` in the live script and deploy a new version, then put the URL in `config/drive.json`. With the file empty, the app behaves as before (Settings → Google Drive).
+**Start-up sign-in (v2.8):** when `config/drive.json` holds the script's `/exec` URL, every device opens on a "Sign in with GitHub" screen until it has signed in once; after that, Drive and progress load by themselves for 90 days. An expired or signed-out device sees the screen again. "Not now" skips it for that tab. In the installed app (home screen or desktop app), sign-in opens in the browser; the app waits on an "Almost there" screen and collects the session with a one-time pair code (needs Drive server version 4). Order matters: first set `ALLOW_PASSCODE = false` in the live script and deploy a new version, then put the URL in `config/drive.json`. With the file empty, the app behaves as before (Settings → Google Drive).
 
 ### 3.5 Weekly scout (optional)
 Follow `docs/weekly-scout-prompt.md`. It also explains how to update her profile when something changes.
