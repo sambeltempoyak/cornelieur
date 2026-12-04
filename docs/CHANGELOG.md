@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-04 · Start-up GitHub sign-in switched on
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak switched the passcode off and asked to publish the script address so every device opens on "Sign in with GitHub".
+- **What changed:** `config/drive.json` now holds the Drive script's `/exec` URL. Checked first: the live server answers `hello` with GitHub sign-in only (passcode off). Devices that used the passcode will see the sign-in screen once.
+- **Files:** `config/drive.json`, `docs/CHANGELOG.md`
+- **Revert to:** 13f8283
+- **If it breaks:** empty the `url` in `config/drive.json` to go back to Settings-only sign-in. If the passcode is ever switched back on, empty it first.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-04 · Sign in with GitHub at start-up; Drive loads by itself
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak wanted GitHub sign-in on opening the app, with Drive loading automatically, instead of connecting in Settings.
