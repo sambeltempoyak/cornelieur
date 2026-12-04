@@ -21,8 +21,8 @@ export function renderLearn(el) {
   const total = ALL_LESSONS.length, done = ALL_LESSONS.filter(l => isDone(l.id)).length;
   const rc = reviewCount();
   el.innerHTML = `
-  <div class="eyebrow">Learn</div><h1>From pharmacy to data science, one small step at a time</h1>
-  <p class="lede">Each lesson takes about 5 minutes. R and Python run right inside these pages — you can start without installing anything. Every unit's first lesson is open, so jump straight to R or Python if you like.</p>
+  <div class="eyebrow">Learn</div><h1>From pharmacy to health economics and data, one small step at a time</h1>
+  <p class="lede">Each lesson takes about 5 minutes. The ⚖️ health economics units build on your UCL modules, the lane where you are strongest. R and Python run right inside these pages — you can start without installing anything. Every unit's first lesson is open, so jump straight to R or Python if you like.</p>
   <div class="grid g3">
     <div class="card"><div class="eyebrow">Your path</div><b style="font-family:var(--serif);font-size:26px;color:var(--forest)">${done}/${total}</b> lessons
       <div class="progress" style="margin-top:8px"><i style="width:${done / total * 100}%"></i></div></div>
@@ -47,6 +47,16 @@ export function renderLearn(el) {
       ['Bioconductor', 'R packages and courses for omics data.', 'https://www.bioconductor.org/help/course-materials/'],
       ['PHUSE', 'Community for clinical data science and R in pharma.', 'https://phuse.global/'],
       ['R/Pharma', 'Conference talks on R in the pharmaceutical industry (free videos).', 'https://rinpharma.com/']]
+      .map(([t, d, u]) => `<a class="linkcard" href="${u}" target="_blank" rel="noopener"><b>${t} ↗</b><small class="muted">${d}</small></a>`).join('')}
+  </div>
+  <h3 style="margin-top:18px">For health economics and market access</h3>
+  <div class="linkgrid">
+    ${[['NICE health technology evaluations: the manual', 'The rules every UK submission follows: reference case, thresholds, discounting.', 'https://www.nice.org.uk/process/pmg36'],
+      ['YHEC glossary', 'Short, clear definitions of health economics terms from York.', 'https://yhec.co.uk/resources-and-events/glossary/'],
+      ['ISPOR good practices', 'Task force reports on modelling, budget impact and more.', 'https://www.ispor.org/heor-resources/good-practices'],
+      ['DARTH workgroup', 'Free materials for building decision models in R.', 'https://darthworkgroup.com/'],
+      ['Cochrane Handbook', 'The standard guide to systematic reviews and meta-analysis.', 'https://training.cochrane.org/handbook'],
+      ['CHEERS 2022', 'The reporting checklist for economic evaluations.', 'https://www.equator-network.org/reporting-guidelines/cheers/']]
       .map(([t, d, u]) => `<a class="linkcard" href="${u}" target="_blank" rel="noopener"><b>${t} ↗</b><small class="muted">${d}</small></a>`).join('')}
   </div></section>`;
 }

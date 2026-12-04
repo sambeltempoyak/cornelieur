@@ -6,6 +6,8 @@
 //  code  {lang:'r'|'py', task, starter, setup, check, hint, solution, packages}
 //        check = R/Python expression that is TRUE when the task is done (null = just run without error)
 
+import { HEOR_UNITS } from './lessons-heor.js';
+
 const PK_SETUP = `pk <- data.frame(
   time = c(0.5, 1, 2, 4, 6, 8, 12, 24),
   conc = c(4.1, 6.8, 8.9, 7.2, 5.4, 4.0, 2.3, 0.45)
@@ -104,6 +106,8 @@ export const UNITS = [
       },
     ]
   },
+  // Health economics, HTA and market access (her strongest lane): units u8-u10, see lessons-heor.js
+  ...HEOR_UNITS,
   {
     id: 'u3', title: 'First steps in R', icon: '🅡',
     blurb: 'R runs right here in your browser. Nothing to install — type, press Run, see the answer.',

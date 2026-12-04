@@ -21,6 +21,7 @@ js/util.js        state in localStorage (key 'compass.v1'), helpers, toast
 js/radar.js       Opportunity radar (reads data/*.json)
 js/analyze.js     rule-based advert reader
 js/learn.js, lessons.js, coderunner.js   Learn (R via webR, Python via Pyodide)
+js/lessons-heor.js  Learn units u8-u10: health economics, HE models, UK market access (her strongest lane)
 js/read.js, reader.js, md.js             Read (papers)
 js/files.js, classify.js, pdf2md.js, folders.js, drive.js   uploads (now the Library's "Upload & read" tab; #/files redirects there) + Google Drive sync
 js/library.js     Library (#/library): documents, upload & read, voice, experience, stories; reads Drive "04 Library" (written by Claude)

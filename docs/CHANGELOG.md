@@ -21,6 +21,19 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-04 · Learn: health economics track from her UCL modules (v2.14)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak asked for a health economics track in Learn, closer to her specialty, with a curriculum based on her UCL MSc.
+- **What changed:** Three new units, 13 lessons, placed right after "Thinking in data" so they come up early on Today's "next lesson":
+  - ⚖️ **Health economics: the essentials** (from Pharmacoeconomics, GBSH0024): four kinds of evaluation; counting costs (NHS & PSS perspective, unit costs); QALYs and EQ-5D (incl. NICE adopting the UK EQ-5D-5L value set, Aug 2026); ICERs, the cost-effectiveness plane, NMB and the £25,000–£35,000 threshold (from April 2026); discounting at 3.5% (1.5% in special cases).
+  - 🧮 **Building HE models**: decision trees, a 3-state Markov cohort trace, sensitivity analysis and PSA/CEAC, evidence synthesis (PICO, PRISMA, NMA, MAIC, CHEERS 2022; links to the UCL Research Project and her published review).
+  - 🗝️ **Market access & pricing in the UK** (from Policy & Managerial Practices GBSH0023 and Commercialisation GBSH0026): MHRA → NICE/SMC → managed access; VPAG (14.5% in 2026), patient access schemes, value-based price, EU joint clinical assessments; budget impact (£20m test); HEOR roles, tools and an interview modelling task.
+  - 8 small R exercises (cost totals, QALYs, ICER/NMB, discounting, decision tree, Markov trace, PSA share cost-effective, value-based price, budget impact). Learn heading and intro updated; a second "Keep going" row of health-economics links (NICE manual, YHEC glossary, ISPOR good practices, DARTH, Cochrane Handbook, CHEERS). Version v2.14.
+- **Files:** `js/lessons-heor.js` (new), `js/lessons.js`, `js/learn.js`, `js/app.js`, `CLAUDE.md`, `README.md`, `docs/CHANGELOG.md`
+- **Revert to:** cdf67e3
+- **If it breaks:** new lesson ids u8l1–u10l4 only add to saved progress; existing lessons keep their ids, so reverting loses nothing but progress on the new lessons. Tested in headless Chromium at 390 px and desktop: Learn path and a new lesson render, no new console errors. The R checks were worked by hand (no R in the test box): if one says "not quite" on a correct answer, loosen that step's `check` in `js/lessons-heor.js`. UK facts (threshold, EQ-5D-5L, VPAG rate) were checked on 4 Dec 2026; refresh the "learn" cards yearly.
+- **Needs Ejak:** nothing. (The v3 scout prompt with the private email step F is now in the Thursday scheduled task.)
+
 ### 2026-12-04 · Matched to her strongest lane; gentler counts and words (v2.13)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak asked to apply a review of the app: match the radar to her specialty (health economics, market access) and make the app kinder under uncertainty; update the weekly scout.

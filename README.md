@@ -1,6 +1,6 @@
 # Cornelieur: maintenance guide
 
-Cornelieur is a free personal web app for Ocha: find a funded UK PhD or a visa-sponsoring job (**Opportunity radar**), learn R, Python and statistics (**Learn**), read papers comfortably (**Read**), and keep every document organised (**My files**).
+Cornelieur is a free personal web app for Ocha: find a funded UK PhD or a visa-sponsoring job (**Opportunity radar**), learn health economics, R, Python and statistics (**Learn**), read papers comfortably (**Read**), and keep every document organised (**My files**).
 Live site: https://sambeltempoyak.github.io/cornelieur/ · Repo: https://github.com/sambeltempoyak/cornelieur (public)
 
 This guide is written for Ejak, who maintains it. You do not need to code.
@@ -26,7 +26,7 @@ index.html            the page shell (menu, title)
 css/style.css         colours (macaron palette, gradients, night mode) and layout
 js/                   the app: app.js (pages, settings), radar.js (adverts), analyze.js (reads an advert),
                       files.js + classify.js + pdf2md.js (My files), reader.js + md.js (phone reader), drive.js (Drive client),
-                      learn.js + lessons.js + coderunner.js (Learn), read.js (Read), jokes.js,
+                      learn.js + lessons.js + lessons-heor.js + coderunner.js (Learn), read.js (Read), jokes.js,
                       stall.js (the flower stall on Today: 3D with three.js, or the flat painting)
 assets/stall/         her watercolour stall: stall-lite.glb (low-poly 3D, ~7k triangles, 250 KB; pots and flowers on the front only),
                       stall-poster.webp (the same view as a picture, shown first and on slow phones), stall-pots.webp (pot thumbnails)
