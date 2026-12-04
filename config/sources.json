@@ -52,7 +52,12 @@
     "nanocarrier",
     "liposom",
     "dermatolog",
-    "skin"
+    "skin",
+    "qaly",
+    "evidence synthesis",
+    "systematic review",
+    "pricing",
+    "reimbursement"
   ],
   "feeds": [
     {
@@ -84,21 +89,6 @@
       "url": "https://www.jobs.cam.ac.uk/job/?unit=u10105&format=rss",
       "org": "University of Cambridge",
       "all": true
-    },
-    {
-      "name": "jobs.ac.uk — Pharmacy & Pharmacology",
-      "url": "https://www.jobs.ac.uk/feeds/subject-areas/pharmacy-and-pharmacology",
-      "org_from_item": true
-    },
-    {
-      "name": "jobs.ac.uk — Health Economics",
-      "url": "https://www.jobs.ac.uk/feeds/subject-areas/economics",
-      "org_from_item": true
-    },
-    {
-      "name": "jobs.ac.uk — Biological Sciences",
-      "url": "https://www.jobs.ac.uk/feeds/subject-areas/biological-sciences",
-      "org_from_item": true
     }
   ],
   "discover": [
@@ -239,7 +229,11 @@
     "outcomes research",
     "\\bheor\\b",
     "real[- ]world (evidence|data)",
-    "health policy research"
+    "health policy research",
+    "cost-effective",
+    "evidence synthesis",
+    "systematic review",
+    "pricing (and|&) reimbursement"
   ],
   "discover_prefer": [
     "pharm",
@@ -251,5 +245,6 @@
     "doctoral",
     "economics",
     "medic"
-  ]
+  ],
+  "_note_2026_12_04": "jobs.ac.uk feeds removed 4 Dec 2026: they always return 404 to GitHub's servers (see docs/feed-strategy.md). Industry HEOR / market-access jobs are found by the weekly scout from the employer list in config/ocha-profile.md."
 }

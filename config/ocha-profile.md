@@ -4,7 +4,7 @@ This file is read by the weekly Claude "scout" (see docs/weekly-scout-prompt.md)
 (a new qualification, a changed goal, a new constraint), on GitHub with the pencil icon, or tell Claude in a chat and ask it to update this file.
 Keep it professional and short. This repository is public: no surname, no contact details, no ID or visa numbers.
 
-Last reviewed: 3 Dec 2026
+Last reviewed: 4 Dec 2026
 
 ## Who she is
 - BSc Pharmaceutical Science and Technology, Institut Teknologi Bandung (ITB), Indonesia, 2017–2021.
@@ -41,7 +41,19 @@ Last reviewed: 3 Dec 2026
 - Universities with strong pharmacy and pharmaceutical science: UCL, King's College London, Imperial, University of Nottingham, Strathclyde, Manchester, Cardiff, Aston, Hertfordshire, Greenwich, UWL, Bath, Bradford, Reading, Liverpool, Queen's Belfast.
 - Roles at licensed sponsors in life sciences around London, Hertfordshire, Cambridge, Oxford and the M4 corridor; HEOR and market-access consultancies and agencies in London.
 
+## How ready she is (fit labels the app and the scout use)
+- **Good bet:** in her strongest lane (health economics, HTA, market access, pricing and reimbursement, outcomes research, real-world evidence, evidence synthesis or systematic reviews, health policy), with no more than light lab demands. These lead every list.
+- **Reach:** a fair chance but leaning on things she has done less of (some lab work, heavy statistics or coding, a neighbouring field), or drug-delivery PhDs where her topical-nanocarrier review is a real link but lab training is needed.
+- **Long shot:** needs a lot of hands-on lab work (cell culture, molecular biology, assay development, bioprocess, animal work…) that she has not done since 2021.
+- Aim for about two good bets to every reach. Never present a long shot as a strong match.
+
+## Employers in her strongest lane (A-rated Skilled Worker sponsors on the Home Office register, checked 4 Dec 2026)
+A licence means they can sponsor, not that every role will. Check each careers page for analyst / associate / graduate roles in HEOR, market access, evidence synthesis or health economics:
+Costello Medical, Lumanity, Avalere Health, Evidera (Thermo Fisher PPD), Symmetron, PRMA Consulting, Remap Consulting, Initiate Consultancy, Wickenstones, Acaster Lloyd Consulting, Lifescience Dynamics, Putnam, IQVIA (HEOR / market access), Parexel (access consulting).
+For each job also check the pay: a new Skilled Worker visa needs at least £41,700 or the occupation's going rate (£33,400 for new entrants), so note whether the advertised salary looks high enough.
+
 ## Qualifications and updates log (add a line when something changes)
 - 2026-11-12: profile created. No UK publications, no UK research experience yet (confirm with Ejak).
 - 2026-11-19: added UKRI doctoral training programme (DTP/DLA) search angle (asked by Ejak).
 - 2026-12-03: corrected her degrees (MSc is Biotech and Pharmaceutical Management, UCL, Distinction; not "Biotechnology and Pharmaceutics"), added her 2025 published review, added the health economics / market access direction and job types, and rules for writing about her (asked by Ocha).
+- 2026-12-04: added fit labels (good bet / reach / long shot), the list of HEOR and market-access sponsor employers, and the visa-salary check (asked by Ejak after a review of the app).

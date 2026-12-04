@@ -2,7 +2,7 @@
 // Data = Ocha's tracker (S().tracker, synced to Drive) merged with Claude's snapshot in Drive "04 Library/4 Progress".
 // Claude and the daily check add events (CV made, statement written, submitted, reply...); the page works out
 // which applications are waiting, quiet or likely ghosted. New tracker fields are optional and additive.
-import { S, save, esc, $, $$, fmtDate, today, uid, daysBetween, daysLeft, toast, modal, logChange } from './util.js';
+import { S, save, esc, $, $$, fmtDate, today, uid, daysBetween, daysLeft, toast, modal, logChange, addXP } from './util.js';
 import { connected, getText } from './drive.js';
 import { loadLibrary } from './library.js';
 import { renderMd } from './md.js';
@@ -14,7 +14,7 @@ const EV = {
   submitted: ['Submitted', '📮'], followup: ['Followed up', '↻'], reply: ['Reply', '💬'], interview: ['Interview', '🎤'],
   offer: ['Offer', '🌷'], rejected: ['Not this time', '🍂'], note: ['Note', '·']
 };
-const RESULT = { offer: ['Offer', 'good'], rejected: ['Not this time', ''], closed: ['Closed by them', ''], withdrawn: ['Withdrawn', ''], ghosted: ['Ghosted', 'bad'] };
+const RESULT = { offer: ['Offer', 'good'], rejected: ['Not this time', ''], closed: ['Closed by them', ''], withdrawn: ['Withdrawn', ''], ghosted: ['Let go', ''] };
 const STEPS = [['cv', 'Tailor your CV'], ['cover', 'Write the cover letter or statement'], ['form', 'Fill in the application form'], ['submitted', 'Submit'], ['followup', 'Follow up if it goes quiet']];
 const has = (x, ...types) => (x.events || []).some(e => types.includes(e.type));
 const PACK = { ready: ['Draft ready', 'good'], needs: ['Needs you', 'warn'], sent: ['Sent', 'good'], todo: ['Not started', ''] };
@@ -67,8 +67,8 @@ export function statusOf(x) {
   const lastContact = ev.filter(e => ['submitted', 'followup', 'interview', 'reply'].includes(e.type)).map(e => e.date).pop() || sentAt || x.added;
   if (ev.some(e => e.type === 'reply' && e.date >= (sentAt || ''))) return { key: 'replied', label: 'They replied', cls: 'good', days: daysBetween(lastContact, today()) };
   const days = daysBetween(lastContact, today()), lim = GHOST[x.type] || GHOST.job;
-  if (days >= lim) return { key: 'ghosted', label: 'Likely ghosted', cls: 'bad', days, lim };
-  if (days >= lim / 2) return { key: 'quiet', label: 'Gone quiet', cls: 'warn', days, lim };
+  if (days >= lim) return { key: 'ghosted', label: 'No reply yet: fine to let go', cls: '', days, lim };
+  if (days >= lim / 2) return { key: 'quiet', label: 'Quiet for a while', cls: 'water', days, lim };
   return { key: 'waiting', label: 'Waiting', cls: 'water', days, lim };
 }
 
@@ -147,12 +147,13 @@ function draw(el) {
   if (!T.length) { el.innerHTML = `<div class="empty">Nothing tracked yet. Save an opportunity from the <a href="#/radar">radar</a>, or ask Claude to help with an application and it will appear here.</div>`; return; }
 
   /* 1. headline figures */
-  const figs = [['Preparing', count('preparing'), 'water'], ['Waiting', count('waiting') + count('replied'), 'water'], ['Gone quiet', count('quiet'), 'warn'],
-    ['Likely ghosted', count('ghosted'), 'bad'], ['Interviews', count('interview'), 'good'], ['Offers', count('offer'), 'good']];
+  // The brave part first: what she sent. Silence is not counted as a score.
+  const figs = [['Things you sent', sent.length, 'good'], ['Preparing', count('preparing'), 'water'], ['Waiting', count('waiting') + count('replied') + count('quiet'), 'water'],
+    ['Interviews', count('interview'), 'good'], ['Offers', count('offer'), 'good']];
   /* 2. pipeline */
   const stageN = STAGES.map(s => T.filter(t => t.x.stage === s).length), maxN = Math.max(1, ...stageN);
   /* 3. outcomes of everything sent */
-  const outKeys = [['offer', 'Offer'], ['interview', 'Interview'], ['replied', 'Replied'], ['waiting', 'Waiting'], ['quiet', 'Quiet'], ['ghosted', 'Ghosted'], ['rejected', 'Not this time'], ['closed', 'Closed']];
+  const outKeys = [['offer', 'Offer'], ['interview', 'Interview'], ['replied', 'Replied'], ['waiting', 'Waiting'], ['quiet', 'Quiet'], ['ghosted', 'Let go'], ['rejected', 'Not this time'], ['closed', 'Closed']];
   /* 4. waiting room */
   const waiting = T.filter(t => ['waiting', 'quiet', 'ghosted'].includes(t.s.key)).sort((a, b) => b.s.days - a.s.days);
   /* 5. activity by week (last 52 weeks) */
@@ -165,17 +166,16 @@ function draw(el) {
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h3>Your pipeline</h3>
       ${STAGES.map((s, i) => `<div class="pg-row"><span>${s}</span><div class="pg-bar"><i style="width:${stageN[i] / maxN * 100}%"></i></div><b>${stageN[i]}</b></div>`).join('')}
-      <p class="muted" style="font-size:13px;margin:10px 0 0">${sent.length ? `${answered} of ${sent.length} sent ${sent.length === 1 ? 'application has' : 'applications have'} had an answer (${Math.round(answered / sent.length * 100)}%).` : 'Nothing sent yet.'}</p></div>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">${sent.length ? `You've sent ${sent.length}. Each one took courage, whatever comes back.` : 'Nothing sent yet. The first one is the hardest.'}</p></div>
     <div class="card"><h3>What happened to what you sent</h3>
       ${sent.length ? `<div class="pg-stack">${outKeys.map(([k]) => { const n = count(k); return n ? `<i class="o-${k}" style="flex:${n}" title="${k}: ${n}"></i>` : ''; }).join('')}</div>
       <div class="row lib-legend">${outKeys.map(([k, l]) => count(k) ? `<span><i class="sw o-${k}"></i>${l} · ${count(k)}</span>` : '').join('')}</div>` : '<p class="muted">Once you submit something, its fate shows here.</p>'}
       <h3 style="margin-top:16px">Activity, last 12 months</h3>
       <div class="pg-weeks" aria-label="Application steps per week">${weeks.map(w => `<span title="${w.me + w.ai} steps"><i class="ai" style="height:${w.ai / wMax * 100}%"></i><i class="me" style="height:${w.me / wMax * 100}%"></i></span>`).join('')}</div>
-      <div class="row lib-legend"><span><i class="sw me"></i>by you</span><span><i class="sw ai"></i>by Claude / found in email</span></div></div>
+      <div class="row lib-legend"><span><i class="sw me"></i>by you</span><span><i class="sw ai"></i>Claude helping</span></div></div>
   </div>
-  ${waiting.length ? `<div class="card" style="margin-top:16px"><h3>Waiting room</h3><p class="muted" style="margin-top:0">Days since you last heard anything. The mark is when silence usually means no.</p>
-    ${waiting.map(({ x, s }) => `<div class="pg-wait"><div><b>${esc(x.org)}</b><small class="muted">${esc(x.title)}</small></div>
-      <div class="pg-clock"><i class="${s.cls}" style="width:${Math.min(100, s.days / (s.lim * 1.3) * 100)}%"></i><em style="left:${100 / 1.3}%"></em></div><span class="chip ${s.cls}">${s.days}d · ${s.label}</span></div>`).join('')}</div>` : ''}
+  ${waiting.length ? `<div class="card" style="margin-top:16px"><h3>Waiting room</h3><p class="muted" style="margin-top:0">Places that haven't answered yet. Many never reply to anyone; it says nothing about you. Let one go whenever you're ready.</p>
+    ${waiting.map(({ x, s }) => `<div class="pg-wait"><div><b>${esc(x.org)}</b><small class="muted">${esc(x.title)}</small></div><span class="chip ${s.cls}">${s.label}</span></div>`).join('')}</div>` : ''}
   <h3 style="margin-top:22px">All applications</h3>
   <div class="pg-list">${T.sort((a, b) => lastDate(b.x).localeCompare(lastDate(a.x))).map(({ x, s }) => card(x, s)).join('')}</div>
   ${(S().changeLog || []).length ? `<details class="card flat pg-log" style="margin-top:16px"><summary>Your changes <span class="pill-n">${S().changeLog.length}</span></summary>
@@ -185,6 +185,21 @@ function draw(el) {
   $$('[data-pg]', el).forEach(b => b.onclick = () => openApp(b.dataset.pg, () => draw(el)));
 }
 const lastDate = x => ((x.events || []).map(e => e.date).sort().pop()) || x.added || '';
+
+/* A gentle moment after a "not this time": what to keep, then one good bet. Agreed in advance, so a no has somewhere to land. */
+function afterNo(x, onChange) {
+  modal(`<h2 style="font-size:20px">🍂 That one's closed</h2>
+    <p>It's a no from one post, on one day. It isn't a verdict on you, and it doesn't undo the work you put in.</p>
+    <p class="muted" style="margin-bottom:6px">If you like, one line to keep: what could you reuse next time?</p>
+    <input type="text" id="anKeep" placeholder="e.g. my answer on cost modelling was good">
+    <div class="row" style="margin-top:14px"><button class="btn" id="anSave">Keep it</button><a class="btn soft" href="#/radar" data-close>Show me a good bet</a><button class="btn ghost" data-close>Not now</button></div>`, (m, close) => {
+    $('#anSave', m).onclick = () => {
+      const t = $('#anKeep', m).value.trim();
+      if (t) { x.events.push({ id: 'me-' + uid(), date: today(), type: 'note', label: 'To reuse: ' + t, by: 'me' }); logChange(x, 'To reuse: ' + t); save(); onChange && onChange(); }
+      close(); toast(t ? 'Kept. It goes with you to the next one.' : 'Okay. Be kind to yourself today.');
+    };
+  });
+}
 
 function card(x, s) {
   const ready = x.required && x.required.length ? x.required.map(r => [r.short || r.label, r.status === 'ready' || r.status === 'sent'])
@@ -224,7 +239,7 @@ function openApp(id, onChange) {
     <div class="row" style="margin-top:10px">
       <button class="btn sm soft" data-a="submitted">📮 I submitted it</button><button class="btn sm soft" data-a="reply">💬 They replied</button>
       <button class="btn sm soft" data-a="interview">🎤 Interview</button><button class="btn sm soft" data-a="followup">↻ I followed up</button>
-      <button class="btn sm soft" data-a="offer">🌷 Offer</button><button class="btn sm soft" data-a="rejected">🍂 Not this time</button><button class="btn sm soft" data-a="ghosted">👻 Call it ghosted</button></div>
+      <button class="btn sm soft" data-a="offer">🌷 Offer</button><button class="btn sm soft" data-a="rejected">🍂 Not this time</button><button class="btn sm soft" data-a="ghosted">🍃 Let it go</button></div>
     ${x.autodraft && x.autodraft.state === 'waiting' ? `<div class="notice" style="margin-top:14px">✨ Claude is drafting this one in your Claude chat. When it has finished, copy its whole answer and <button class="btn sm soft" data-adpaste>Paste pack</button></div>` : ''}
     ${x.required && x.required.length ? `<h3 style="margin-top:18px">Your application pack</h3>
       <div class="pg-pack">${x.required.map(r => { const p = PACK[r.status] || PACK.todo; return `<div class="pg-item">
@@ -264,9 +279,12 @@ function openApp(id, onChange) {
       else if (a === 'interview') add('interview', 'Interview', { stage: 'Interview' });
       else if (a === 'offer') add('offer', 'Offer!', { stage: 'Outcome', result: 'offer' });
       else if (a === 'rejected') add('rejected', 'Not this time', { stage: 'Outcome', result: 'rejected' });
-      else if (a === 'ghosted') add('note', 'Marked as ghosted', { stage: 'Outcome', result: 'ghosted' });
+      else if (a === 'ghosted') add('note', 'Let it go', { stage: 'Outcome', result: 'ghosted' });
       else add(a, (EV[a] || EV.note)[0]);
-      toast('Noted. Claude will see it next time.'); close();
+      // The brave acts earn the most: sending, following up, interviews.
+      const xp = { submitted: 20, interview: 20, offer: 30, followup: 10, reply: 5, rejected: 5, ghosted: 5 }[a]; if (xp) addXP(xp);
+      close();
+      if (a === 'rejected' || a === 'ghosted') afterNo(x, onChange); else toast(a === 'submitted' ? 'Sent! That took courage. 💌' : 'Noted. Claude will see it next time.');
     });
   });
 }

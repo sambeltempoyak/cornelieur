@@ -162,14 +162,18 @@ If a patch changes `apps-script/Code.gs`: open your script, replace everything w
 ## 6a. Library and Progress (Dec 2026)
 - **Library** also holds the old **My files** page as its "Upload & read" tab (Dec 2026); the menu item is gone and `#/files` opens that tab.
 - **Library** shows what Claude keeps in Drive `04 Library`: every document she has written (with who wrote it: her, her + AI, AI, someone else), her writing voice, her experience facts and stories. Claude uses it to write applications in her own voice.
-- **Progress** shows every application: what is prepared, what was sent, and who answered. Claude adds steps from her chats and from a daily email check. The page works out "gone quiet" and "likely ghosted" by itself.
+- **Progress** shows every application: what is prepared, what was sent, and who answered. Claude adds steps from her chats and from a daily email check. The page works out "quiet for a while" and "no reply yet: fine to let go" by itself, counts what she sent rather than reply rates, and after a "Not this time" offers a gentle "what to reuse" note and a good bet to look at next (v2.13).
 - Both use the existing Drive actions (list/get). **No Apps Script change is needed.** Claude can only *add* files there, so each update is a new dated snapshot and the app reads the newest.
 - Her own changes in Progress are saved in her tracker (`99 System/progress.json`), which Claude reads.
 - **Auto-draft (Dec 2026, route B):** "✨ Draft with my Claude" (radar detail) or "✨ Auto-draft an application" (Progress) builds one prompt from `docs/auto-draft-rules.md`, the advert and her Library (read from Drive in her browser, never stored in the repo), and opens `claude.ai/new?q=…` with it typed in (claude.ai cuts `q` at about 14,000 characters; today's prompt is ~12,000; it is also copied). Claude answers with a `CORNELIEUR PACK v1` block; "Paste pack" saves each file to `04 Library/3 Documents/Applications/YYYY-MM Org - Role/`, writes a new `library-index <stamp>.json`, and fills her tracker entry (pack, to-do list, timeline). Change the drafting behaviour by editing the rules file only. The app now *writes* to `04 Library` too (new files only, never edits Claude's).
 
+## 6c. Fit labels on the radar (v2.13)
+- Every advert gets **How ready you are**: 🌱 Good bet (her strongest lane: health economics, HTA, market access, evidence synthesis, with light lab demands), 🪜 Reach, or 🎯 Long shot (a lot of hands-on lab work). Rules: `LANE` and `LAB` in `js/analyze.js`; the weekly scout can set `fit` itself, and the app trusts it.
+- "🌟 Start here" is only given to good bets; good bets lead Today, the digest and the auto-draft picker. Cached advert reads carry `v` (`AN_VERSION`); bump it when the rules change so old reads are redone.
+
 ## 6b. The flower stall on Today
 - Each pot is one part of the day: orange blossoms = fresh picks (radar), red tulips = applications (tracker), the succulent = Learn,
-  pink spray = paper of the day, hydrangea = the joke; the awning = her week (streak, XP). The price tags on the crate say what is inside.
+  pink spray = paper of the day, hydrangea = the joke; the awning = her month (days she showed up, things she sent; no streak that resets, since v2.13). The price tags on the crate say what is inside.
 - 3D loads after the page shows (three.js 0.160 from jsDelivr, via the import map in index.html). Frames run only while something moves.
   If a phone is slow, or has data saver on, or has no WebGL2, the stall falls back to the painting by itself; the "Painting / 3D" chip switches by hand.
 - The model is rebuilt from her painting outside this repo, from Ejak's own build files. Don't hand-edit the GLB; bump `?v=` in js/stall.js when replacing it.

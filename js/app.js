@@ -1,4 +1,4 @@
-import { S, save, esc, $, $$, toast, streakAlive, today, download, replaceState, resetState, fmtDate, daysLeft, copyText } from './util.js';
+import { S, save, esc, $, $$, toast, daysThisMonth, today, download, replaceState, resetState, fmtDate, daysLeft, copyText } from './util.js';
 import { renderRadar, topOpportunities, nextTrackerSteps } from './radar.js';
 import { renderLearn, renderLesson, nextLesson, renderSetup, reviewCount } from './learn.js';
 import { renderRead, paperOfDay } from './read.js';
@@ -70,7 +70,11 @@ window.addEventListener('compass:stats', sideStats);
 function sideStats() {
   const s = S();
   const el = document.getElementById('sideStats');
-  if (el) el.innerHTML = `<div>🔥 <b>${streakAlive()}</b> day streak</div><div>✦ <b>${s.xp}</b> XP</div><div style="margin-top:8px;opacity:.75">Data stays in this browser. Back it up in Settings.</div>`;
+  if (el) el.innerHTML = `<div>🌼 <b>${daysThisMonth()}</b> days you showed up this month</div><div>💌 <b>${sentCount()}</b> things you sent</div><div style="margin-top:8px;opacity:.75">Saved in this browser and, once connected, in Drive.</div>`;
+}
+/** Applications she actually sent: the brave part, counted for her. */
+function sentCount() {
+  return (S().tracker || []).filter(x => x.applied || ['Applied', 'Interview'].includes(x.stage) || (x.events || []).some(e => e.type === 'submitted')).length;
 }
 
 function greeting() {
@@ -85,7 +89,7 @@ const SLOT_INFO = {
   learn:  { title: 'Learn · 5 minutes', where: 'Learn', quip: 'Succulents grow slowly. That is the whole point.', card: 'card-learn', p: 3, short: 'Lesson' },
   paper:  { title: 'Paper of the day', where: 'Read', quip: 'One paper, standing tall in its vase.', card: 'card-paper', p: 4, short: 'Paper' },
   relief: { title: 'Lieur relief', where: 'Joke of the day', quip: 'Hydrangeas, but make it pharmacology.', card: 'card-relief', p: 5, short: 'Joke' },
-  week:   { title: 'Your week', where: 'The awning', quip: 'The awning keeps score, so you don’t have to.', card: 'card-week', p: 0, short: 'Your week' },
+  week:   { title: 'Your month', where: 'The awning', quip: 'Every day you turned up counts. Missed days don’t take anything away.', card: 'card-week', p: 0, short: 'Your month' },
 };
 const SLOT_ORDER = ['opps', 'apply', 'learn', 'paper', 'relief', 'week'];
 const pot = (id, cls = '') => `<i class="pot p${SLOT_INFO[id].p} ${cls}" aria-hidden="true"></i>`;
@@ -120,7 +124,7 @@ function slotLine(id, H) {          // one line for the overview rows
     case 'learn': return H.nl ? `${esc(H.nl.lesson.title)}${H.rc ? ` · ${H.rc} to review` : ''}` : 'Path complete. Replay any unit to keep it fresh.';
     case 'paper': return H.paper === undefined ? 'Finding one open-access review…' : H.paper ? esc(H.paper.title.slice(0, 80)) + (H.paper.title.length > 80 ? '…' : '') : 'Europe PMC is not answering right now.';
     case 'relief': return esc(H.joke.length > 76 ? H.joke.slice(0, 74) + '…' : H.joke);
-    case 'week': return `🔥 ${streakAlive()} day streak · ${H.s.xp} XP · ${H.lessonsDone} lessons`;
+    case 'week': return `🌼 ${daysThisMonth()} days this month · 💌 ${sentCount()} sent · ${H.lessonsDone} lessons`;
   }
 }
 function slotBody(id, H) {
@@ -141,7 +145,7 @@ function slotBody(id, H) {
     case 'learn':
       return H.nl ? `<h3 class="sc-h">${esc(H.nl.lesson.title)}</h3><p class="muted">${esc(H.nl.unit.title)}${H.nl.lesson.blurb ? ' — ' + esc(H.nl.lesson.blurb) : ''}</p>
         <div class="row sc-acts"><a class="btn" href="#/lesson/${H.nl.lesson.id}">${H.nl.started ? 'Continue' : 'Start'} lesson →</a>${H.rc ? `<a class="btn soft" href="#/lesson/review">Review ${H.rc} missed</a>` : ''}</div>
-        <p class="sc-note">🔥 ${streakAlive()} day streak · ${H.s.xp} XP so far</p>`
+        <p class="sc-note">🌼 ${daysThisMonth()} days you showed up this month</p>`
         : `<h3 class="sc-h">Path complete 🎉</h3><p class="muted">You've finished every lesson. Replay any unit to keep it fresh.</p><div class="row sc-acts"><a class="btn" href="#/learn">Open the path</a></div>`;
     case 'paper':
       if (H.paper === undefined) return `<p class="muted">Finding one open-access review in your interests…</p>`;
@@ -152,7 +156,7 @@ function slotBody(id, H) {
       return `<p class="sc-joke" id="scJoke">${esc(H.joke)}</p><div class="row sc-acts"><button class="btn soft" type="button" data-act="joke">Another dose</button></div>`;
     case 'week':
       return `<div class="sc-stats">
-        <div><b>🔥 ${streakAlive()}</b><small>day streak</small></div><div><b>${H.s.xp}</b><small>XP total</small></div>
+        <div><b>🌼 ${daysThisMonth()}</b><small>days you showed up this month</small></div><div><b>💌 ${sentCount()}</b><small>things you sent</small></div>
         <div><b>${H.lessonsDone}</b><small>lessons done</small></div><div><b>${H.s.tracker.length}</b><small>applications tracked</small></div>
         <div><b>${H.s.papers.filter(p => p.status === 'done').length}</b><small>papers digested</small></div></div>`;
   }
@@ -227,14 +231,15 @@ async function renderHome(el) {
     </div>
     <div class="stall-card" id="stallCard" aria-live="polite"></div>
   </section>
+  ${low ? `<p class="muted lieur-enough" style="text-align:center;margin:14px 0 4px">That’s all for today. The rest of the stall will wait for you. 🌙</p>` : `
   <section class="card joke" id="card-relief" style="margin-bottom:16px">
     <div class="joke-ico">💊</div>
     <div style="flex:1"><div class="eyebrow">${pot('relief', 'xs')}Today's dose of lieur relief</div><p id="joke" style="margin:0;font-family:var(--serif);font-size:17px">${esc(H.joke)}</p></div>
     <button class="btn sm soft" id="jokeBtn" type="button">Another dose</button>
   </section>
   <div class="statline" id="card-week" style="margin-bottom:20px">
-    <div class="stat"><b>🔥 ${streakAlive()}</b><small>day streak</small></div>
-    <div class="stat"><b>${s.xp}</b><small>XP total</small></div>
+    <div class="stat"><b>🌼 ${daysThisMonth()}</b><small>days you showed up this month</small></div>
+    <div class="stat"><b>💌 ${sentCount()}</b><small>things you sent</small></div>
     <div class="stat"><b>${H.lessonsDone}</b><small>lessons done</small></div>
     <div class="stat"><b>${s.tracker.length}</b><small>applications tracked</small></div>
     <div class="stat"><b>${s.papers.filter(p => p.status === 'done').length}</b><small>papers digested</small></div>
@@ -261,12 +266,12 @@ async function renderHome(el) {
   <section class="card dew" id="card-paper">
     <div class="eyebrow">${pot('paper', 'xs')}Paper of the day</div>
     <div id="homePaper"><p class="muted">Finding one open-access review in your interests…</p></div>
-  </section>`;
+  </section>`}`;
   fromClaude(el);
 
   $('[data-theme-btn]', el).onclick = cycleTheme;
-  const newJoke = () => { H.joke = randomJoke(); $('#joke', el).textContent = H.joke; const sj = $('#scJoke', el); if (sj) sj.textContent = H.joke; stall.hearts('relief', 5); };
-  $('#jokeBtn', el).onclick = newJoke;
+  const newJoke = () => { H.joke = randomJoke(); const jk = $('#joke', el); if (jk) jk.textContent = H.joke; const sj = $('#scJoke', el); if (sj) sj.textContent = H.joke; stall.hearts('relief', 5); };
+  const jb = $('#jokeBtn', el); if (jb) jb.onclick = newJoke;
   $$('[data-energy]', el).forEach(b => b.onclick = () => { S().energy = b.dataset.energy; save(); renderHome(el); });
 
   /* ---- the stall ---- */
@@ -317,7 +322,7 @@ function renderSettings(el) {
   const s = S();
   el.innerHTML = `
   <div class="eyebrow">Settings</div><h1>Your profile &amp; data</h1>
-  <p class="lede">Cornelieur uses these words to score opportunities and pick papers. Nothing is sent anywhere — it all lives in this browser.</p>
+  <p class="lede">Cornelieur uses these words to score opportunities and pick papers. It is saved in this browser and, once Google Drive is connected, in your Cornelieur Drive folder.</p>
   <div class="grid g2">
     <section class="card">
       <h2>Profile</h2>
@@ -342,7 +347,7 @@ function renderSettings(el) {
     </section>
     <section class="card">
       <h2>Back up &amp; move devices</h2>
-      <p class="muted">Your progress is saved in this browser only. Download a backup now and then, and load it on another laptop or phone.</p>
+      <p class="muted">Your progress is saved in this browser and, when Drive is connected, synced to Drive. A downloaded backup is still a good safety net.</p>
       <div class="row"><button class="btn soft" id="exp">Download backup</button>
       <label class="btn ghost" style="cursor:pointer">Load backup<input type="file" id="imp" accept=".json" hidden></label></div>
       <hr>
@@ -350,7 +355,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.12 · 4 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.13 · 4 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
@@ -378,7 +383,7 @@ function driveCard() {
   const box = $('#driveBody'); if (!box) return;
   const c = driveCfg();
   const viaGh = !!(c && c.token);
-  box.innerHTML = `<p class="muted" style="margin-top:0">Your Drive folder is where everything you upload and everything Cornelieur writes is kept, so it is the same on your phone and laptop.</p>
+  box.innerHTML = `<p class="muted" style="margin-top:0">Your Cornelieur Drive folder is where everything you upload and everything Cornelieur writes is kept, so it is the same on your phone and laptop. It sits in Ejak's Google Drive (he set it up and can see it). If you'd rather it lived in your own Drive, just ask and it can be moved.</p>
     <div class="drive-state" id="dState"><span class="dot ${c ? '' : 'bad'}"></span>${c ? 'Checking the connection…' : 'Not connected yet'}</div>
     ${viaGh ? `<p style="margin:10px 0 0">Signed in with GitHub as <b>@${esc(c.login || '')}</b>.</p>` : ''}
     <label class="f">Web app URL (from the Apps Script)</label><input type="text" id="dUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(c ? c.url : '')}">

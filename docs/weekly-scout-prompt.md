@@ -12,6 +12,9 @@ Or in the scheduled-tasks screen, create a task with:
 - Approvals: turn on automatic approval for the task if you can; otherwise a run that needs approval stops while nobody is watching.
 
 ## 2. The prompt (copy everything in the block)
+Version 3 (4 Dec 2026): her strongest lane (health economics, HTA, market access) comes first, every item gets an honest fit label,
+jobs get a visa-salary check, and HEOR / market-access sponsor employers are checked directly. If your scheduled task holds a pasted copy,
+replace it with this block, then add your private email step F back at the end.
 
 ```
 You are the weekly "scout" for Cornelieur, a free web app that helps Ocha find a funded UK PhD or a visa-sponsoring job.
@@ -33,9 +36,18 @@ READ FIRST
   These are CANDIDATES only: the robot cannot see who takes students, and author-affiliation data can be wrong or out of date.
 
 DO
-A. Search the web (many separate searches, standard then extended if thin) for NEW opportunities that match the profile:
-   funded UK PhD studentships open to international students (in pharmaceutical science AND in health economics, HTA, market access and health policy), scholarships, KTP/CASE projects, and sponsor-friendly jobs (pharma/biotech, HEOR and market access, health consulting and analyst roles).
-   Aim for a mix: at least a third of the items in the health economics / market access direction when open ones exist.
+A. Search the web (many separate searches, standard then extended if thin) for NEW opportunities that match the profile.
+   HER STRONGEST LANE COMES FIRST. Her MSc is a business degree (pharmacoeconomics, market access, trial design) and her job includes
+   Excel cost modelling, so health economics is where she is most competitive. In order of effort:
+   1. Jobs in her strongest lane: HEOR / health economics analyst, market access or pricing analyst, evidence synthesis / systematic
+      review analyst, real-world evidence analyst, healthcare or life-sciences consulting analyst. Open the careers page of EVERY employer
+      listed under "Employers in her strongest lane" in config/ocha-profile.md, and search for others (agencies, consultancies, pharma
+      market-access teams) around London, Cambridge, Oxford. Check each employer in data/sponsors.json (the Home Office register).
+   2. Funded PhDs open to international students in health economics, HTA, health policy, outcomes research (York CHE, Sheffield ScHARR,
+      LSHTM, LSE, Manchester, Glasgow, Bristol, Birmingham, Oxford HERC, UCL…; ESRC and NIHR studentships; DLAs).
+   3. Then pharmaceutical science PhDs (drug delivery, especially topical/skin delivery that links to her review), scholarships
+      (LPDP), KTP/CASE projects, and other pharma jobs (regulatory, pharmacovigilance, medical information, clinical trial support).
+   Aim for at least HALF the items in her strongest lane, and at least 5 jobs, whenever open ones exist. Say in the report if you could not.
    Open each candidate's advert page and check it yourself. Keep only items that are still open (deadline in the future or rolling),
    not restricted to home students or the university's own students, not refusing visa sponsorship, and not needing GPhC registration or a finished PhD.
 B. Re-check last week's items: drop any that closed, were withdrawn, or turned out to be ineligible.
@@ -44,9 +56,18 @@ C. Write data/agent-radar.json (valid JSON, at most 15 items, best first):
    "summary":"2-3 sentences in your own words: what it is, who can apply, funding","deadline":"YYYY-MM-DD or null","location":"...",
    "source":"found by weekly scout","intl":true|false|null,"published":"YYYY-MM-DD",
    "why":"one line: why it fits Ocha","steps":["3-5 concrete next steps, e.g. email Dr X with CV by <date>"],
+   "fit":"bet|reach|long","fit_why":"one honest line on how ready she is, from the advert's essential criteria",
+   "salary":"jobs only: the advertised pay, or null","visa_pay":"jobs only: ok|check|low against the Skilled Worker minimum",
    "research":{...see C2, PhD items only...}}],
    "enrich":{"<robot item id>":{...research object, see C2...}}}
    Set "intl": true only if you read on the advert that international applicants are eligible: the app trusts it over its own text rules.
+   FIT (the app shows it on every card and trusts yours over its own rules). Compare the advert's ESSENTIAL criteria with her profile:
+   "bet" = in her strongest lane with no more than light lab demands; "reach" = fair chance but leans on things she has done less of
+   (some lab work, heavy coding, a neighbouring field, or a drug-delivery PhD that needs lab training); "long" = needs a lot of hands-on
+   lab work she has not done since 2021. Be honest: a kind "reach" is better than a false "strong match". Order items good bets first.
+   VISA PAY (jobs): a new Skilled Worker visa needs at least £41,700 or the occupation's going rate (£33,400 for new entrants).
+   "ok" = advertised pay clears £41,700; "check" = between £33,400 and £41,700, or no pay stated; "low" = below £33,400. Say it in "why"
+   when it is "check" or "low". Do not drop a good-bet job only for "check".
    Paraphrase; never paste long text from adverts. Only include links you opened and confirmed.
 C2. RESEARCH EACH PhD (supervisors, their papers, what to read). Do this for every PhD item you write in C, and for every still-open
    type "phd" item in data/opportunities.json (write those under "enrich", keyed by the robot item's "id"). At most 12 PhDs per run:
@@ -89,6 +110,7 @@ E. Validate the JSON (e.g. python -m json.tool). Commit only data/agent-radar.js
 
 REPORT (short, plain, for Ejak)
 - How many items added, kept, dropped, and the top 3 with one-line reasons.
+- The split: how many good bets / reaches / long shots, and how many jobs vs PhDs. Which listed employers had a fitting open role.
 - How many PhDs got research (new / kept from last week), and any where no supervisor or paper could be confirmed.
 - How many robot candidates from data/people.json you confirmed vs dropped (a rough check on the robot's quality).
 - Anything you could not verify, any search that came back empty, and any suggested profile or keyword changes.
@@ -104,3 +126,5 @@ The next scout run reads it automatically. The in-app keywords (Settings → Pro
 ## 5. The weekly email (kept out of this public file)
 The scheduled task has one extra last step (F): after a successful run with new items, it emails a short, funny "your app is refreshed" note
 from the maintainer's Gmail. That step is stored only in the scheduled task itself, not here, because it contains an email address and this repository is public.
+From v3: the email's pick should be the week's top GOOD BET (fall back to a reach, never a long shot), and it can open with one line about
+something she did (an application sent, an interview), not only what is new.

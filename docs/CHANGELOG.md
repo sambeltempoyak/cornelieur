@@ -21,6 +21,24 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-04 · Matched to her strongest lane; gentler counts and words (v2.13)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak asked to apply a review of the app: match the radar to her specialty (health economics, market access) and make the app kinder under uncertainty; update the weekly scout.
+- **What changed:**
+  - **Honest fit labels.** Every advert now shows 🌱 Good bet / 🪜 Reach / 🎯 Long shot, from her strongest lane against hands-on lab demands. "Strong match" is gone; "🌟 Start here" only goes to good bets. Score: +12–20 for her strongest lane, +6 for a link to her published review, −6 per lab demand (max −24). Good bets lead Today, the digest and the auto-draft picker. The radar's top-3 heading says honestly when there are no good bets yet. The scout's `fit` field overrides the app's guess. Older cached advert reads are redone once (`AN_VERSION` 2).
+  - Fixed: a job whose title mentions "PhD" no longer shows a 🎓 PhD chip.
+  - **Searches, templates, routes.** One-tap presets now start with health economics, HEOR, market access, HTA, RWE, systematic review, consulting, pricing. The supervisor email names her real MSc (Biotech and Pharmaceutical Management, UCL); the cover-letter example no longer invents an HPLC method; the PhD route no longer says "lab techniques at the top".
+  - **Profile words.** One-time additive top-up of strongest-lane keywords; paper-of-the-day interests move to health economics and topical drug delivery, only if she never edited them.
+  - **Gentler counts.** The day streak (which fell to 0 after one missed day) is replaced by "days you showed up this month"; XP is not shown on Today. New "💌 things you sent". Sending an application (+20), an interview (+20), an offer (+30), a follow-up (+10), and a "not this time" (+5) now earn XP, so those days count as showing up.
+  - **Progress.** "Likely ghosted" → "No reply yet: fine to let go" (neutral colour); "Gone quiet" → "Quiet for a while"; the waiting-room clock and the reply-rate % are gone; the top figure is "Things you sent". "Call it ghosted" → "Let it go". After "Not this time", a gentle screen offers a "what to reuse" note (saved to her timeline) and a link to the radar.
+  - **Very lieur** now shows only the stall and its one pot, then "That's all for today".
+  - **Honest copy.** Settings and the sidebar no longer say data never leaves the browser (it syncs to Drive); the Drive card says the folder sits in Ejak's Google Drive and offers to move it.
+  - **Robot and scout.** Removed the three jobs.ac.uk feeds (always 404). More strongest-lane relevance words. `config/ocha-profile.md` gains fit rules, a list of HEOR / market-access sponsor employers, and the visa-salary check. `docs/weekly-scout-prompt.md` v3: strongest lane first (at least half the items, at least 5 jobs), every employer on the list checked, `fit` / `fit_why` / `salary` / `visa_pay` fields, good bets first. Version v2.13.
+- **Files:** `js/analyze.js`, `js/radar.js`, `js/app.js`, `js/util.js`, `js/progress.js`, `js/autodraft.js`, `css/style.css`, `config/sources.json`, `config/ocha-profile.md`, `docs/weekly-scout-prompt.md`, `README.md`, `docs/CHANGELOG.md`
+- **Revert to:** 07ddd05
+- **If it breaks:** tested in headless Chrome at 390 px, light and night, with a stand-in tracker: radar ranks and labels, Progress figures, the after-a-no screen, Very lieur and the new counts all work with no console errors (only blocked CDN/Drive calls in the test box). Saved state only gains `kwTopUp202612b` and XP; reverting is safe. The `streak` field is still saved, just not shown.
+- **Needs Ejak:** paste the v3 scout prompt (section 2 of `docs/weekly-scout-prompt.md`) into the Thursday scheduled task in the other Claude account before Thu 10 Dec 12:00, then add the private email step F back at the end, picking a good bet.
+
 ### 2026-12-04 · Library key work spotlight; Progress status editing, "Not this time", change log; tidier Library list
 - **Who:** Ocha (via Claude)
 - **Asked for:** her published paper and MSc dissertation highlighted in the Library; a gentler word than "rejected"; a way to correct any application's status in the app; every in-app change recorded so Claude sees it next visit; a tidier document list in the Library.

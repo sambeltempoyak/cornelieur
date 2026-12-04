@@ -100,6 +100,22 @@ const RULES = [
 ];
 const INTL_OK = /(international (students|applicants|candidates)[^.\n]{0,50}(welcome|eligible|encouraged|can apply|may apply)|open to (all|international)|all nationalities|regardless of (nationality|immigration)|international fee|overseas (students|applicants)[^.\n]{0,40}(eligible|welcome))/i;
 const SPONSOR_OK = /(visa )?sponsorship (is )?(available|offered|provided)|(we|the university|company) (can|will|are able to|may) sponsor|skilled worker (visa|sponsor)|licensed sponsor|sponsor (a|your) (skilled worker )?visa/i;
+// Her strongest lane (corrected profile, Dec 2026): health economics, HTA, market access, evidence synthesis.
+const LANE = [/health econom/i, /\bheor\b/i, /pharmaco-?econom/i, /market access/i, /health technology assessment/i, /\bhta\b/i, /cost[- ]effectiveness/i, /economic evaluation/i,
+  /outcomes research/i, /real[- ]world (evidence|data)/i, /\brwe\b/i, /pricing (and|&) reimbursement|reimbursement/i, /value (dossier|demonstration|evidence)/i, /evidence synthesis/i,
+  /systematic (literature )?review/i, /meta-analys/i, /health (policy|services research)/i, /\bpayer/i, /decision (analytic|model)|markov model/i, /\bqaly|\bicer\b/i];
+// Hands-on lab work she hasn't done recently. Several of these together make a post a reach, not a good bet.
+const LAB = [/cell culture|tissue culture/i, /wet[- ]lab|bench (work|experience|skills)/i, /laboratory (experience|skills|techniques)/i, /molecular (biology|cloning)|\bcloning\b/i,
+  /protein (expression|purification|engineering)/i, /\bcrispr/i, /mass spectrometry|\blc-ms/i, /\bhplc\b/i, /flow cytometry/i, /(confocal|electron) microscopy/i,
+  /\bin vivo\b|animal (work|models|handling)/i, /organic synthesis|synthetic chemistry/i, /fermentation|bioprocess|bioreactor/i, /strain engineering|\byeast\b/i,
+  /microbiolog/i, /\bpcr\b|qpcr/i, /western blot|\belisa\b/i, /histolog|immunohisto/i, /electrophysiolog/i, /veterinary/i, /\bassay development\b/i];
+// Links to her published topical-nanocarrier review: a real angle for drug-delivery PhDs (still a reach: lab training needed).
+const REVIEW_LINK = /topical|transdermal|\bdermal\b|skin (delivery|penetration|permeation)|nanocarrier/i;
+export const FIT = {
+  bet: { label: 'Good bet', icon: '🌱', cls: 'f-bet', text: 'Sits in your strongest area (health economics, market access, evidence work).' },
+  reach: { label: 'Reach', icon: '🪜', cls: 'f-reach', text: 'Possible, but it leans on things you have done less of. Apply alongside your good bets.' },
+  long: { label: 'Long shot', icon: '🎯', cls: 'f-long', text: 'Needs a lot of hands-on lab work you have not done recently. A no here says nothing about you.' },
+};
 const FUNDED_FULL = /fully[- ]funded|full (funding|scholarship)|funded (phd|studentship)|studentship (covers|includes|provides|is funded)|tax[- ]free stipend|covers? (tuition )?fees? and (a )?(living|stipend)/i;
 
 function money(text) {
@@ -125,7 +141,7 @@ export function analyse(o, ctx = {}) {
   const feedText = [o.title, o.org, o.summary].filter(Boolean).join('\n');
   const full = source === 'page' ? (o.title || pageTitle) + '\n' + text + '\n' + feedText : feedText;
   const lower = full.toLowerCase();
-  const isPhd = o.type === 'phd' || /\b(phd|studentship|doctoral|dphil)\b/i.test(o.title || '');
+  const isPhd = o.type === 'phd' || (o.type !== 'job' && /\b(phd|studentship|doctoral|dphil)\b/i.test(o.title || ''));
   const level = isPhd ? 'PhD / studentship' : /\b(research (assistant|associate|technician)|technician)\b/i.test(o.title || '') ? 'Research assistant / technician' : o.type === 'job' ? 'Job' : (o.type || 'Opportunity');
 
   const dl = pickDeadline(full, o.deadline, today);
@@ -160,6 +176,8 @@ export function analyse(o, ctx = {}) {
   if (pay.funded === 'full') positives.push({ id: 'funded', text: 'Funded (fees and/or stipend mentioned).' });
   if (/\b(master'?s|msc|m\.sc)\b/i.test(full) && isPhd) positives.push({ id: 'msc', text: "A master's degree is mentioned: yours counts." });
   if (/london/i.test(full)) positives.push({ id: 'london', text: 'Based in or near London.' });
+  const reviewLink = REVIEW_LINK.test(full);
+  if (reviewLink) positives.push({ id: 'review', text: 'Links to your published review on topical nanocarriers.' });
   const deg = /(2[:.]1|upper[- ]second|first[- ]class|first class honours|1st class)/i.exec(full);
   if (deg) notes.push(`Degree class mentioned: ${deg[0]}. Check your transcript against it.`);
   const ielts = /IELTS[^\n]{0,45}?(?=\)|;|\.\s|\n|$)/i.exec(full); if (ielts) notes.push('English test: ' + ielts[0].replace(/\s+/g, ' ').trim());
@@ -183,15 +201,24 @@ export function analyse(o, ctx = {}) {
   for (const k of profile.keywords || []) { const kk = k.toLowerCase().trim(); if (!kk) continue; if (titleLow.includes(kk)) { titleHits++; hits.add(k); } else if (lower.includes(kk)) { bodyHits++; hits.add(k); } }
   for (const a of profile.avoid || []) if (a && lower.includes(a.toLowerCase())) blockers.push({ id: 'avoid', sev: 'med', text: `Mentions "${a}", which you wanted to avoid.` });
 
+  // How ready is she? Her strongest lane against hands-on lab demands (title counts double).
+  const lane = LANE.filter(re => re.test(full)).length + LANE.filter(re => re.test(o.title || '')).length;
+  const lab = LAB.filter(re => re.test(full)).length + LAB.filter(re => re.test(o.title || '')).length;
+  // The weekly scout opened the advert and judged fit itself: trust its label when it gives one.
+  const fit = o.curated && FIT[o.fit] ? o.fit : lane >= 1 && lab <= 2 ? 'bet' : lab >= 4 && lane === 0 ? 'long' : 'reach';
+
   // priority 1..99 (one shared formula, so "Explain the number" always matches)
-  const { pr, nHigh } = scorePriority({ titleHits, bodyHits, intl: !!intlOk || scoutIntl, sponsor: !!spOk, funded: pay.funded === 'full', pay: !!pay.pay, blockers, days, london: /london/i.test(full), isPhd, curated: !!o.curated });
-  const verdict = nHigh ? 'skip' : pr >= 68 ? 'top' : pr >= 50 ? 'good' : pr >= 34 ? 'maybe' : 'low';
+  const { pr, nHigh } = scorePriority({ titleHits, bodyHits, intl: !!intlOk || scoutIntl, sponsor: !!spOk, funded: pay.funded === 'full', pay: !!pay.pay, blockers, days, london: /london/i.test(full), isPhd, curated: !!o.curated, lane, lab, review: reviewLink });
+  // "Start here" only for good bets: a long shot never gets top billing, however well it scores.
+  let verdict = nHigh ? 'skip' : pr >= 68 ? 'top' : pr >= 50 ? 'good' : pr >= 34 ? 'maybe' : 'low';
+  if (verdict === 'top' && fit !== 'bet') verdict = 'good';
   const firstHigh = blockers.find(b => b.sev === 'high'), firstMed = blockers.find(b => b.sev === 'med');
   const verdictText = {
-    top: `Strong match: it fits your field${positives[0] ? ' and ' + positives[0].text.toLowerCase().replace(/\.$/, '') : ''}, and nothing blocks you so far.`,
-    good: `Worth a proper look.${firstMed ? ' Check first: ' + firstMed.text : ' Nothing blocks you so far.'}`,
-    maybe: `A possible long shot.${firstMed ? ' ' + firstMed.text : ' The fit with your profile is moderate.'}`,
-    low: 'Weak match for your profile: only apply if nothing better comes up.',
+    top: `Good bet: it sits in your strongest area${positives[0] ? ' and ' + positives[0].text.toLowerCase().replace(/\.$/, '') : ''}, and nothing blocks you so far.`,
+    good: fit === 'bet' ? `Worth a proper look, and in your strongest area.${firstMed ? ' Check first: ' + firstMed.text : ''}`
+      : `Worth a look as a ${fit === 'long' ? 'long shot' : 'reach'}: ${fit === 'long' ? 'it asks for a lot of lab work' : 'it leans on things you have done less of'}.${firstMed ? ' Check first: ' + firstMed.text : ''}`,
+    maybe: `A long shot.${firstMed ? ' ' + firstMed.text : ''} Fine to skip.`,
+    low: 'Not a close fit for you: only if nothing better comes up.',
     skip: `Probably not for you: ${firstHigh ? firstHigh.text : 'a hard requirement does not fit.'}`,
   }[verdict];
   const nextStep = verdict === 'skip' ? 'Flag it as not relevant to clear it from your list.' : isPhd
@@ -205,10 +232,11 @@ export function analyse(o, ctx = {}) {
     location: o.location || (/london/i.test(full) ? 'London' : ''), contacts,
     blockers, positives, notes, requirements: Object.fromEntries(Object.entries(req).map(([k, v]) => [k, uniq(v, 5)])),
     howToApply: uniq(apply, 5), hits: [...hits].slice(0, 8),
-    priority: pr, verdict, verdictText, nextStep,
+    priority: pr, verdict, verdictText, nextStep, fit, lane, lab, v: AN_VERSION,
     analysedAt: today, expires: dl ? addDays(dl.iso, 3) : addDays(today, 30),
   };
 }
+export const AN_VERSION = 2;   // bump when the reading or fit rules change: older cached reads are redone
 // The priority formula, step by step. Returns the total and every part that moved it.
 export function scorePriority(f) {
   const parts = [{ key: 'base', pts: 25, label: 'Starting point for every advert' }];
@@ -226,6 +254,9 @@ export function scorePriority(f) {
   if (f.london) add('london', 3, 'In or near London');
   if (f.isPhd) add('phd', 4, 'A PhD: your first goal');
   if (f.curated) add('curated', 8, 'Hand-picked by the weekly AI scout');
+  if (f.lane) add('lane', Math.min(20, 12 + (f.lane - 1) * 4), 'In your strongest area (health economics, market access, evidence)');
+  if (f.review) add('review', 6, 'Links to your published review');
+  if (f.lab) add('lab', -Math.min(24, f.lab * 6), f.lab === 1 ? 'Asks for some lab work you haven\'t done recently' : 'Asks for a lot of hands-on lab work');
   const raw = parts.reduce((t, p) => t + p.pts, 0);
   return { pr: Math.max(1, Math.min(99, Math.round(raw))), raw, parts, nHigh, nMed };
 }
@@ -237,7 +268,7 @@ export function explainPriority(a, o = {}) {
   const titleHits = hits.filter(k => tl.includes(k.toLowerCase())).length;
   const has = id => a.positives.some(p => p.id === id);
   const isPhd = /^PhD/.test(a.level || '');
-  const r = scorePriority({ titleHits, bodyHits: hits.length - titleHits, intl: has('intl'), sponsor: has('sponsor'), funded: a.funded === 'full', pay: !!a.pay, blockers: a.blockers, days: a.daysLeft, london: has('london'), isPhd, curated: !!o.curated });
+  const r = scorePriority({ titleHits, bodyHits: hits.length - titleHits, intl: has('intl'), sponsor: has('sponsor'), funded: a.funded === 'full', pay: !!a.pay, blockers: a.blockers, days: a.daysLeft, london: has('london'), isPhd, curated: !!o.curated, lane: a.lane || 0, lab: a.lab || 0, review: has('review') });
   return { ...r, hits, titleHits, isPhd, matches: r.pr === a.priority };
 }
 
@@ -254,7 +285,7 @@ export function toMarkdown(a) {
   const L = [];
   L.push('---', `type: opportunity-analysis`, `id: ${a.id}`, `title: ${fmQuote(a.title)}`, `url: ${a.link}`, `deadline: ${a.deadline || ''}`, `priority: ${a.priority}`, `verdict: ${a.verdict}`,
     `read-from: ${a.source === 'page' ? 'full advert' : 'feed summary only'}`, `analysed: ${a.analysedAt}`, `expires: ${a.expires}`, '---', '');
-  L.push(`# ${a.title}`, '', `**${VERDICT[a.verdict].icon} ${VERDICT[a.verdict].label}** (priority ${a.priority}/99). ${a.verdictText}`, '', `**Next step:** ${a.nextStep}`, '');
+  L.push(`# ${a.title}`, '', `**${VERDICT[a.verdict].icon} ${VERDICT[a.verdict].label}** (priority ${a.priority}/99). ${a.verdictText}`, '', a.fit ? `**How ready you are:** ${FIT[a.fit].icon} ${FIT[a.fit].label}. ${FIT[a.fit].text}` : '', '', `**Next step:** ${a.nextStep}`, '');
   L.push('## Key facts', '', '| | |', '|---|---|');
   const row = (k, v) => v && L.push(`| ${k} | ${String(v).replace(/\|/g, '/')} |`);
   row('Type', a.level); row('Organisation', a.org); row('Deadline', a.deadline ? `${a.deadline}${a.daysLeft != null ? ` (${a.daysLeft < 0 ? 'passed' : a.daysLeft + ' days left'})` : ''}` : 'Not found: check the advert');

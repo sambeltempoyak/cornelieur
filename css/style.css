@@ -311,6 +311,10 @@ mark.num{background:linear-gradient(135deg,#E6F4F1,#D2E5EE)}
 .chip.v-top{background:linear-gradient(135deg,#DCEBD3,#CFE6E2);border-color:#B7D3B4;color:#2F5A3C}
 .chip.v-good{background:linear-gradient(135deg,#E6F0D9,#D6E8EE);border-color:#C6D9C0;color:#3B5F45}
 .chip.v-maybe{background:#F8EBD2;border-color:#EBD7AE;color:#7A5A22}
+/* v2.13 fit chips: how ready she is (good bet / reach / long shot) */
+.chip.f-bet{background:linear-gradient(135deg,#E3F0DA,#D3EAE4);border-color:#B7D3B4;color:#2F5A3C}
+.chip.f-reach{background:#E3EEF4;border-color:#C3D7E2;color:#2F4F60}
+.chip.f-long{background:#EFEAE6;border-color:#DCD3CC;color:#5A5048}
 .chip.v-low{background:#EEEAE6;border-color:#DDD6D0;color:#6B6F78}
 .chip.v-skip{background:#F8DEDE;border-color:#EDBFC0;color:#8A3338}
 .starthere{background:linear-gradient(135deg,#E6F4F1,#EAF1E3 55%,#FDEEEB);border-color:#CFE3DD;margin-bottom:14px}
@@ -431,6 +435,9 @@ html[data-theme=dark] :is(.chip.warn){background:#3A2F1F;border-color:#59462B;co
 html[data-theme=dark] :is(.chip.bad,.chip.v-skip){background:#3A2326;border-color:#5C3639;color:#F2A3A8}
 html[data-theme=dark] :is(.chip.v-top,.chip.v-good){background:#1F3527;border-color:#2F5239;color:#B3E0BE}
 html[data-theme=dark] :is(.chip.v-maybe){background:#3A2F1F;border-color:#59462B;color:#E8C48C}
+html[data-theme=dark] .chip.f-bet{background:#1F3527;border-color:#2F5239;color:#B3E0BE}
+html[data-theme=dark] .chip.f-reach{background:#1E2F38;border-color:#2E4757;color:#B5D3E3}
+html[data-theme=dark] .chip.f-long{background:#2E2A27;border-color:#45403B;color:#D9CFC6}
 html[data-theme=dark] :is(.chip.v-low){background:#262F31;border-color:#364346;color:#9DAEAB}
 html[data-theme=dark] .verdict{color:var(--ink)}
 html[data-theme=dark] .verdict.v-top{background:linear-gradient(120deg,#1F3527,#1F3436)}
@@ -660,7 +667,7 @@ html[data-theme=dark] .pot{background-color:#F3EEE7}
 .pg-bar{height:14px;background:var(--paper);border-radius:99px;overflow:hidden}
 .pg-bar i{display:block;height:100%;background:var(--g-main);border-radius:99px;min-width:4px}
 .o-offer{background:var(--sage)}.o-interview{background:#A9C79A}.o-replied{background:var(--mint)}.o-waiting{background:var(--sky)}
-.o-quiet{background:#E3C08F}.o-ghosted{background:var(--blush)}.o-rejected{background:#D69A9E}.o-closed{background:#C9C1BB}
+.o-quiet{background:var(--sky)}.o-ghosted{background:#C9C1BB}.o-rejected{background:#D8C3BE}.o-closed{background:#C9C1BB}
 .pg-weeks{display:grid;grid-template-columns:repeat(52,minmax(0,1fr));gap:1px;height:56px;align-items:end;margin-top:6px}
 .pg-weeks span{display:flex;flex-direction:column-reverse;height:100%;background:var(--paper);border-radius:3px;overflow:hidden}
 .pg-weeks i{display:block}

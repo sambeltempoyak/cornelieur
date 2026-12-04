@@ -181,10 +181,13 @@ export function pastePack(trackerId, onDone) {
 /* ---------- 5. "Auto-draft" picker on Progress: the top few from the radar ---------- */
 export async function pickAndDraft(onDone) {
   const { topOpportunities } = await import('./radar.js');
-  const tops = (await topOpportunities(12)).filter(o => !S().tracker.some(t => t.oppId === o.id)).slice(0, 4);
+  // Good bets first, then reaches; long shots only if nothing else is left.
+  const rankFit = o => ({ bet: 0, reach: 1, long: 2 }[o.an && o.an.fit] ?? 1);
+  const tops = (await topOpportunities(20)).filter(o => !S().tracker.some(t => t.oppId === o.id))
+    .sort((a, b) => rankFit(a) - rankFit(b) || b.priority - a.priority).slice(0, 4);
   modal(`<div class="row between"><div class="eyebrow">Auto-draft</div><button class="btn sm ghost" data-close>Close</button></div>
-    <h2>Which one shall Claude draft?</h2><p class="muted" style="margin-top:0">The highest rated on your radar that you haven't started.</p>
-    <div class="ad-pick">${tops.map(o => `<button type="button" class="pg-ix" data-ad="${esc(o.id)}"><div class="row between"><span class="chip">${o.type === 'phd' ? '🎓 PhD' : '💼 Job'}</span><span class="chip water">${o.priority}/99</span></div>
+    <h2>Which one shall Claude draft?</h2><p class="muted" style="margin-top:0">Good bets from your radar first: the ones closest to what you're strongest at.</p>
+    <div class="ad-pick">${tops.map(o => `<button type="button" class="pg-ix" data-ad="${esc(o.id)}"><div class="row between"><span class="chip">${o.type === 'phd' ? '🎓 PhD' : '💼 Job'}</span><span class="chip water">${o.an && o.an.fit ? { bet: '🌱 Good bet', reach: '🪜 Reach', long: '🎯 Long shot' }[o.an.fit] : o.priority + '/99'}</span></div>
       <b>${esc(o.title)}</b><small class="muted">${esc(o.org || '')}</small></button>`).join('') || '<p class="muted">Nothing new on the radar right now.</p>'}</div>
     <p class="muted" style="font-size:13px;margin:12px 0 0">Already have Claude's answer? <a href="#" id="adPasteAny">Paste a pack</a>.</p>`, (m, close) => {
     m.querySelectorAll('[data-ad]').forEach(b => b.onclick = () => { const o = tops.find(x => x.id === b.dataset.ad); close(); startDraft(o, onDone); });

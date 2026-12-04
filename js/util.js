@@ -6,6 +6,11 @@ const KEY = 'compass.v1';
 const KW_2026_12 = ['health economics', 'pharmacoeconomic', 'health technology assessment', 'market access', 'outcomes research',
   'real-world evidence', 'health policy', 'cost-effectiveness', 'nanocarrier', 'nanoparticle', 'topical'];
 
+// Added 4 Dec 2026 after the fit review: more words from her strongest lane.
+const KW_2026_12B = ['heor', 'economic evaluation', 'pricing', 'reimbursement', 'systematic review', 'evidence synthesis', 'health services research', 'value evidence'];
+const OLD_READING = 'drug delivery nanoparticles OR pharmaceutical biotechnology OR antimicrobial resistance';
+const NEW_READING = 'health economics OR health technology assessment OR market access OR cost-effectiveness OR topical drug delivery';
+
 const DEFAULT_STATE = {
   profile: {
     name: 'Ocha',
@@ -13,10 +18,10 @@ const DEFAULT_STATE = {
     keywords: ['pharmaceutics', 'pharmaceutical', 'pharmacy', 'pharmacology', 'biotechnology', 'drug delivery',
       'formulation', 'biopharmaceutical', 'drug discovery', 'medicinal', 'pharmacokinetics', 'microbiology',
       'quality control', 'regulatory', 'pharmacovigilance', 'clinical trial', 'bioprocess', 'antimicrobial',
-      ...KW_2026_12],
+      ...KW_2026_12, ...KW_2026_12B],
     avoid: ['pharmacist (registered)', 'GPhC registration required'],
     location: 'London',
-    readingInterests: 'drug delivery nanoparticles OR pharmaceutical biotechnology OR antimicrobial resistance',
+    readingInterests: NEW_READING,
   },
   energy: 'normal',            // 'low' | 'normal'
   xp: 0,
@@ -44,6 +49,12 @@ function load() {
       const have = new Set((st.profile.keywords || []).map(k => k.toLowerCase()));
       st.profile.keywords = [...(st.profile.keywords || []), ...KW_2026_12.filter(k => !have.has(k))];
       st.profile.kwTopUp202612 = true;
+    }
+    if (st.profile && !st.profile.kwTopUp202612b) {         // one-time, additive (4 Dec 2026): strongest-lane words + reading
+      const have = new Set((st.profile.keywords || []).map(k => k.toLowerCase()));
+      st.profile.keywords = [...(st.profile.keywords || []), ...KW_2026_12B.filter(k => !have.has(k))];
+      if (st.profile.readingInterests === OLD_READING) st.profile.readingInterests = NEW_READING;   // only if she never changed it
+      st.profile.kwTopUp202612b = true;
     }
     return st;
   } catch (e) {
@@ -106,6 +117,11 @@ export function addXP(n) {
     state.streak.last = d;
   }
   save();
+}
+/** Days she showed up this calendar month. Never falls back to zero mid-month for a missed day. */
+export function daysThisMonth() {
+  const m = today().slice(0, 7);
+  return Object.entries(state.activity || {}).filter(([d, n]) => d.startsWith(m) && n > 0).length;
 }
 export function streakAlive() {
   const last = state.streak.last; if (!last) return 0;

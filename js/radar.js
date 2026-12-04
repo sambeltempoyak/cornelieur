@@ -1,5 +1,5 @@
 import { S, save, esc, $, $$, toast, fmtDate, daysLeft, uid, getJSON, modal, copyText, addXP, today, logChange } from './util.js';
-import { analyse, toMarkdown, VERDICT, explainPriority } from './analyze.js';
+import { analyse, toMarkdown, VERDICT, explainPriority, FIT, AN_VERSION } from './analyze.js';
 import { connected, fetchPage, putText, del, list as driveList, getJSONFile, putJSONFile, safeName, DIR } from './drive.js';
 import { openReader } from './reader.js';
 
@@ -65,7 +65,9 @@ function scoreItem(o) {
 
 export async function topOpportunities(n = 3) {
   const { items } = await loadOpps();
-  return items.filter(o => !S().seen[o.id] && !isFlagged(o) && o.an.verdict !== 'skip' && (daysLeft(o.an.deadline || o.deadline) ?? 1) >= 0).slice(0, n);
+  const fitRank = o => ({ bet: 0, reach: 1, long: 2 }[o.an.fit] ?? 1);   // good bets lead, long shots last
+  return items.filter(o => !S().seen[o.id] && !isFlagged(o) && o.an.verdict !== 'skip' && (daysLeft(o.an.deadline || o.deadline) ?? 1) >= 0)
+    .sort((a, b) => fitRank(a) - fitRank(b) || b.priority - a.priority).slice(0, n);
 }
 
 export function nextTrackerSteps(n = 3) {
@@ -105,6 +107,7 @@ let indexSynced = false, pushTimer = null;
 
 function applyAnalysis(o) {
   let a = AN[o.id];
+  if (a && a.v !== AN_VERSION) { delete AN[o.id]; a = null; }   // read under older fit rules: redo it
   if (a && o.curated && o.intl === true && a.blockers.some(b => b.id === 'home-only')) { delete AN[o.id]; a = null; } // stale read from before scout-verified eligibility
   o.an = a && a.source === 'page' ? { ...a, hits: a.hits } : analyse(o, { profile: S().profile });
   if (o.an.source !== 'page') o.an.source = 'feed';
@@ -195,7 +198,8 @@ function unflag(o) { delete S().flags[o.id]; if (S().seen[o.id] === 'skip') dele
 const chipHtml = (t) => `<span class="chip ${t.cls || ''}">${esc(t.label)}</span>`;
 function oppChips(o) {
   const a = o.an, V = VERDICT[a.verdict], out = [{ label: `${V.icon} ${V.label}`, cls: 'v ' + V.cls }];
-  out.push({ label: o.type === 'phd' || /PhD/.test(a.level) ? '🎓 PhD' : o.type === 'job' ? '💼 Job' : '✦ ' + (o.type || 'Opportunity') });
+  if (a.fit && a.verdict !== 'skip') out.push({ label: `${FIT[a.fit].icon} ${FIT[a.fit].label}`, cls: FIT[a.fit].cls });
+  out.push({ label: o.type === 'job' ? '💼 Job' : o.type === 'phd' || /PhD/.test(a.level) ? '🎓 PhD' : '✦ ' + (o.type || 'Opportunity') });
   if (a.daysLeft != null) out.push(a.daysLeft < 0 ? { label: 'Closed', cls: 'bad' } : { label: a.daysLeft <= 14 ? `⏳ ${a.daysLeft}d left` : `Closes ${fmtDate(a.deadline)}`, cls: a.daysLeft <= 14 ? 'warn' : '' });
   const hi = a.blockers.find(b => b.sev === 'high'); const me = a.blockers.find(b => b.sev === 'med');
   if (hi) out.push({ label: '🚩 ' + shorten(hi.text, 46), cls: 'bad' }); else if (me) out.push({ label: '⚠ ' + shorten(me.text, 46), cls: 'warn' });
@@ -218,8 +222,11 @@ async function feed(el) {
     const list = items.filter(o => (filter.showFlagged ? isFlagged(o) : !isFlagged(o)) &&
       (filter.type === 'all' || o.type === filter.type) && (!filter.intl || o.an.positives.some(p => p.id === 'intl' || p.id === 'sponsor')) &&
       (!filter.q || (o.title + ' ' + (o.summary || '') + ' ' + (o.org || '')).toLowerCase().includes(filter.q.toLowerCase())));
-    const top = !filter.showFlagged && !filter.q && filter.type === 'all' ? ranked.filter(o => o.an.verdict === 'top' || o.an.verdict === 'good').slice(0, 3) : [];
-    $('#startHere', el).innerHTML = top.length ? `<section class="card starthere"><div class="eyebrow">Start here: your top ${top.length}</div>${top.map((o, i) => `
+    const fr = o => ({ bet: 0, reach: 1, long: 2 }[o.an.fit] ?? 1);
+    const top = !filter.showFlagged && !filter.q && filter.type === 'all' ? ranked.filter(o => o.an.verdict === 'top' || o.an.verdict === 'good').sort((a, b) => fr(a) - fr(b) || b.priority - a.priority).slice(0, 3) : [];
+    const bets = top.filter(o => o.an.fit === 'bet').length;
+    const topHead = bets === top.length ? `Start here: your top ${top.length}` : bets ? `Start here: ${bets} good ${bets === 1 ? 'bet' : 'bets'}, then reaches` : `Worth a look: no good bets on the radar yet, so these are reaches`;
+    $('#startHere', el).innerHTML = top.length ? `<section class="card starthere"><div class="eyebrow">${topHead}</div>${top.map((o, i) => `
       <a class="sh-item" href="#/radar/item/${encodeURIComponent(o.id)}"><span class="sh-n">${i + 1}</span><div><b>${esc(o.title)}</b><div class="muted" style="font-size:13px">${esc(o.org || o.source || '')}${o.an.deadline ? ' · closes ' + fmtDate(o.an.deadline) : ''}</div><div style="font-size:13.5px;margin-top:2px">${esc(shorten(o.an.verdictText, 140))}</div></div><span class="pri ${pri(o.priority)}">${o.priority}</span></a>`).join('')}</section>` : '';
     $('#feedList', el).innerHTML = list.length ? list.slice(0, 80).map(o => oppRow(o, rankOf.get(o.id), filter.showFlagged)).join('') :
       `<div class="empty">${filter.showFlagged ? 'Nothing flagged.' : items.length ? 'Nothing matches these filters.' : 'No compiled opportunities yet. The GitHub robot fills this list after its first run. Until then, try <a href="#/radar/search">one-tap searches</a>.'}</div>`;
@@ -294,14 +301,16 @@ function explainHtml(o, items) {
   const ups = e.parts.filter(p => p.key !== 'base' && p.pts > 0), downs = e.parts.filter(p => p.pts < 0);
   const why = ups.filter(p => !(p.key === 'phd' && ups.some(q => q.key === 'funded'))).map(p => `<li>${PLAIN[p.key] ? PLAIN[p.key](e, a) : esc(p.label)}</li>`);
   const hold = a.blockers.map(b => `<li>${b.sev === 'high' ? '🚩' : '⚠️'} ${esc(b.text)}</li>`);
-  if (!ptsOf(e, 'fit')) hold.push('<li>None of your field words (pharmaceutical science, drug delivery, health economics, market access…) appear in it, so it may be off-topic.</li>');
+  if (!ptsOf(e, 'fit')) hold.push('<li>None of your field words (health economics, market access, pharmaceutical…) appear in it, so it may be off-topic.</li>');
   else if (ptsOf(e, 'fit') < 12) hold.push('<li>Your field words only appear in passing, not in the title.</li>');
   if (!ups.some(p => p.key === 'intl' || p.key === 'sponsor')) hold.push('<li>It does not say whether international applicants can apply. Check this before spending time on it.</li>');
-  const band = a.priority >= 68 ? 'Strong match (68 and above)' : a.priority >= 50 ? 'Worth a look (50–67)' : a.priority >= 34 ? 'Long shot (34–49)' : 'Low priority (below 34)';
+  const band = a.verdict === 'top' ? 'A good bet (68 and above, and in your strongest area)' : a.priority >= 50 ? 'Worth a look (50 and above)' : a.priority >= 34 ? 'A long shot (34–49)' : 'Low priority (below 34)';
   const place = rk ? `It is <b>#${rk} of ${ranked.length}</b> in your list. ${band}.` : a.verdict === 'skip' ? 'It is left out of your ranked list because of a hard blocker, whatever its score.' : 'It is not in your ranked list right now (flagged or closed).';
   const nb = rk ? [i > 0 ? compareLine(o, ranked[i - 1], rk - 1, true) : 'Nothing ranks above it: this is your top pick right now.', i < ranked.length - 1 ? compareLine(o, ranked[i + 1], rk + 1, false) : ''].filter(Boolean) : [];
+  const F = a.fit ? FIT[a.fit] : null;
   return `<div class="ex">
     <p class="ex-lead"><b>${a.priority} out of 99.</b> ${place}</p>
+    ${F ? `<p><b>How ready you are: ${F.icon} ${F.label}.</b> ${esc(F.text)}</p>` : ''}
     ${why.length ? `<h4>Why it is relevant to you</h4><ul>${why.join('')}</ul>` : ''}
     ${hold.length ? `<h4>What holds it back</h4><ul>${hold.join('')}</ul>` : ''}
     ${nb.length ? `<h4>Compared with its neighbours</h4>${nb.map(t => `<p>${t}</p>`).join('')}` : ''}
@@ -509,7 +518,8 @@ const SITES = [
   { name: 'Google Scholar — possible supervisors', note: 'Find who publishes on your topic in UK schools.', kind: 'phd', url: q => `https://scholar.google.com/scholar?q=${enc(q)}&as_ylo=${new Date().getFullYear() - 3}` },
 ];
 const enc = encodeURIComponent;
-const PRESETS = ['pharmaceutical scientist', 'formulation scientist', 'quality control analyst', 'regulatory affairs', 'pharmacovigilance', 'clinical trial assistant', 'research technician', 'bioprocess', 'drug delivery PhD', 'pharmaceutics PhD'];
+// Her strongest lane first (health economics, market access, evidence), then neighbouring roles.
+const PRESETS = ['health economics analyst', 'HEOR analyst', 'market access analyst', 'health technology assessment', 'real world evidence analyst', 'systematic review', 'healthcare consulting analyst', 'pricing and reimbursement', 'regulatory affairs', 'medical information', 'health economics PhD', 'pharmacoeconomics PhD'];
 
 function search(el) {
   let q = PRESETS[0]; let loc = S().profile.location || 'London';
@@ -600,11 +610,11 @@ export const ROUTES = [
       'Read the eligibility line first: does it say international / all nationalities, or "Home fee status only"? Skip Home-only.',
       'Read 2 recent papers by the lead supervisor (use the Read tab → paste their name).',
       'Email the supervisor a short enquiry (template in tracker) — ask if international candidates are competitive for this studentship.',
-      'Tailor your CV to the project: put your MSc research project and lab techniques at the top.',
-      'Draft the personal statement: why this project, what you bring (pharmacy + biotech), what you will learn.',
+      'Tailor your CV to the project: put your MSc dissertation, your published review and your Excel cost-modelling work at the top. Only list lab skills you have really used.',
+      'Draft the personal statement: why this project, what you bring (pharmacy, pharmacoeconomics, market access, evidence review), what you will learn.',
       'Ask 2 referees now (MSc supervisor + one more) — give them the deadline and the advert.',
       'Submit the university application + any separate funding form before the deadline.',
-      'Prepare for interview: 5-minute talk on your MSc project + 3 questions for the panel.',
+      'Prepare for interview: 5-minute talk on your MSc dissertation + 3 questions for the panel.',
     ],
   },
   {
@@ -748,9 +758,9 @@ function template(kind, x) {
 
 Dear Dr [Surname],
 
-I'm a pharmacy graduate with an MSc in [Biotechnology and Pharmaceutical Sciences] from [university], and I'm very interested in "${x.title}".
+I'm a pharmacy graduate with an MSc in Biotech and Pharmaceutical Management from UCL, and I'm very interested in "${x.title}".
 
-In my MSc I worked on [one line about your project and methods], and your paper "[title]" (${new Date().getFullYear() - 1}) made me think about [one genuine question or link to your work].
+My MSc dissertation looked at [one line about your dissertation topic], and your paper "[title]" (${new Date().getFullYear() - 1}) made me think about [one genuine question or link to your work].
 
 I'm an international applicant — would you consider me competitive for this studentship, or is there another funding route you'd suggest? I've attached my CV, and I'd be glad to have a short call at your convenience.
 
@@ -767,9 +777,9 @@ Thank you for your time,
 ${name}`;
   if (kind === 'cover') return `Dear Hiring Manager,
 
-Paragraph 1 — Why this role at ${x.org || '[company]'}: name one specific thing about their products/pipeline and connect it to your background in pharmacy and pharmaceutical biotechnology.
+Paragraph 1 — Why this role at ${x.org || '[company]'}: name one specific thing about their products/pipeline and connect it to your background in pharmacy and pharmaceutical management (pharmacoeconomics, market access).
 
-Paragraph 2 — Proof: pick the advert's top 3 requirements. For each, one sentence of evidence (technique, result, number). E.g. "During my MSc I developed and validated an HPLC method for…"
+Paragraph 2 — Proof: pick the advert's top 3 requirements. For each, one sentence of real evidence (a result, a number). E.g. "In my current role I build Excel cost models for…" or "My MSc dissertation reviewed…". Only claim what you have actually done."
 
 Paragraph 3 — Practicalities, stated confidently: "I'm based in London and available immediately. I will require Skilled Worker sponsorship, and I note ${x.org || '[company]'} is a licensed sponsor."
 
