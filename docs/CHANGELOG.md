@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-04 · Sign in with GitHub at start-up; Drive loads by itself
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak wanted GitHub sign-in on opening the app, with Drive loading automatically, instead of connecting in Settings.
+- **What changed:** a calm start-up screen ("Sign in with GitHub", "Not now") appears when the device isn't signed in with GitHub and `config/drive.json` has the script URL. After GitHub, the app lands on Today and Drive sync starts. If the server later rejects the device (session expired, signed out, or passcode switched off), the screen returns. New `config/drive.json` (URL empty for now, so nothing changes until Ejak fills it). CLAUDE.md hard limit 1 now allows that one URL, only after the passcode is off. Version v2.8.
+- **Files:** `js/app.js`, `js/drive.js`, `css/style.css`, `config/drive.json`, `CLAUDE.md`, `README.md`, `docs/CHANGELOG.md`
+- **Revert to:** 595e028
+- **If it breaks:** empty the `url` in `config/drive.json` and the app goes back to Settings-only sign-in; or revert this commit. Her Drive data and progress are untouched either way.
+- **Needs Ejak:** (1) live script: `ALLOW_PASSCODE = false`, deploy a new version; (2) put the `/exec` URL (same as `WEB_APP_URL`) into `config/drive.json`.
+
 ### 2026-12-03 · Progress opens on a calm "Ongoing" index
 - **Who:** Ocha (via Claude)
 - **Asked for:** the full Progress page felt overwhelming; open on just the applications in progress, with the overall picture one tap away.

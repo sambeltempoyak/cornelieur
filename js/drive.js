@@ -13,6 +13,26 @@ export const STATE_FILE = DIR.sys + '/progress.json';
 export const driveCfg = () => { try { return JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); } catch (_) { return null; } };
 export const setDriveCfg = c => { if (c) localStorage.setItem(CFG_KEY, JSON.stringify(c)); else localStorage.removeItem(CFG_KEY); };
 export const connected = () => { const c = driveCfg(); return !!(c && c.url && (c.token || c.key)); };
+export const signedInGh = () => { const c = driveCfg(); return !!(c && c.url && c.token); };
+
+/* ---- the Drive script's public address (config/drive.json) ----
+   Published so a new device only needs "Sign in with GitHub". That is safe only because the server (v3)
+   lets in just the GitHub accounts it lists and the old passcode is switched off (ALLOW_PASSCODE = false). */
+let publicUrl = null;
+export async function loadPublicUrl() {
+  if (publicUrl !== null) return publicUrl;
+  try {
+    const j = await (await fetch('config/drive.json', { cache: 'no-store' })).json();
+    publicUrl = /^https:\/\/script\.google\.com\//.test(String(j.url || '').trim()) ? String(j.url).trim() : '';
+  } catch (_) { publicUrl = ''; }
+  if (publicUrl) { const c = driveCfg() || {}; if (c.url !== publicUrl) setDriveCfg({ ...c, url: publicUrl, sync: c.sync !== false }); }
+  return publicUrl;
+}
+/* Called when the server no longer accepts this device (session expired or signed out, or passcode switched off). */
+function lostAccess() {
+  const c = driveCfg(); if (c) { delete c.token; delete c.login; delete c.key; setDriveCfg(c); }
+  window.dispatchEvent(new Event('cornelieur:signedout'));
+}
 
 export async function call(action, payload = {}) {
   const c = driveCfg();
@@ -24,7 +44,8 @@ export async function call(action, payload = {}) {
   } catch (e) { throw new Error('Could not reach your Drive script (offline, or the URL is wrong).'); }
   let j;
   try { j = await r.json(); } catch (_) { throw new Error('The Drive script answered with something unexpected. Check the Web app URL and that access is set to "Anyone".'); }
-  if (!j.ok) { const err = new Error(j.signedOut ? 'You are signed out of Drive on this device. Sign in again in Settings.' : (j.error || 'Drive error')); err.notFound = !!j.notFound; err.signedOut = !!j.signedOut; throw err; }
+  if (!j.ok && (j.signedOut || (j.error === 'Wrong passcode' && !c.token))) lostAccess();
+  if (!j.ok) { const err = new Error(j.signedOut || j.error === 'Wrong passcode' ? 'This device needs to sign in with GitHub again.' : (j.error || 'Drive error')); err.notFound = !!j.notFound; err.signedOut = !!j.signedOut; throw err; }
   return j;
 }
 

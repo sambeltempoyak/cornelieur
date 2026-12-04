@@ -1,0 +1,4 @@
+{
+  "_note": "Public address of the Drive script (Apps Script /exec URL). Fill in only after ALLOW_PASSCODE = false in the live script. See CLAUDE.md hard limit 1.",
+  "url": ""
+}

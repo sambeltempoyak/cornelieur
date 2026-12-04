@@ -6,7 +6,7 @@ import { jokeOfDay, randomJoke } from './jokes.js';
 import { renderFiles } from './files.js';
 import { renderLibrary, loadLibrary } from './library.js';
 import { renderProgress } from './progress.js';
-import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, authMethods, githubLoginUrl, signOut } from './drive.js';
+import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, authMethods, githubLoginUrl, signOut, signedInGh, loadPublicUrl } from './drive.js';
 import { VERDICT } from './analyze.js';
 import { getStall, SLOTS, stallMode, setStallPref, POSTER } from './stall.js';
 
@@ -350,7 +350,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.7 · 3 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.8 · 4 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
@@ -421,11 +421,12 @@ function signedIn(sub) {
   const [token, login, u64] = sub;
   let url = (driveCfg() || {}).url;
   try { if (u64) url = atob(u64.replace(/-/g, '+').replace(/_/g, '/')); } catch (_) {}
-  history.replaceState(null, '', location.pathname + '#/settings');
+  history.replaceState(null, '', location.pathname + '#/home');
   if (!token || !/^[a-f0-9]{32,}$/i.test(token) || !/^https:\/\/script\.google\.com\//.test(url || '')) { toast('That sign-in did not finish. Try again in Settings.'); route(); return; }
   const prev = driveCfg() || {};
   setDriveCfg({ url, token, login: login || '', sync: prev.sync !== false });
-  toast('Signed in with GitHub' + (login ? ' as @' + login : '')); route(); initSync();
+  document.querySelectorAll('.gate').forEach(g => g.remove());
+  toast('Signed in' + (login ? ' as @' + login : '') + ' · your Drive is on'); route(); initSync();
 }
 
 function connectLink(code) {
@@ -438,5 +439,34 @@ function connectLink(code) {
   } catch (_) { location.hash = '#/settings'; toast('That connect link did not work. Paste the URL and passcode in Settings.'); }
 }
 
+/* ---- Start-up sign-in: one GitHub sign-in per device, then Drive loads by itself ---- */
+const GATE_SKIP = 'cornelieur.gateSkip';   // "Not now", remembered for this tab only
+let gateBusy = false;
+async function gate() {
+  const page = location.hash.replace(/^#\/?/, '').split('/')[0];
+  if (gateBusy || page === 'signedin' || page === 'connect' || signedInGh() || sessionStorage.getItem(GATE_SKIP) || document.querySelector('.gate')) return false;
+  gateBusy = true;
+  try { return await showGate(); } finally { gateBusy = false; }
+}
+async function showGate() {
+  const url = await loadPublicUrl(); if (!url) return false;
+  if (!(await authMethods(url)).includes('github')) return false;
+  if (signedInGh() || document.querySelector('.gate')) return false;
+  const g = document.createElement('div');
+  g.className = 'gate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Sign in to Cornelieur');
+  g.innerHTML = `<div class="gate-card">
+      <img src="assets/logo/stall-logo-160.png" width="96" height="96" alt="">
+      <h1>Cornelieur</h1>
+      <p class="muted">Welcome back 🌸 Sign in once on this device, and your Drive, progress and Library open by themselves.</p>
+      <a class="btn gate-go" href="${esc(githubLoginUrl(url))}">Sign in with GitHub</a>
+      <p class="gate-hint">If Google says it can't open the file, sign out of your other Google accounts for a moment, then try again.</p>
+      <button type="button" class="gate-skip">Not now</button>
+    </div>`;
+  document.body.appendChild(g);
+  g.querySelector('.gate-skip').onclick = () => { sessionStorage.setItem(GATE_SKIP, '1'); g.remove(); };
+  return true;
+}
+window.addEventListener('cornelieur:signedout', () => { sessionStorage.removeItem(GATE_SKIP); gate(); });
+
 route();
-initSync();
+loadPublicUrl().then(gate).then(shown => { if (!shown) initSync(); }).catch(() => initSync());

@@ -16,6 +16,7 @@ A static web app with no build step. It is plain HTML, CSS and ES modules, publi
 index.html        page shell, menu, import map (three.js 0.160 from jsDelivr)
 css/style.css     all styling. Macaron palette as CSS variables at the top; night mode and the stall block at the end
 js/app.js         router, pages (Today, Settings, About + version number ~line 334)
+js/app.js also holds the start-up sign-in screen (gate): shown when this device isn't signed in with GitHub
 js/util.js        state in localStorage (key 'compass.v1'), helpers, toast
 js/radar.js       Opportunity radar (reads data/*.json)
 js/analyze.js     rule-based advert reader
@@ -27,7 +28,8 @@ js/progress.js    Progress (#/progress): application infographic, per-applicatio
 js/stall.js       the 3D flower stall on Today (three.js) with painting fallback
 js/jokes.js       jokes on Today
 assets/           stall model and pictures, logo, favicons
-config/           sources.json (robot feeds + keywords), people.json, ocha-profile.md (read by the scout)
+config/           sources.json (robot feeds + keywords), people.json, ocha-profile.md (read by the scout),
+                  drive.json (the Drive script's public /exec URL, for the start-up GitHub sign-in)
 data/             written by the robot and the scout (hand edits get overwritten)
 scripts/          the robot's Python
 apps-script/Code.gs   Drive server, runs in Ejak's Google account (not from this repo)
@@ -60,7 +62,7 @@ Every push to `main` triggers "Update radar and publish". The site updates about
 - Saved state (`compass.v1`, Drive `99 System/progress.json`): you may add fields freely (with defaults). If you must restructure, keep a migration that reads the old shape, and test with her existing progress loaded.
 
 **Three hard limits (these protect her, not Ejak's control, so they stay):**
-1. **No secrets in the repo.** The repo is public: no Drive web-app URL, passcode, API keys, tokens, Drive folder id, and none of her personal details (surname, phone, email, address, passport, visa or ID numbers). A secret pushed to a public repo can't be taken back by reverting.
+1. **No secrets in the repo.** The repo is public: no passcode, API keys, tokens, client secrets, Drive folder id, and none of her personal details (surname, phone, email, address, passport, visa or ID numbers). A secret pushed to a public repo can't be taken back by reverting. One exception: the Drive script's `/exec` URL may sit in `config/drive.json` (Ejak decided, 4 Dec 2026), because with server v3 it only lets in the GitHub accounts in `GITHUB_ALLOWED`. It must stay empty while the live script has `ALLOW_PASSCODE = true`; never add the passcode or a connect link anywhere.
 2. **No force-push or history rewriting**, and don't delete branches you didn't create. History is what makes every change undoable and readable for both accounts. Undo with `git revert`, never `reset`.
 3. **Never lose her progress.** Don't rename or drop the localStorage key `compass.v1` or existing saved fields without a migration that carries her data over.
 
