@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T08:40:11+00:00",
+ "updated": "2026-12-04T07:33:00+00:00",
  "count": 5,
  "sources": [
   {
@@ -13,6 +13,10 @@
   {
    "name": "Univ. of Bath",
    "count": 2
+  },
+  {
+   "name": "Univ. of Bath",
+   "count": 1
   },
   {
    "name": "LSHTM",
@@ -49,6 +53,18 @@
    "ok": true
   },
   {
+   "name": "Univ. of York (discovery)",
+   "count": 0,
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Univ. of Reading (discovery)",
+   "count": 0,
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
    "name": "Univ. of Nottingham — studentships",
    "count": 2,
    "ok": true
@@ -74,8 +90,61 @@
    "ok": true
   },
   {
+   "name": "jobs.ac.uk — Pharmacy & Pharmacology",
+   "count": 0,
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "name": "jobs.ac.uk — Health Economics",
+   "count": 0,
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "name": "jobs.ac.uk — Biological Sciences",
+   "count": 0,
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
    "name": "Univ. of Bath · Education & Research",
    "count": 2,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bath · Core Research Facilities",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bath · Department for Health",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bath · Doctoral College",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bath · Economics",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bath · Institute for Policy Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bath · Life Sciences",
+   "count": 1,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bath · Research and Impact Services (RIS)",
+   "count": 0,
    "ok": true
   },
   {
@@ -154,17 +223,7 @@
    "ok": true
   },
   {
-   "name": "Univ. of Bath · Core Research Facilities",
-   "count": 0,
-   "ok": true
-  },
-  {
    "name": "Univ. of Bath · Dental Centre",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bath · Department for Health",
    "count": 0,
    "ok": true
   },
@@ -174,92 +233,82 @@
    "ok": true
   },
   {
-   "name": "Univ. of Bath · Digital, Data & Technology Group",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bath · Doctoral College",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bath · Economics",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bath · Education",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bath · Electronic & Electrical Engineering",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Academic",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Casual",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Faculty Support",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Internship",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Partnerships",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Placement",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Professional Services",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Research",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · -",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · -",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · -",
-   "count": 0,
-   "ok": true
-  },
-  {
    "name": "Univ. of Bradford · Applied Health Research and Wellbeing",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Univ. of Bradford · Archaeology",
+   "name": "Univ. of Bradford · Faculty of Health Studies Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · School of Pharmacy and Medical Sciences",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · School of Pharmacy, Optometry and Medical Sciences",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Accounting, Finance and Economics Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Biomedical Science Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Faculty of Health Studies Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Healthcare Leadership Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Nursing - Mental Health Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Paramedic Science Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Pharmacy Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Public Health Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Wolfson Centre for Applied Healthcare Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Wolfson Centre for Applied Healthcare Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Wolfson Centre for Applied Healthcare Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Univ. of Bradford · Research",
    "count": 0,
    "ok": true
   },
@@ -274,22 +323,7 @@
    "ok": true
   },
   {
-   "name": "Univ. of Bradford · Central Faculty - Management, Sciences and Engineering",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Central Institute - Digital and Sustainable Futures",
-   "count": 0,
-   "ok": true
-  },
-  {
    "name": "Univ. of Bradford · Central Institute - Health and Social Care",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Centre for Applied Dementia Studies",
    "count": 0,
    "ok": true
   },
@@ -299,62 +333,27 @@
    "ok": true
   },
   {
-   "name": "Univ. of Bradford · Chemical Engineering",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Civil and Structural Engineering",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Computer Science",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Univ. of Bradford · Co-op Academies Trust",
-   "count": 0,
-   "ok": true
-  },
-  {
    "name": "Univ. of Bradford · Digital Innovation in Health and Social Care (including CDIHSC)",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Royal Holloway · Academic",
+   "name": "Univ. of Bradford · Pharmaceutical Sciences (including ICT and CPSS)",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Royal Holloway · Academic Administration",
+   "name": "Univ. of Bradford · Research Centre",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Royal Holloway · Casual",
+   "name": "Univ. of Bradford · Research, Innovation and Engagement",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Royal Holloway · Other",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Pool Registration - Hourly Paid Teachers",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Pool Registration - Royal Holloway Students only",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Professional Services",
+   "name": "Univ. of Bradford · School of Allied Health Professions and Midwifery",
    "count": 0,
    "ok": true
   },
@@ -364,57 +363,7 @@
    "ok": true
   },
   {
-   "name": "Royal Holloway · Senior Management",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Student Union",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Teaching Fellows",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Technical Support",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Visiting Teachers",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · College Secretary",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Commercial Services",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Commercial Services",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Department of Accounting and Financial Management",
-   "count": 0,
-   "ok": true
-  },
-  {
    "name": "Royal Holloway · Department of Biological Sciences",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "Royal Holloway · Department of Computing, Security and Mathematics",
    "count": 0,
    "ok": true
   },
@@ -424,27 +373,202 @@
    "ok": true
   },
   {
-   "name": "Royal Holloway · Department of English and Modern Languages",
+   "name": "Royal Holloway · Doctoral School",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Royal Holloway · Department of Geography and Sociology",
+   "name": "Royal Holloway · Health and Safety",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Royal Holloway · Department of History & Classics",
+   "name": "Royal Holloway · Health, Safety and Business Continuity",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Royal Holloway · Department of Human Resources Management and Organisational Studies",
+   "name": "Royal Holloway · Research and Innovation",
    "count": 0,
    "ok": true
   },
   {
-   "name": "Royal Holloway · Department of Information and Operations Management",
+   "name": "Royal Holloway · Research and Innovation",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Biological Sciences",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Counselling & Mental Health",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Department of Biological Science",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Doctoral School",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Doctoral School",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Doctoral School",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Economics",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Health & Safety",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Health and Safety",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Health, Safety and Business Continuity",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Health, Safety and Business Continuity",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Research and Innovation",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Research and Innovation",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Research and Innovation (Central)",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Research Finance",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Research Services",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "Royal Holloway · Research Services",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Medical Research Council",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Health Services Research & Policy",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Medical Research Council",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Epidemiology and Population Health",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Public Health and Policy",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Biological Services Facility",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Department of Clinical Research",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Department of Global Health & Development",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Department of Infection Biology",
+   "count": 1,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Department of Infectious Disease Epidemiology and International Health",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Department of Medical Statistics",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Department of Population Health",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Department of Public Health, Environments & Society",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Health & Safety",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Library, Archive & Open Research Services",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · London School of Hygiene & Tropical Medicine",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Research Management & Research Operations",
+   "count": 0,
+   "ok": true
+  },
+  {
+   "name": "LSHTM · Strategic Research Office",
    "count": 0,
    "ok": true
   },
@@ -464,32 +588,12 @@
    "ok": true
   },
   {
-   "name": "LSHTM · Epidemiology and Population Health",
-   "count": 0,
-   "ok": true
-  },
-  {
    "name": "LSHTM · Infectious and Tropical Diseases",
    "count": 1,
    "ok": true
   },
   {
    "name": "LSHTM · LSHTM",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Medical Research Council",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Public Health and Policy",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Biological Services Facility",
    "count": 0,
    "ok": true
   },
@@ -502,76 +606,6 @@
    "name": "LSHTM · Chariot Innovations Limited",
    "count": 0,
    "ok": true
-  },
-  {
-   "name": "LSHTM · Communications & Engagement",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Clinical Research",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Disease Control",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Global Health & Development",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Infection Biology",
-   "count": 1,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Infectious Disease Epidemiology and Dynamics",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Infectious Disease Epidemiology and International Health",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Medical Statistics",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Non-Communicable Disease Epidemiology",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Population Health",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Department of Public Health, Environments & Society",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Development & Alumni Relations",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · Education Services",
-   "count": 0,
-   "ok": true
-  },
-  {
-   "name": "LSHTM · EPH Distance Learning",
-   "count": 0,
-   "ok": true
   }
  ],
  "items": [
@@ -580,7 +614,7 @@
    "title": "Research Assistant (ITD-DIB-2026-19-R)",
    "link": "https://jobs.lshtm.ac.uk/rss/click.aspx?ref=ITD-DIB-2026-19-R",
    "org": "LSHTM",
-   "source": "LSHTM · Department of Infection Biology",
+   "source": "LSHTM · Infectious and Tropical Diseases",
    "type": "job",
    "summary": "The London School of Hygiene & Tropical Medicine (LSHTM) is one of the world’s leading public health universities. Our mission is to improve health and health equity in the UK and worldwide; working in partnership to achieve excellence in public and global health research, education and translation of knowledge into policy and practice. The Department of Infection Biology brings together pathogen molecular biology and immunology and infection research across the School. The Department benefits from state-of-the-art facilities and strong collaborations, many of which are with partners in disease endemic countries. We are seeking to appoint a Research Assistant to work in the laboratories of Prof Brendan Wren to use glycoengineering to develop enteric vaccines and novel glyco-diagnostics. The post-holder will join a research team of ten staff at the LSHTM and will have an opportunity to co",
    "published": "2026-11-26",
@@ -611,7 +645,7 @@
    "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=SS14110",
    "org": "University of Bath",
    "source": "Univ. of Bath · Education & Research",
-   "type": "phd",
+   "type": "job",
    "summary": "About the role Applications are invited for a postdoctoral research associate to work with Dr Haiyan Zheng as part of the CRUK funded 6-year programme, titled ‘STEEP: Statistically Efficient Methods for Precision Medicine Trials’. This STEEP programme aims to develop, as well as to promote the implementation of, advanced statistical methods for precision oncology trials that support decisions to be made in an adaptive manner. The programme spans several topics in medical statistics. The successful applicant for this post will mainly work on topics including (1) design and analysis of modern clinical trials, (2) controlling error rates in Bayesian clinical trials. Applicants should have, or be close to completing, a PhD in a strongly quantitative discipline, ideally in Statistics/Biostatistics, with strong skills in analytical thinking, mathematical reasoning, and coding. Knowledge and ex",
    "published": "2026-11-19",
    "deadline": "2026-12-04",
@@ -625,8 +659,8 @@
    "title": "Research Associate in Online Drug Supply and Youth Drug Harms (SS14093)",
    "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=SS14093",
    "org": "University of Bath",
-   "source": "Univ. of Bath · Education & Research",
-   "type": "phd",
+   "source": "Univ. of Bath · Life Sciences",
+   "type": "job",
    "summary": "About the role The Bath Mental Health Research Group (MHRG) at the University of Bath undertakes applied research to improve the mental health and wellbeing of children and young people aged 12-25 in the local region. The group is funded by the National Institute for Health and Care Research (NIHR). This Research Associate post sits within MHRG Work Package 3 and focuses on online drug supply and its potential consequences for young people. It will investigate how drugs are promoted, advertised and made accessible through public-facing social-media platforms and associated online channels. The post builds upon research into emerging drug risks for young people, including our finding that synthetic cannabinoids ('Spice') were detected in approximately one in six vapes seized in English schools (Cozier et al., 2025, Addiction). The new focus is complementary: understanding the online envir",
    "published": "2026-11-10",
    "deadline": "2026-12-09",
