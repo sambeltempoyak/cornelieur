@@ -345,6 +345,10 @@ function renderSettings(el) {
       <p class="muted" style="margin-top:0">Night mode is easier on the eyes in the evening.</p>
       <div class="seg" id="themeSeg" style="--rd-line:var(--line);--rd-fg:var(--ink);--rd-acc:var(--indigo)">${[['auto', '🌗 Follow phone'], ['light', '☀️ Light'], ['dark', '🌙 Night']].map(([v, l]) => `<button data-v="${v}" class="${themePref() === v ? 'on' : ''}">${l}</button>`).join('')}</div>
     </section>
+    <section class="card" id="appCard">
+      <h2>Use it like an app</h2>
+      <div id="appBody"></div>
+    </section>
     <section class="card">
       <h2>Back up &amp; move devices</h2>
       <p class="muted">Your progress is saved in this browser and, when Drive is connected, synced to Drive. A downloaded backup is still a good safety net.</p>
@@ -355,12 +359,13 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.14 · 4 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.15 · 5 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
   $$('#themeSeg button').forEach(b => b.onclick = () => { localStorage.setItem(THEME_KEY, b.dataset.v); applyTheme(); $$('#themeSeg button').forEach(x => x.classList.toggle('on', x === b)); });
   driveCard();
+  appCard();
   $('#saveProfile').onclick = () => {
     const split = v => v.split(',').map(x => x.trim()).filter(Boolean);
     s.profile.name = $('#pName').value.trim() || 'Ocha';
@@ -472,6 +477,30 @@ async function showGate() {
   g.querySelector('.gate-skip').onclick = () => { sessionStorage.setItem(GATE_SKIP, '1'); g.remove(); };
   g.querySelector('.gate-go').onclick = ev => handOver(url, ev);
   return true;
+}
+
+/* ---- Installable app (PWA): service worker + the "Use it like an app" card in Settings ---- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (document.getElementById('appBody')) appCard(); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast('Cornelieur is on your home screen 🌸'); if (document.getElementById('appBody')) appCard(); });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
+}
+function appCard() {
+  const box = document.getElementById('appBody'); if (!box) return;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isInstalled()) {
+    box.innerHTML = `<p class="muted" style="margin-top:0">You're in the app version ✓ Pages you've opened before still work without internet; new opportunities and Drive need a connection.</p>`;
+  } else if (installEvt) {
+    box.innerHTML = `<p class="muted" style="margin-top:0">Put Cornelieur on your home screen: it opens full screen, like a real app, and works offline for pages you've opened.</p>
+      <button class="btn" id="appInstall">Install Cornelieur</button>`;
+    box.querySelector('#appInstall').onclick = async () => { const e = installEvt; installEvt = null; e.prompt(); try { await e.userChoice; } catch (_) {} appCard(); };
+  } else if (ios) {
+    box.innerHTML = `<p class="muted" style="margin-top:0">On iPhone: in Safari, tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>. Open Cornelieur from the new icon.</p>
+      <p class="muted" style="font-size:13.5px">The app keeps its own storage, separate from Safari, so sign in once inside it. Your progress then comes back from Drive.</p>`;
+  } else {
+    box.innerHTML = `<p class="muted" style="margin-top:0">In Chrome or Edge, use the install icon at the right of the address bar (or the menu → <b>Install Cornelieur</b>). On iPhone, use Safari → Share → Add to Home Screen.</p>`;
+  }
 }
 
 /* ---- Installed app (home-screen / desktop app): GitHub sign-in happens in the browser, which can't pass the

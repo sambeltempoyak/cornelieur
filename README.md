@@ -23,6 +23,8 @@ Ocha's logins: none. Her browser holds the Drive URL and passcode (see 3.4). Her
 ### What is in the repo
 ```
 index.html            the page shell (menu, title)
+manifest.webmanifest  makes it installable (name, colours, icons in assets/logo/icon-*.png)
+sw.js                 service worker: works offline for pages already opened; always fetches the newest files first when online
 css/style.css         colours (macaron palette, gradients, night mode) and layout
 js/                   the app: app.js (pages, settings), radar.js (adverts), analyze.js (reads an advert),
                       files.js + classify.js + pdf2md.js (My files), reader.js + md.js (phone reader), drive.js (Drive client),

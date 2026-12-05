@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-05 · Installable app: works offline, opens full screen (v2.15)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak wanted Cornelieur to be a full PWA while staying on GitHub Pages (no move to Cloudflare), as the first step towards phone notifications.
+- **What changed:** Cornelieur can now be installed: a web app manifest (name, colours, home-screen icons from the stall logo) and a service worker. The service worker keeps a copy of every app file she opens, so pages she has visited open without internet. Online it always fetches the newest files first (network first, 4 s timeout), so updates still arrive on the next open; pinned libraries and fonts from jsDelivr / Google Fonts are kept once (their URLs carry versions). The Drive server, Europe PMC, OpenAlex, GitHub and POST requests are not touched. Settings has a new small card, "Use it like an app", with an Install button (Chrome/Edge/Android) or the iPhone steps (Safari → Share → Add to Home Screen). Version v2.15.
+- **Files:** `manifest.webmanifest` (new), `sw.js` (new), `assets/logo/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (new), `index.html` (manifest + iOS meta tags), `js/app.js` (registers the service worker, Settings card, version), `CLAUDE.md` and `README.md` (map)
+- **Revert to:** 9a099ca
+- **If it breaks:** if pages look stuck on an old version, check `sw.js` first. To undo, revert this commit **and** keep a tiny `sw.js` that unregisters itself (`self.addEventListener('install',()=>self.skipWaiting()); self.addEventListener('activate',e=>e.waitUntil(self.registration.unregister()));`), because a phone that already installed the worker keeps it until a new `sw.js` replaces it. Deleting `sw.js` alone is not enough.
+- **Needs Ejak:** nothing to deploy. On an iPhone the installed app has its own storage, separate from Safari: she signs in once inside the app (the GitHub hand-over with a pair code, server v4) and her progress comes back from Drive. If the live Drive script is older than v4, sign-in inside the installed app can't finish; she can keep using Safari until it's updated.
+
 ### 2026-12-05 · Who made v2.12: Ejak, not Ocha
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak said the v2.12 change (commit 07ddd05, authored "Ocha (via Claude)") was his own edit, made in her Claude on her laptop.

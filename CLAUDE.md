@@ -16,6 +16,7 @@ Read this whole file before you change anything in this repo. It applies to ever
 A static web app with no build step. It is plain HTML, CSS and ES modules, published by GitHub Pages from `main`. Live: https://sambeltempoyak.github.io/cornelieur/
 ```
 index.html        page shell, menu, import map (three.js 0.160 from jsDelivr)
+manifest.webmanifest, sw.js   installable app (PWA): name/icons; service worker = network first for app files, cache first for pinned CDN libs
 css/style.css     all styling. Macaron palette as CSS variables at the top; night mode and the stall block at the end
 js/app.js         router, pages (Today, Settings, About + version number ~line 334)
 js/app.js also holds the start-up sign-in screen (gate): shown when this device isn't signed in with GitHub
