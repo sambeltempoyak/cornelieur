@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -180,7 +180,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-manchester-nanomip-brca2": {
    "institutions": [
@@ -357,7 +357,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -521,7 +521,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -699,7 +699,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-bham-oral-biologics-microdevice": {
    "institutions": [
@@ -875,7 +875,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-manchester-ipp-2027": {
    "institutions": [
@@ -1052,7 +1052,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-portsmouth-islet-signalling": {
    "institutions": [
@@ -1230,7 +1230,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-cambridge-bbsrc-dtp-2027": {
    "institutions": [
@@ -1407,7 +1407,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-nottingham-bbsrc-dtp-2027": {
    "institutions": [
@@ -1590,7 +1590,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-ucl-amr-cdt-2027": {
    "institutions": [
@@ -1768,7 +1768,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1947,7 +1947,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -2124,7 +2124,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2306,7 +2306,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2477,7 +2477,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   }
  },
  "universities": {

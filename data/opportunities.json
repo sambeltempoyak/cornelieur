@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T07:33:00+00:00",
- "count": 5,
+ "updated": "2026-12-05T07:23:05+00:00",
+ "count": 8,
  "sources": [
   {
    "name": "Univ. of Nottingham — studentships",
@@ -12,7 +12,15 @@
   },
   {
    "name": "Univ. of Bath",
-   "count": 2
+   "count": 3
+  },
+  {
+   "name": "Univ. of Bath",
+   "count": 1
+  },
+  {
+   "name": "Univ. of Bath",
+   "count": 1
   },
   {
    "name": "Univ. of Bath",
@@ -90,26 +98,8 @@
    "ok": true
   },
   {
-   "name": "jobs.ac.uk — Pharmacy & Pharmacology",
-   "count": 0,
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
-  },
-  {
-   "name": "jobs.ac.uk — Health Economics",
-   "count": 0,
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
-  },
-  {
-   "name": "jobs.ac.uk — Biological Sciences",
-   "count": 0,
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
-  },
-  {
    "name": "Univ. of Bath · Education & Research",
-   "count": 2,
+   "count": 3,
    "ok": true
   },
   {
@@ -119,7 +109,7 @@
   },
   {
    "name": "Univ. of Bath · Department for Health",
-   "count": 0,
+   "count": 1,
    "ok": true
   },
   {
@@ -149,7 +139,7 @@
   },
   {
    "name": "Univ. of Bath · Management, Specialist and Administration",
-   "count": 0,
+   "count": 1,
    "ok": true
   },
   {
@@ -609,6 +599,51 @@
   }
  ],
  "items": [
+  {
+   "id": "r69852aa234f8",
+   "title": "Research Associate (ED14121)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=ED14121",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Education & Research",
+   "type": "job",
+   "summary": "About the role We are looking for a Research Associate to work with a team of academics (Dr Tina Skinner, Prof Sarah Halligan, Prof Gene Feder, Dr Natalia Lewis and Dr Natasha Mulvilhill) to do research as part of the Bath and Bristol Researcher Wellbeing Project. The role will include: Conduct and support mixed-methods research across four work packages, including analysis of PRES (Postgraduate Research Experience Survey) data, evidence and policy/guidance reviews, interviews, focus groups and stakeholder workshops to understand the prevalence, impacts and management of emotionally challenging research (e.g. research on war, crime, poverty). Evaluate existing researcher wellbeing interventions and develop evidence on their feasibility, effectiveness and sustainability, drawing on the Medical Research Council and National Institute for Health and Care Research framework for complex inter",
+   "published": "2026-12-02",
+   "deadline": "2026-12-09",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-05",
+   "salary": "£39,560 to £46,970"
+  },
+  {
+   "id": "r08c63f2378c2",
+   "title": "Research Associate (ED14082)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=ED14082",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Department for Health",
+   "type": "job",
+   "summary": "About the role We are seeking a Post-Doctoral Researcher to join our Centre for Nutrition, Exercise & Metabolism (CNEM), specifically to work on the Bath MyoRhythms Project - a BBSRC-funded experiment into the effects of exercise timing on metabolic rhythms in human skeletal muscle. The individual appointed to this role will be responsible for co-ordinating tissue analysis across multiple international sites with our project collaborators, leading on biochemical analysis of tissue samples at Bath, collating and analysing all resultant data and contributing to the writing of manuscripts for publication. This individual would be working within our centre of around 35-40 individuals, with opportunity to mentor PhD students and contribute to the overall organisation of CNEM. About you Analytical skills in the biochemistry laboratory will be essential. This will include processing human tissu",
+   "published": "2026-11-10",
+   "deadline": "2026-12-11",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-05",
+   "salary": "£39,560 to £46,970"
+  },
+  {
+   "id": "r3d8dfd0fb11e",
+   "title": "MBA Business Network Officer (KD14099)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=KD14099",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Management, Specialist and Administration",
+   "type": "job",
+   "summary": "About the role Are you passionate about building meaningful business relationships and creating opportunities that transform student careers? The School of Management is seeking an ambitious and highly motivated MBA Business Network Officer to play a key role in developing employer, alumni and industry partnerships that enhance the MBA student experience and support the continued growth of our MBA portfolio. Reporting to the Head of MBA Operations, you will help connect talented MBA students with organisations locally, nationally and internationally. This is an exciting opportunity for someone with strong networking and relationship-building skills who enjoys engaging with businesses, alumni and professional networks to create impactful opportunities. You will develop employer relationships, identify consulting projects, internships and career opportunities. You will be sourcing and mana",
+   "published": "2026-11-18",
+   "deadline": "2027-01-04",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-05",
+   "salary": "£31,861 to £38,448"
+  },
   {
    "id": "r984408f2fc52",
    "title": "Research Assistant (ITD-DIB-2026-19-R)",
