@@ -5,6 +5,8 @@ Read this whole file before you change anything in this repo. It applies to ever
 ## 1. Who is who
 - **Ocha** uses the app, and the app is hers. She can ask for changes, but she does not code. You do all the technical work: reading, editing, testing, committing, pushing. Never ask her to run a command, edit a file, or read code.
 - **Ejak** built the app and maintains it. `README.md` is his maintenance guide (it talks to him as "you").
+- **Ejak sometimes works in Ocha's Claude on her laptop**, so a commit or log entry marked "Ocha (via Claude)" is not always hers (v2.12, 4 Dec 2026, was his). Don't assume she asked for, or knows about, a feature because it carries her name.
+- **She is still finding her way around the app** and finds it a lot at once. Introduce one feature at a time, in plain words, and prefer quieter, simpler changes over more features.
 - **Three other writers push to `main` too.** Expect to find their commits:
   - `cornelieur-robot` (GitHub Actions): every day around 06:17 UTC it commits `data/opportunities.json`, `data/sponsors.json` and `data/people.json`.
   - The **weekly scout** (Ejak's scheduled Claude task, Thursdays around 12:00 London): it commits `data/agent-radar.json` and `data/emailed-picks.json`, and sometimes `config/ocha-profile.md` or `docs/weekly-scout-prompt.md`.

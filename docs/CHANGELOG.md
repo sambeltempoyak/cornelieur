@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-05 · Who made v2.12: Ejak, not Ocha
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak said the v2.12 change (commit 07ddd05, authored "Ocha (via Claude)") was his own edit, made in her Claude on her laptop.
+- **What changed:** the v2.12 entry now names Ejak. CLAUDE.md section 1 notes that an "Ocha (via Claude)" commit can be Ejak on her laptop, and that she is still finding her way around the app, so explain features gently and one at a time. Git history is left as it is (no rewriting). No visible app change.
+- **Files:** `docs/CHANGELOG.md`, `CLAUDE.md`
+- **Revert to:** 4ce5ce4
+- **If it breaks:** nothing in the app changed.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-04 · Learn: health economics track from her UCL modules (v2.14)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak asked for a health economics track in Learn, closer to her specialty, with a curriculum based on her UCL MSc.
@@ -53,8 +62,8 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 - **Needs Ejak:** paste the v3 scout prompt (section 2 of `docs/weekly-scout-prompt.md`) into the Thursday scheduled task in the other Claude account before Thu 10 Dec 12:00, then add the private email step F back at the end, picking a good bet.
 
 ### 2026-12-04 · Library key work spotlight; Progress status editing, "Not this time", change log; tidier Library list
-- **Who:** Ocha (via Claude)
-- **Asked for:** her published paper and MSc dissertation highlighted in the Library; a gentler word than "rejected"; a way to correct any application's status in the app; every in-app change recorded so Claude sees it next visit; a tidier document list in the Library.
+- **Who:** Ejak, working in Ocha's Claude on her laptop (the commit says "Ocha (via Claude)"; corrected 5 Dec 2026)
+- **Asked for:** Ejak wanted her published paper and MSc dissertation highlighted in the Library; a gentler word than "rejected"; a way to correct any application's status in the app; every in-app change recorded so Claude sees it next visit; a tidier document list in the Library.
 - **What changed:**
   - "Declined" now reads "Not this time" everywhere in Progress (the saved value is still `rejected`).
   - Each application's sheet has **Change the status** (stage + result + Save). It adds a timeline note and sets `statusByMe`; Claude's snapshots no longer override stage/result once she has set it herself.
