@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-06 · Night grace time varies; more Sundanese (and Flores) sayings
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak: she sometimes gets home later, or is still on the train at 23:00; vary the night time. She is Sundanese, so give Sundanese sayings more weight, and once in a while a saying from Flores (her late father's home).
+- **What changed:** night grace runs wait a random 0–45 min, so it lands between about 23:00 and 23:45. Seeded quotes: four Sundanese sayings and one Manggarai (Flores) saying swapped in; rhythm notes in `data/daily-grace.json`; scout doc weighting. No app change.
+- **Files:** `.github/workflows/Update radar and publish.yml`, `data/daily-grace.json`, `docs/weekly-scout-prompt.md`, `README.md`
+- **Revert to:** 029d65a
+- **If it breaks:** a night run now takes up to ~45 minutes; that is expected. If the job is red, check the `case` line in the grace step.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-06 · Grace twice a day: morning and night, shaped to her week (v2.17)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak wanted two graces a day: a morning one (~08:00, embrace the day, affirm her search for work and love) and a night one (~23:00, after her shift: thanks for today's work, comfort, rest). Days off Tue/Thu ("you deserve rest, treat yourself"), Sunday morning invites her to Mass, the gym twice a week. Quotes from popular culture with who said it, or which culture a saying comes from.

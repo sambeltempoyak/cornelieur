@@ -4,7 +4,7 @@
  "rhythm": {
   "tz": "Europe/London",
   "morning": "08:00",
-  "night": "23:00",
+  "night": "23:00-23:45 (varies; she may still be on the train)",
   "daysOff": [
    "tue",
    "thu"
@@ -23,7 +23,8 @@
    "church": "Sunday morning: warm invitation to Mass",
    "rest": "Sunday night or quiet nights: week-closing peace",
    "gym": "two workday mornings a week: move for mood and energy, never weight or looks"
-  }
+  },
+  "quotes": "About half the items carry a quote; most quotes are Sundanese sayings (she is Sundanese); now and then a saying from Flores (her late father's home), only when verified; the rest from other cultures, saints and writers."
  },
  "items": [
   {
@@ -77,7 +78,7 @@
    "kind": "work",
    "theme": "appreciation",
    "line": "Thank you for showing up today; every shift you finish is quiet strength.",
-   "words": "Your feet are tired because you gave a lot today. Put them up, drink some water, and let the day be finished. You did enough.",
+   "words": "Your feet are tired because you gave a lot today. On the train or already home, let the day be finished. You did enough.",
    "verse": {
     "ref": "Psalm 90:17",
     "text": "May the favor of the Lord our God be ours. Prosper the work of our hands! Prosper the work of our hands!",
@@ -158,6 +159,13 @@
     "ref": "1 Peter 5:7",
     "text": "Cast all your worries upon him because he cares for you.",
     "url": "https://bible.usccb.org/bible/1peter/5"
+   },
+   "quote": {
+    "text": "Sabar subur.",
+    "by": "Sundanese saying",
+    "origin": "Sunda, West Java",
+    "source": "Sundanese paribasa",
+    "note": "Be patient, and you will flourish."
    }
   },
   {
@@ -190,6 +198,13 @@
     "ref": "Psalm 23:2-3",
     "text": "In green pastures he makes me lie down; … he restores my soul.",
     "url": "https://bible.usccb.org/bible/psalms/23"
+   },
+   "quote": {
+    "text": "Neka hemong kuni agu kalo.",
+    "by": "Manggarai saying",
+    "origin": "Manggarai, Flores",
+    "source": "Manggarai proverb",
+    "note": "Never forget the place you come from: the people and the land that hold you."
    }
   },
   {
@@ -235,6 +250,13 @@
     "ref": "Zephaniah 3:17",
     "text": "The LORD, your God, is in your midst, a mighty savior, Who will rejoice over you with gladness, and renew you in his love…",
     "url": "https://bible.usccb.org/bible/zephaniah/3"
+   },
+   "quote": {
+    "text": "Silih asih, silih asah, silih asuh.",
+    "by": "Sundanese saying",
+    "origin": "Sunda, West Java",
+    "source": "Sundanese paribasa",
+    "note": "Love one another, sharpen one another, care for one another."
    }
   },
   {
@@ -248,6 +270,13 @@
     "ref": "Proverbs 3:24",
     "text": "When you lie down, you will not be afraid, when you rest, your sleep will be sweet.",
     "url": "https://bible.usccb.org/bible/proverbs/3"
+   },
+   "quote": {
+    "text": "Someah hadé ka sémah.",
+    "by": "Sundanese saying",
+    "origin": "Sunda, West Java",
+    "source": "Sundanese paribasa",
+    "note": "Warm and kind to every guest: what you gave all evening."
    }
   },
   {
@@ -359,10 +388,11 @@
     "url": "https://bible.usccb.org/bible/jeremiah/29"
    },
    "quote": {
-    "text": "Berakit-rakit ke hulu, berenang-renang ke tepian; bersakit-sakit dahulu, bersenang-senang kemudian.",
-    "by": "Malay-Indonesian peribahasa",
-    "origin": "Malay world, Indonesia",
-    "note": "Paddle upstream first, swim to the shore later: hardship first, joy afterwards."
+    "text": "Cikaracak ninggang batu, laun-laun jadi legok.",
+    "by": "Sundanese saying",
+    "origin": "Sunda, West Java",
+    "source": "Sundanese paribasa",
+    "note": "Drops of water falling on a stone slowly make a hollow: small steady efforts win."
    }
   },
   {
