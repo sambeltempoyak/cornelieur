@@ -79,19 +79,28 @@ self.addEventListener('fetch', ev => {
   }
 });
 
-/* Morning grace notifications (v2.16). The daily robot sends {title, body, url}; iPhones require a visible notification
-   for every push, so always show one. Tapping it opens Today. */
+/* Grace notifications (v2.18): one grace at a time, arriving quietly. The robot sends {title, body, url, tag, silent};
+   iPhones require a visible notification for every push, so always show one. Older graces still sitting in the
+   notification centre (old tags were 'grace-<date>-<slot>') are closed first, so only the newest waits there.
+   Tapping it opens Today. */
 self.addEventListener('push', ev => {
   let d = {};
   try { d = ev.data ? ev.data.json() : {}; } catch (_) { d = { body: ev.data ? ev.data.text() : '' }; }
   const scope = self.registration.scope;
-  ev.waitUntil(self.registration.showNotification(d.title || 'Cornelieur 🌸', {
-    body: d.body || 'A little grace is waiting for you on Today.',
-    icon: scope + 'assets/logo/icon-192.png',
-    badge: scope + 'assets/logo/icon-192.png',
-    tag: d.tag || 'grace',
-    data: { url: new URL(d.url || './#/home', scope).href },
-  }));
+  ev.waitUntil((async () => {
+    try {   // best effort, and never longer than 1.5 s: a push that shows nothing can cost the subscription on iPhone
+      const old = await Promise.race([self.registration.getNotifications(), new Promise(ok => setTimeout(() => ok([]), 1500))]);
+      for (const n of old) if ((n.tag || '').startsWith('grace')) n.close();
+    } catch (_) {}
+    await self.registration.showNotification(d.title || 'A little grace 🌸', {
+      body: d.body || 'A little grace is waiting for you on Today.',
+      icon: scope + 'assets/logo/icon-192.png',
+      badge: scope + 'assets/logo/icon-192.png',
+      tag: d.tag || 'grace',
+      silent: d.silent === true,
+      data: { url: new URL(d.url || './#/home', scope).href },
+    });
+  })());
 });
 
 self.addEventListener('notificationclick', ev => {

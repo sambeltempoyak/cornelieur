@@ -8,7 +8,9 @@ on:
     # Morning & night grace (job "grace" only). Two per slot: winter (GMT) and summer (BST); send_grace.py picks the right one.
     - cron: "52 7 * * *"      # ~08:00 London in winter
     - cron: "52 6 * * *"      # ~08:00 London in summer
-    - cron: "57 22 * * *"     # ~23:00-23:45 London in winter (random delay in the job)
+    - cron: "32 9 * * *"      # ~09:30 London in winter: day-off mornings (Tue/Thu); other days the 08:00 one already sent
+    - cron: "32 8 * * *"      # ~09:30 London in summer: day-off mornings (Tue/Thu)
+    - cron: "57 22 * * *"     # ~23:00-23:45 London in winter (the random delay lives in send_grace.py)
     - cron: "57 21 * * *"     # ~23:00-23:45 London in summer
   workflow_dispatch:          # "Run workflow" button in the Actions tab
     inputs:
@@ -81,6 +83,7 @@ jobs:
   grace:
     if: (github.event_name == 'schedule' && github.event.schedule != '17 6 * * *') || (inputs.grace != null && inputs.grace != 'none')
     runs-on: ubuntu-latest
+    timeout-minutes: 80   # room for send_grace.py's random wait (up to 45 min)
     concurrency:
       group: grace
       cancel-in-progress: false
@@ -95,8 +98,7 @@ jobs:
           GRACE_CRON: ${{ github.event.schedule }}
           GRACE_SLOT: ${{ inputs.grace }}
         run: |
-          # Night grace: a gentle random delay (0-45 min) so it lands between ~23:00 and ~23:45, not always on the dot.
-          case "$GRACE_CRON" in "57 22 * * *"|"57 21 * * *") d=$((RANDOM % 2700)); echo "Night grace: waiting ${d}s"; sleep $d;; esac
           pip install --quiet "pywebpush==2.5.0" || { echo "Could not install pywebpush; nothing sent."; exit 0; }
+          python -B scripts/check_grace.py || true   # warnings and errors in the log only
           python -B scripts/send_grace.py
         continue-on-error: true

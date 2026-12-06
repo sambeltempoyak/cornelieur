@@ -805,3 +805,6 @@ html[data-theme=dark] .grace-item summary{color:#DCE6E3}
 .grace.grace-night{background:linear-gradient(135deg,#E9EEF6 0%,#EEEAF2 55%,#F4F1EA 100%);border-color:#D9DDEA}
 .grace-swap{display:block;margin-top:8px}
 html[data-theme=dark] .grace.grace-night{background:linear-gradient(135deg,#232A38,#2A2733)}
+/* v2.18: the notification's headline on top, the longer line under it */
+.grace .grace-sub,.grace-item .grace-sub{font-size:15.5px;line-height:1.45;color:var(--ink);margin:0 0 8px}
+html[data-theme=dark] :is(.grace .grace-sub,.grace-item .grace-sub){color:#D3DDDA}

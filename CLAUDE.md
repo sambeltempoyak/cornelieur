@@ -32,15 +32,15 @@ js/progress.js    Progress (#/progress): application infographic, per-applicatio
 js/autodraft.js   "Draft with my Claude": builds the prompt (rules + advert + her Library), opens claude.ai, files the pasted pack to Drive + tracker
 js/stall.js       the 3D flower stall on Today (three.js) with painting fallback
 js/jokes.js       jokes on Today
-js/grace.js       "a little grace": morning/night line + verse card on Today, small archive in Learn, notification sign-up (seals the push subscription to the robot's key)
+js/grace.js       "a little grace": morning/night card on Today (led by the notification's headline), small archive in Learn, notification sign-up (seals the push subscription to the robot's key)
 assets/           stall model and pictures, logo, favicons
 config/           sources.json (robot feeds + keywords), people.json, ocha-profile.md (read by the scout), push-subscriptions.json (sealed phones for the morning grace),
                   drive.json (the Drive script's public /exec URL, for the start-up GitHub sign-in)
 data/             written by the robot and the scout (hand edits get overwritten)
-scripts/          the robot's Python; send_grace.py = the morning (~08:00) and night (~23:00) notifications (workflow job "grace", four crons, needs secret VAPID_PRIVATE_KEY)
+scripts/          the robot's Python; send_grace.py = the morning (~08:00, days off ~09:30) and night (~23:00) notifications (workflow job "grace", six crons, needs secret VAPID_PRIVATE_KEY); check_grace.py = checks the grace queue (run it after editing data/daily-grace.json)
 apps-script/Code.gs   Drive server, runs in Ejak's Google account (not from this repo)
 .github/workflows/    the one workflow: robot + deploy
-docs/             weekly scout prompt, feed strategy, auto-draft-rules.md (what any Claude follows when drafting a pack; the app pastes it into the prompt), CHANGELOG.md (the shared change log), drive-server-v3/ (GitHub sign-in server code + setup steps for Ejak)
+docs/             weekly scout prompt, grace-guide.md (how every grace and its notification are written: the scout follows it), feed strategy, auto-draft-rules.md (what any Claude follows when drafting a pack; the app pastes it into the prompt), CHANGELOG.md (the shared change log), drive-server-v3/ (GitHub sign-in server code + setup steps for Ejak)
 ```
 Every push to `main` triggers "Update radar and publish". The site updates about 3 minutes later.
 

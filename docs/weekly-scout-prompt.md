@@ -15,6 +15,8 @@ Or in the scheduled-tasks screen, create a task with:
 Version 3 (4 Dec 2026): her strongest lane (health economics, HTA, market access) comes first, every item gets an honest fit label,
 jobs get a visa-salary check, and HEOR / market-access sponsor employers are checked directly. If your scheduled task holds a pasted copy,
 replace it with this block, then add your private email step F back at the end.
+6 Dec 2026 (app v2.18): step G is now short and points to `docs/grace-guide.md` (the notification redesign), and the REPORT's
+"Daily grace" line asks for the voices and the check. If your task holds a pasted copy, replace step G and that REPORT line.
 
 ```
 You are the weekly "scout" for Cornelieur, a free web app that helps Ocha find a funded UK PhD or a visa-sponsoring job.
@@ -108,25 +110,15 @@ E. Validate the JSON (e.g. python -m json.tool). Commit only data/agent-radar.js
    Message: "Weekly scout YYYY-MM-DD: N items, M PhDs researched". git pull --rebase first, then push to main.
    Never commit secrets, Drive URLs or passcodes. Never touch .github/, js/ or css/.
 
-G. DAILY GRACE (every run). Keep data/daily-grace.json topped up so that at least 10 days after today (Europe/London) have BOTH
-   a morning and a night item: usually 7-10 new days (14-20 items), continuing from the last date. Follow the "rhythm" at the top of the file.
-   Item: {"date","slot":"morning|night","kind":"work|dayoff|church|rest|gym","theme","line","words",
-          "verse":{"ref","text","url"},"quote":{"text","by","origin","source","note"} (optional), "title" (optional, rarely)}
-   - Her week: Tue and Thu are days off (morning: you deserve rest, go treat yourself; night: gentle, nothing measured). Sunday is
-     sometimes off: morning = "church", a warm invitation to Mass (never guilt); night = "rest", closing the week. Other days are "work":
-     morning = embrace the new day and affirm her search for work and for love; night (~23:00-23:45; she may still be on the train home) = thank her for
-     today's work, comfort her feelings, soothing words for rest and sleep. Gym: exactly two workday mornings a week ("gym", default
-     Mon and Fri): move for mood, energy and strength, never weight, size or looks.
-   - line: ONE sentence, at most 100 characters, complete on its own: it is the whole notification. Never the same theme two slots running.
-   - words: 1-3 warm, practical sentences (max ~60 words), like a gentle therapist or a good friend. No preaching, no pressure.
-   - verse: copied EXACTLY from the NABRE on bible.usccb.org (open the chapter page; never from memory); a short verse or clause, "…" where
-     you cut. Never repeat a verse reference already in daily-grace.json or emailed-picks.json.
-   - quote: on about half the items. A real quote you can see attributed in a reliable source (book, interview, the author's own page, a
-     reputable quotes reference); popular social-media quotes are fine if the author is known. "by" = the person, or "<culture> proverb /
-     saying"; "origin" = their culture or where a common saying comes from; "source" = work or where it is shared; "note" = original words
-     or a translation. Weight: mostly quotes from well-known writers (e.g. Shakespeare, Austen, Alcott, Montgomery, Dickinson, Kartini), saints, and popular quotes with a known author. Common sayings/proverbs only about ONCE a week: usually a Sundanese one (she is Sundanese; origin "Sunda, West Java", meaning in "note"), now and then (about once a month, only if verified) one from Flores, her late father's home (name the people, e.g. Manggarai, Ngada, Sikka, Lio). No philosophy passages. Never misattribute:
-     if unsure, write "attributed" in source or skip it.
-   - Never mention rejection, visa, money, dating apps or anything private. Love = being loved and worthy of love, gently hopeful.
+G. DAILY GRACE (every run). First read docs/grace-guide.md in the repo and follow it exactly: it is the house style (what her
+   lock screen shows, the voices and how to rotate them, her week, accuracy, the item format) and it wins over anything older here.
+   Then keep data/daily-grace.json topped up so that at least 10 days after today (Europe/London) have BOTH a morning and a night
+   item: usually 7-10 new days (14-20 items), continuing from the last date.
+   - Every item needs "voice" and "push" {"title","body"}: the title is the message itself (no greeting, at most 32 characters),
+     the body the verse, quote or saying with its source, or one more warm sentence (at most 110).
+   - Verses exactly from the NABRE on bible.usccb.org; quotes exact and verified; sayings about once a week (usually Sundanese),
+     Flores about once a month and only if verified; never mention her father.
+   - Run python3 scripts/check_grace.py and fix every ERROR (and the warnings unless you have a reason).
    Never edit or reorder past items. Keep "_help" and "rhythm". Validate the JSON. Commit data/daily-grace.json on its own:
    "Daily grace YYYY-MM-DD: queued to YYYY-MM-DD".
 H. PHONE SYNC for the morning notification. With the Google Drive connector, find the newest file named push-subscription.json
@@ -135,7 +127,7 @@ H. PHONE SYNC for the morning notification. With the Google Drive connector, fin
    unsealed. Commit config/push-subscriptions.json on its own: "Push subscription sync YYYY-MM-DD". Nothing to do if Drive isn't available.
 
 REPORT (short, plain, for Ejak)
-- Daily grace: how many days (morning + night) added, queued up to which date, verse references and quote authors used. Phone sync: changed or not.
+- Daily grace: how many days (morning + night) added, queued up to which date, how many of each voice, verse references and quote authors used, and the last line of check_grace.py. Phone sync: changed or not.
 - How many items added, kept, dropped, and the top 3 with one-line reasons.
 - The split: how many good bets / reaches / long shots, and how many jobs vs PhDs. Which listed employers had a fitting open role.
 - How many PhDs got research (new / kept from last week), and any where no supervisor or paper could be confirmed.

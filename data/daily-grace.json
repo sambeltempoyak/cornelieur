@@ -1,9 +1,9 @@
 {
- "_help": "Daily 'little grace' for Cornelieur: TWO items per date (Europe/London), slot 'morning' (~08:00, sent as 'Good morning') and slot 'night' (~23:00, after her shift). 'line' is the whole notification text (<=100 chars). 'kind' follows her week (rhythm below). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json). Quotes: real, attributed (by + origin culture for sayings).",
+ "_help": "Daily 'little grace' for Cornelieur: TWO items per date (Europe/London), slot 'morning' (~08:00; on days off ~09:30-10:00) and slot 'night' (~23:00-23:45, after her shift). 'push' {title, body} is exactly what her lock screen shows: the title (<=32 chars, max 40) is the message itself, the body (<=110, max 150) the verse, quote or saying with its source, or one more warm sentence. 'voice' rotates (verse, writer, saint, saying, affirm, soothe, encourage, blessing, smile; never the same twice running). 'line', 'words', 'verse' and 'quote' make the card on Today. 'kind' follows her week (rhythm below); a morning with kind 'dayoff' is sent late. HOW TO WRITE THEM: docs/grace-guide.md. CHECK: python3 scripts/check_grace.py (0 errors). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json). Quotes: real, exact, attributed (by + origin culture for sayings).",
  "updated": "2026-12-06",
  "rhythm": {
   "tz": "Europe/London",
-  "morning": "08:00",
+  "morning": "08:00 (days off ~09:30-10:00, so it never wakes her)",
   "night": "23:00-23:45 (varies; she may still be on the train)",
   "daysOff": [
    "tue",
@@ -24,27 +24,39 @@
    "rest": "Sunday night or quiet nights: week-closing peace",
    "gym": "two workday mornings a week: move for mood and energy, never weight or looks"
   },
-  "quotes": "About half the items carry a quote. Mostly quotes from well-known writers (Shakespeare, Austen, Alcott, Montgomery, Dickinson, Kartini…), saints, and popular quotes whose author is known. Common sayings/proverbs only about once a week: usually Sundanese (she is Sundanese); now and then one from Flores (her late father's home), only when verified."
+  "quotes": "About half the items carry a quote. Mostly quotes from well-known writers (Shakespeare, Austen, Alcott, Montgomery, Dickinson, Kartini…), saints, and popular quotes whose author is known. Common sayings/proverbs only about once a week: usually Sundanese (she is Sundanese); now and then one from Flores (her late father's home), only when verified.",
+  "delivery": "no sound; a new grace replaces the last one, so unread ones never pile up",
+  "push": "The notification is the whole gift: push.title is a complete, kind sentence (no greeting); push.body the verse/quote/saying with its source, or one more sentence. Never on the lock screen: her job/PhD search, applications, visas, money, the gym, weight, romance, family. See docs/grace-guide.md."
  },
  "items": [
   {
    "date": "2026-12-06",
+   "slot": "morning",
+   "kind": "rest",
    "theme": "peace",
+   "voice": "soothe",
+   "push": {
+    "title": "Today can be slow on purpose.",
+    "body": "Nothing good in your life depends on you rushing."
+   },
    "line": "You're allowed to rest today; nothing good in your life depends on you rushing.",
    "words": "Sundays can be slow on purpose. Put the search down for a few hours. It will still be there tomorrow, and you'll meet it with clearer eyes.",
    "verse": {
     "ref": "Psalm 46:11",
     "text": "Be still and know that I am God!",
     "url": "https://bible.usccb.org/bible/psalms/46"
-   },
-   "slot": "morning",
-   "kind": "rest"
+   }
   },
   {
    "date": "2026-12-06",
    "slot": "night",
    "kind": "rest",
    "theme": "peace",
+   "voice": "verse",
+   "push": {
+    "title": "You can lie down in peace.",
+    "body": "“In peace I will lie down and fall asleep, for you alone, LORD, make me secure.” — Psalm 4:9"
+   },
    "line": "You made it through the week; let tonight be soft and slow.",
    "words": "Whatever this week held, it's done now. A warm shower, the phone down a little early, and let God hold what you can't.",
    "verse": {
@@ -58,6 +70,11 @@
    "slot": "morning",
    "kind": "gym",
    "theme": "perseverance",
+   "voice": "writer",
+   "push": {
+    "title": "Today has no mistakes in it yet.",
+    "body": "“Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?” — L. M. Montgomery"
+   },
    "line": "A new week, a fresh start, and a short gym session could lift your whole mood today.",
    "words": "Not to change anything about you, just to give your body and mind some fresh air. Twenty easy minutes counts. Then carry that steadiness into the week.",
    "verse": {
@@ -66,10 +83,10 @@
     "url": "https://bible.usccb.org/bible/philippians/4"
    },
    "quote": {
-    "text": "Tomorrow is always fresh, with no mistakes in it yet.",
+    "text": "Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?",
     "by": "L. M. Montgomery",
     "origin": "Canadian writer",
-    "source": "Anne of Green Gables (1908)"
+    "source": "Anne of Green Gables (1908), chapter 21 (Anne to Marilla)"
    }
   },
   {
@@ -77,6 +94,11 @@
    "slot": "night",
    "kind": "work",
    "theme": "appreciation",
+   "voice": "affirm",
+   "push": {
+    "title": "Quiet strength, all day long.",
+    "body": "Your feet are tired because you gave a lot today. Let the day be finished now."
+   },
    "line": "Thank you for showing up today; every shift you finish is quiet strength.",
    "words": "Your feet are tired because you gave a lot today. On the train or already home, let the day be finished. You did enough.",
    "verse": {
@@ -96,6 +118,11 @@
    "slot": "morning",
    "kind": "dayoff",
    "theme": "rest",
+   "voice": "verse",
+   "push": {
+    "title": "Even Jesus said: rest a while.",
+    "body": "“Come away by yourselves to a deserted place and rest a while.” — Mark 6:31"
+   },
    "line": "It's your day off: you deserve rest, and maybe a little treat too.",
    "words": "Sleep in if you can. Have the good coffee, the slow breakfast, the walk you like. Rest isn't something you have to earn first.",
    "verse": {
@@ -115,6 +142,11 @@
    "slot": "night",
    "kind": "dayoff",
    "theme": "rest",
+   "voice": "writer",
+   "push": {
+    "title": "“Rest is not idleness.”",
+    "body": "John Lubbock wrote that in 1894. A gentle day is never a wasted one. Sleep well."
+   },
    "line": "Resting today was not wasting today; sleep well.",
    "words": "If you rested, that was the whole point. If you did a little searching too, lovely; leave the rest for another day.",
    "verse": {
@@ -134,6 +166,11 @@
    "slot": "morning",
    "kind": "work",
    "theme": "worth",
+   "voice": "verse",
+   "push": {
+    "title": "Precious, just as you are.",
+    "body": "“Because you are precious in my eyes and honored, and I love you…” — Isaiah 43:4"
+   },
    "line": "Every application you send is an act of courage, not a test of your worth.",
    "words": "Midweek is a good moment to be gentle with yourself. Do one small thing for your search today, then let it go and enjoy your shift.",
    "verse": {
@@ -153,6 +190,11 @@
    "slot": "night",
    "kind": "work",
    "theme": "comfort",
+   "voice": "writer",
+   "push": {
+    "title": "Let sleep untangle today.",
+    "body": "“Sleep that knits up the ravell'd sleave of care” — Shakespeare, Macbeth"
+   },
    "line": "You carried a lot today; you're allowed to put it all down now.",
    "words": "Tell God the parts that felt heavy. Then let your shoulders drop, breathe out slowly, and let sleep do its quiet work.",
    "verse": {
@@ -173,6 +215,11 @@
    "slot": "morning",
    "kind": "dayoff",
    "theme": "joy",
+   "voice": "smile",
+   "push": {
+    "title": "Plans for today: nothing urgent.",
+    "body": "Maybe a pastry, a slow coffee, a new corner of London. It's your day. 🌸"
+   },
    "line": "Day off today: treat yourself kindly, maybe to something small and lovely.",
    "words": "A pastry, a long call with someone you love, a new corner of London. You've been working hard; let today give something back to you.",
    "verse": {
@@ -186,6 +233,11 @@
    "slot": "night",
    "kind": "dayoff",
    "theme": "rest",
+   "voice": "verse",
+   "push": {
+    "title": "Rest that restores the soul.",
+    "body": "“In green pastures he makes me lie down; … he restores my soul.” — Psalm 23:2-3"
+   },
    "line": "You're allowed to have days that are simply gentle.",
    "words": "No need to measure today. Being rested is part of being ready for what's coming.",
    "verse": {
@@ -199,6 +251,11 @@
    "slot": "morning",
    "kind": "gym",
    "theme": "strength",
+   "voice": "encourage",
+   "push": {
+    "title": "Small and steady is strong.",
+    "body": "No big day needed. One kind thing for your body and mind is plenty. 🌿"
+   },
    "line": "Your body carries you through long shifts; give it some strength back at the gym today.",
    "words": "Go for how it makes you feel: clearer, lighter, a little proud. Even a short session is a kind thing to do for yourself.",
    "verse": {
@@ -212,6 +269,11 @@
    "slot": "night",
    "kind": "work",
    "theme": "appreciation",
+   "voice": "saint",
+   "push": {
+    "title": "Patience, first with yourself.",
+    "body": "“Have patience with all things, but first of all with yourself.” — St Francis de Sales"
+   },
    "line": "Your hard work this week matters, even when no one says it out loud.",
    "words": "So let this say it: thank you. Rest now; tomorrow can wait until tomorrow.",
    "verse": {
@@ -231,6 +293,11 @@
    "slot": "morning",
    "kind": "work",
    "theme": "love",
+   "voice": "verse",
+   "push": {
+    "title": "Loved with gladness, today too.",
+    "body": "“The LORD, your God, is in your midst… Who will rejoice over you with gladness” — Zephaniah 3:17"
+   },
    "line": "Your heart is still open, and that's brave; the right people will find their way to it.",
    "words": "Love that's meant for you won't ask you to be anyone else. Today, just be you: warm, funny and kind, the way you already are.",
    "verse": {
@@ -250,6 +317,11 @@
    "slot": "night",
    "kind": "work",
    "theme": "comfort",
+   "voice": "saying",
+   "push": {
+    "title": "Warm and kind to every guest.",
+    "body": "Someah hadé ka sémah: a Sundanese saying, and what you gave all evening. Rest now."
+   },
    "line": "A busy Saturday is done; rest knowing you gave it your best.",
    "words": "Weekend shifts are long. Let the noise of the restaurant fade, and let the quiet in.",
    "verse": {
@@ -270,6 +342,11 @@
    "slot": "morning",
    "kind": "church",
    "theme": "faith",
+   "voice": "verse",
+   "push": {
+    "title": "Come as you are today.",
+    "body": "“I rejoiced when they said to me, ‘Let us go to the house of the LORD.’” — Psalm 122:1"
+   },
    "line": "Good Sunday morning; Mass might be the gentlest way to begin this day.",
    "words": "Go and sit in God's house for an hour. You don't need the right words; come as you are and let the Mass hold you.",
    "verse": {
@@ -289,6 +366,11 @@
    "slot": "night",
    "kind": "rest",
    "theme": "peace",
+   "voice": "saint",
+   "push": {
+    "title": "You are held, and so is today.",
+    "body": "“Our heart is restless until it rests in you.” — St Augustine, Confessions"
+   },
    "line": "The week ends here; let your heart rest in the One who holds it.",
    "words": "Whatever is still undecided can stay undecided tonight. You are held, and so is your future.",
    "verse": {
@@ -308,6 +390,11 @@
    "slot": "morning",
    "kind": "gym",
    "theme": "perseverance",
+   "voice": "encourage",
+   "push": {
+    "title": "A gentle start is still a start.",
+    "body": "No need to sprint into the week. One good thing, then the next."
+   },
    "line": "New week, new energy: a gym session today is a gift to your future self.",
    "words": "Your mind gets clearer when your body moves. Put on a good playlist, go, and come back ready for the week.",
    "verse": {
@@ -321,6 +408,11 @@
    "slot": "night",
    "kind": "work",
    "theme": "worth",
+   "voice": "affirm",
+   "push": {
+    "title": "Perfect was never the plan.",
+    "body": "Before sleep, think of one thing that went right today and let it be your last thought."
+   },
    "line": "You did today well enough, and well enough is truly enough.",
    "words": "Perfection is tiring. Tonight, notice one thing that went right, and let that be your last thought before sleep.",
    "verse": {
@@ -334,6 +426,11 @@
    "slot": "morning",
    "kind": "dayoff",
    "theme": "rest",
+   "voice": "verse",
+   "push": {
+    "title": "You don't have to earn rest.",
+    "body": "“Come to me, all you who labor and are burdened, and I will give you rest.” — Matthew 11:28"
+   },
    "line": "Your day off is here: slow down, breathe, and do something just for you.",
    "words": "Rest is how good things grow. Maybe a museum, maybe a nap, maybe both.",
    "verse": {
@@ -347,6 +444,11 @@
    "slot": "night",
    "kind": "dayoff",
    "theme": "hope",
+   "voice": "writer",
+   "push": {
+    "title": "Hope has feathers, and it stays.",
+    "body": "“Hope is the thing with feathers / That perches in the soul” — Emily Dickinson"
+   },
    "line": "Hope keeps singing quietly, even on days you can't hear it.",
    "words": "Whatever today was, you are still on your way. Sleep now; tomorrow brings new mercy.",
    "verse": {
@@ -366,6 +468,11 @@
    "slot": "morning",
    "kind": "work",
    "theme": "hope",
+   "voice": "saying",
+   "push": {
+    "title": "Drop by drop, stone gives way.",
+    "body": "Cikaracak ninggang batu, laun-laun jadi legok: a Sundanese saying. Small, steady efforts get there."
+   },
    "line": "Your story isn't stuck; you're in a middle chapter, and it's still being written.",
    "words": "Middle chapters are the hardest to read from the inside. They are also where the turn usually begins, often quietly.",
    "verse": {
@@ -386,6 +493,11 @@
    "slot": "night",
    "kind": "work",
    "theme": "comfort",
+   "voice": "verse",
+   "push": {
+    "title": "Tomorrow can wait till tomorrow.",
+    "body": "“Do not worry about tomorrow; tomorrow will take care of itself.” — Matthew 6:34"
+   },
    "line": "Hard days pass, and this one is already behind you.",
    "words": "Let today's worries go to bed before you do. Tomorrow only asks for tomorrow's strength.",
    "verse": {
@@ -394,10 +506,10 @@
     "url": "https://bible.usccb.org/bible/matthew/6"
    },
    "quote": {
-    "text": "I am not afraid of storms, for I am learning how to sail my ship.",
+    "text": "I'm not afraid of storms, for I'm learning how to sail my ship.",
     "by": "Louisa May Alcott",
     "origin": "American writer",
-    "source": "Little Women (1868)"
+    "source": "Little Women, part 2 (1869)"
    }
   },
   {
@@ -405,6 +517,11 @@
    "slot": "morning",
    "kind": "dayoff",
    "theme": "joy",
+   "voice": "writer",
+   "push": {
+    "title": "After darkness, light.",
+    "body": "“Habis gelap terbitlah terang” — R.A. Kartini. A free day is a little light too. 🌸"
+   },
    "line": "Day off again: go treat yourself, you've truly earned some joy.",
    "words": "Plan one small pleasure for today and actually do it. Joy is good for you, not a reward you have to wait for.",
    "verse": {
@@ -425,6 +542,11 @@
    "slot": "night",
    "kind": "dayoff",
    "theme": "peace",
+   "voice": "blessing",
+   "push": {
+    "title": "May calm find you tonight.",
+    "body": "Even with some things still unsorted, there is room to breathe out slowly."
+   },
    "line": "Peace can visit even before the answers do.",
    "words": "You don't have to wait for everything to be sorted to feel a little calm. Breathe out slowly three times, and let today be enough.",
    "verse": {

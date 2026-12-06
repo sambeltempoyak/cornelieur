@@ -1,4 +1,7 @@
 /* A little grace: one gentle line, a few warm words and a Bible verse (NABRE) for each day.
+   - Each item also has `push` {title, body, silent?}: exactly what the lock screen shows (the title is the bold first
+     line, the message itself), and `voice` (verse, writer, saint, saying, affirm, soothe, encourage, blessing, smile).
+     Old items without `push` still work: Today and the archive fall back on `line`.
    - data/daily-grace.json holds one item per date (Europe/London). The weekly scout writes it and keeps 10+ days queued.
    - Today shows today's item; Learn keeps a small archive of the days gone by.
    - The morning notification (sent by the daily GitHub robot, scripts/send_grace.py) uses the same item and the same
@@ -56,6 +59,9 @@ export function pastGraces(items, d = new Date()) {
   return items.filter(x => x.date < date || (x.date === date && (slotOf(x) === 'morning' || slot === 'night')))
     .sort((a, b) => a.date === b.date ? (slotOf(a) === 'night' ? -1 : 1) : (a.date < b.date ? 1 : -1));
 }
+// The notification's headline (push.title) leads; the longer line sits under it when they differ.
+const head = g => (g.push && g.push.title) || g.line;
+const subLine = g => head(g) !== g.line ? `<p class="grace-sub">${esc(g.line)}</p>` : '';
 const ICON = { morning: '☀️', night: '🌙' };
 const quoteHTML = q => q ? `<p class="grace-quote">“${esc(q.text)}”${q.note ? `<br><small class="muted">${esc(q.note)}</small>` : ''}<br><small class="muted">— ${esc(q.by)}${q.origin && q.origin !== q.by ? ` · ${esc(q.origin)}` : ''}${q.source ? ` · ${esc(q.source)}` : ''}</small></p>` : '';
 const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -74,7 +80,8 @@ export async function mountTodayGrace(box, want) {
   box.classList.toggle('grace-night', slot === 'night');
   box.innerHTML = `
     <div class="eyebrow">${slot === 'night' ? '🌙 A little grace for tonight' : '🌸 A little grace for today'}</div>
-    <p class="grace-line">${esc(g.line)}</p>
+    <p class="grace-line">${esc(head(g))}</p>
+    ${subLine(g)}
     <details class="grace-more"><summary>Read a little more</summary>
       <p>${esc(g.words || '')}</p>
       ${quoteHTML(g.quote)}
@@ -98,7 +105,8 @@ export async function mountGraceArchive(box) {
   box.innerHTML = `<details><summary><span class="eyebrow" style="margin:0">🌸 Little graces</span>
       <b>${days} gentle day${days > 1 ? 's' : ''} so far</b><small class="muted"> · tap to look back</small></summary>
     <div class="grace-list">${past.slice(0, 120).map(g => `
-      <details class="grace-item"><summary><small class="muted">${ICON[slotOf(g)]} ${fmt(g.date)}</small> ${esc(g.line)}</summary>
+      <details class="grace-item"><summary><small class="muted">${ICON[slotOf(g)]} ${fmt(g.date)}</small> ${esc(head(g))}</summary>
+        ${subLine(g)}
         <p>${esc(g.words || '')}</p>
         ${quoteHTML(g.quote)}
         <p class="grace-verse">“${esc(g.verse.text)}” <a href="${esc(g.verse.url)}" target="_blank" rel="noopener">${esc(g.verse.ref)}</a></p>
@@ -199,8 +207,8 @@ export async function mountPushSettings(box) {
     'needs-install': `On iPhone, notifications only work in the home-screen app. Add Cornelieur to your home screen (above), open it from the icon, and come back here.`,
     unsupported: `This browser can't show notifications. Try the home-screen app on your iPhone, or Chrome.`,
     blocked: `Notifications are blocked for Cornelieur. On iPhone: Settings → Notifications → Cornelieur → Allow Notifications.`,
-    off: `Twice a day, a short line of encouragement and a Bible verse: one when you wake up (about 8am) and one when you're home after your shift (about 11pm). The same ones you see on Today.`,
-    on: `On 🌸 A little grace arrives each morning (about 8am) and each night (about 11pm).`,
+    off: `Twice a day, a few gentle words: sometimes a Bible verse, sometimes a line from a writer or a saint, sometimes just something kind. One in the morning (about 8am, a bit later on your days off) and one when you're home after your shift (about 11pm). They come quietly, with nothing to do or answer.`,
+    on: `On 🌸 A little grace arrives quietly each morning (about 8am, later on your days off) and each night (about 11pm).`,
   }[st];
   box.innerHTML = `<p class="muted" style="margin-top:0">${msg}</p>
     ${st === 'off' ? `<button class="btn" id="pushOn">Turn on notifications</button>` : ''}

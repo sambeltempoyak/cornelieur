@@ -21,6 +21,27 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-06 · Graces that land: the notification is the message itself (v2.18)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak: review the grace notifications. They must comfort and affirm her, never stress her. She mostly reads only the few words on the lock screen, and a "Good morning" every day will teach her to skip them. Rotate the kinds (a Bible verse, reaffirming, motivating, soothing words…), since the first line decides whether it works. And anything else he'd missed.
+- **What changed:**
+  - **Notification:** the bold title is now the message itself (`push.title`, ≤32 characters), with no more "Good morning/Good night, Ocha". The body (`push.body`) is the verse, quote or saying with its source, or one more warm sentence. It replaces her line followed by a bare verse reference, which made the app's words look like Scripture.
+  - **Voices:** each item has a `voice` (verse, writer, saint, saying, affirm, soothe, encourage, blessing, smile) that rotates. The job search, visas, money, the gym, weight and romance never go on the lock screen.
+  - **Today:** the card leads with the same headline as the notification.
+  - **Times and delivery:** day-off mornings (Tue/Thu) now go out about 09:30–10:00 instead of 08:00. Graces arrive without a sound, and a new one replaces the last instead of piling up (Android and desktop for sure; on iPhone the service worker closes old ones as a best effort).
+  - **Bug fixes:** a night run that fires after midnight now sends that night's item (it used to send tomorrow's, which then came again the next night). A night grace expires after 3 h, so it never turns up in the morning.
+  - **Writing rules:** new house style `docs/grace-guide.md`; the scout's step G now just points to it. New checker `scripts/check_grace.py`, logged by the grace job.
+  - **Queue:** 6–17 Dec re-queued with push text. Two misquotes fixed: Montgomery's "tomorrow is a new day with no mistakes in it yet", Alcott's "I'm not afraid of storms".
+  - Settings text updated. Version v2.18.
+- **Files:** `scripts/send_grace.py`, `scripts/check_grace.py` (new), `.github/workflows/Update radar and publish.yml`, `sw.js`, `js/grace.js`, `css/style.css`, `js/app.js`, `data/daily-grace.json`, `docs/grace-guide.md` (new), `docs/weekly-scout-prompt.md`, `README.md` (6d), `CLAUDE.md`
+- **Revert to:** c839ce0
+- **If it breaks:**
+  - **A grace doesn't arrive:** read the `grace` job log. "Day off, the late-morning run sends" and "not a day off; the 08:00 run sent it" are normal, as are "Waiting Ns" and "the other cron sends".
+  - **It comes with a sound:** her iPhone ignored `silent`; nothing to fix. To bring the sound back on purpose, set `DEFAULT_SILENT = False` in `send_grace.py`.
+  - **Titles look like "For your morning":** an item has no `push`, so the robot made the title from `line`.
+  - **To undo everything:** `git revert` this commit. The data keeps working with the old code, because the extra fields are simply ignored.
+- **Needs Ejak:** the scout task lives in his other account. Before Thursday 10 Dec, replace its step G and the REPORT's "Daily grace" line with the ones in `docs/weekly-scout-prompt.md`. Otherwise new items come without `push` and fall back to titles made from `line`.
+
 ### 2026-12-06 · Graces: fewer common sayings, more writers
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak: not too many common sayings (about once a week); add popular quotes from well-known writers such as Shakespeare.
