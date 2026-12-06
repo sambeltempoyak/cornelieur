@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -180,7 +180,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-manchester-nanomip-brca2": {
    "institutions": [
@@ -194,7 +194,7 @@
      "name": "Jonathan Richard Lloyd",
      "openalex": "https://openalex.org/A5028241795",
      "orcid": "https://orcid.org/0000-0002-0719-0498",
-     "score": 19.1,
+     "score": 19.3,
      "n": 8,
      "papers": [
       {
@@ -252,8 +252,8 @@
      "name": "Sarah J. Haigh",
      "openalex": "https://openalex.org/A5080752278",
      "orcid": "https://orcid.org/0000-0001-5509-6706",
-     "score": 16.2,
-     "n": 9,
+     "score": 15.7,
+     "n": 8,
      "papers": [
       {
        "title": "Hydrogenase Mediated Biosynthesis of Catalytically Active Cu Nanoparticles",
@@ -281,7 +281,7 @@
      "name": "Sergei P. Fedotov",
      "openalex": "https://openalex.org/A5002550790",
      "orcid": "https://orcid.org/0000-0003-2722-4330",
-     "score": 14.4,
+     "score": 14.5,
      "n": 5,
      "papers": [
       {
@@ -310,7 +310,7 @@
      "name": "Matthew I. Gibson",
      "openalex": "https://openalex.org/A5072841592",
      "orcid": "https://orcid.org/0000-0002-8297-1278",
-     "score": 11.8,
+     "score": 11.7,
      "n": 4,
      "papers": [
       {
@@ -338,11 +338,11 @@
    ],
    "reading": [
     {
-     "title": "Nanoparticles in pregnancy: the next frontier in reproductive therapeutics",
-     "authors": "Natasha Pritchard et al.",
-     "year": 2020,
-     "link": "https://doi.org/10.1093/humupd/dmaa049",
-     "venue": "Human Reproduction Update",
+     "title": "Nanoparticles in thermotropic and lyotropic liquid crystals",
+     "authors": "Chung‐Hao Chen et al.",
+     "year": 2025,
+     "link": "https://doi.org/10.3389/frsfm.2024.1518796",
+     "venue": "Frontiers in Soft Matter",
      "level": "start",
      "why": "Open-access review written at this university: shows how people here think about the field."
     },
@@ -357,7 +357,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -521,7 +521,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -594,8 +594,8 @@
      "name": "Pierre‐Louis Toutain",
      "openalex": "https://openalex.org/A5101620231",
      "orcid": "https://orcid.org/0000-0002-8846-8892",
-     "score": 6.0,
-     "n": 4,
+     "score": 6.5,
+     "n": 5,
      "papers": [
       {
        "title": "Meta-Analysis and Physiologically-Based Modeling of the Pharmacokinetics and Pharmacodynamics of Dexamethasone in Horses",
@@ -699,7 +699,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-bham-oral-biologics-microdevice": {
    "institutions": [
@@ -773,35 +773,6 @@
      "institution": "University of Birmingham"
     },
     {
-     "name": "Zoe Pikramenou",
-     "openalex": "https://openalex.org/A5008150142",
-     "orcid": "https://orcid.org/0000-0002-6001-1380",
-     "score": 7.3,
-     "n": 3,
-     "papers": [
-      {
-       "title": "Non-porous silica nanoparticles as a cavitation sensitive vehicle for antibiotic delivery",
-       "year": 2025,
-       "venue": "Ultrasonics Sonochemistry",
-       "link": "https://doi.org/10.1016/j.ultsonch.2025.107316"
-      },
-      {
-       "title": "Antibiotic entrapment in antibacterial micelles as a novel strategy for the delivery of challenging antibiotics from silica nanoparticles",
-       "year": 2023,
-       "venue": "Microporous and Mesoporous Materials",
-       "link": "https://doi.org/10.1016/j.micromeso.2023.112841"
-      },
-      {
-       "title": "Ultrasound activated silica particles for efficient eradication of dental biofilms",
-       "year": 2025,
-       "venue": "Nanoscale",
-       "link": "https://doi.org/10.1039/d5nr01091h"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Birmingham"
-    },
-    {
      "name": "Rachel K. O’Reilly",
      "openalex": "https://openalex.org/A5050816150",
      "orcid": "https://orcid.org/0000-0002-1043-7172",
@@ -819,6 +790,29 @@
        "year": 2021,
        "venue": "ACS Polymers Au",
        "link": "https://doi.org/10.1021/acspolymersau.1c00010"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Birmingham"
+    },
+    {
+     "name": "Zoe Pikramenou",
+     "openalex": "https://openalex.org/A5008150142",
+     "orcid": "https://orcid.org/0000-0002-6001-1380",
+     "score": 5.8,
+     "n": 2,
+     "papers": [
+      {
+       "title": "Non-porous silica nanoparticles as a cavitation sensitive vehicle for antibiotic delivery",
+       "year": 2025,
+       "venue": "Ultrasonics Sonochemistry",
+       "link": "https://doi.org/10.1016/j.ultsonch.2025.107316"
+      },
+      {
+       "title": "Antibiotic entrapment in antibacterial micelles as a novel strategy for the delivery of challenging antibiotics from silica nanoparticles",
+       "year": 2023,
+       "venue": "Microporous and Mesoporous Materials",
+       "link": "https://doi.org/10.1016/j.micromeso.2023.112841"
       }
      ],
      "senior_hint": true,
@@ -875,7 +869,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-manchester-ipp-2027": {
    "institutions": [
@@ -893,6 +887,12 @@
      "n": 9,
      "papers": [
       {
+       "title": "Current Smoking and Pharmacological Treatment Responses in Chronic Obstructive Pulmonary Disease: Not Clear-Cut",
+       "year": 2025,
+       "venue": "American Journal of Respiratory and Critical Care Medicine",
+       "link": "https://doi.org/10.1164/rccm.202504-0891le"
+      },
+      {
        "title": "Pharmacological management of COPD",
        "year": 2025,
        "venue": "La Presse Médicale",
@@ -903,12 +903,6 @@
        "year": 2025,
        "venue": "Drugs",
        "link": "https://doi.org/10.1007/s40265-025-02188-8"
-      },
-      {
-       "title": "Call to Action: How Can We Promote the Development of New Pharmacologic Treatments in Chronic Obstructive Pulmonary Disease?",
-       "year": 2024,
-       "venue": "American Journal of Respiratory and Critical Care Medicine",
-       "link": "https://doi.org/10.1164/rccm.202311-2180pp"
       }
      ],
      "senior_hint": true,
@@ -918,7 +912,7 @@
      "name": "Michael Hughes",
      "openalex": "https://openalex.org/A5010681869",
      "orcid": "https://orcid.org/0000-0003-3361-4909",
-     "score": 4.6,
+     "score": 4.5,
      "n": 4,
      "papers": [
       {
@@ -1052,7 +1046,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-portsmouth-islet-signalling": {
    "institutions": [
@@ -1125,7 +1119,7 @@
      "name": "Gerald Blunden",
      "openalex": "https://openalex.org/A5020628573",
      "orcid": "https://orcid.org/0000-0002-8987-6353",
-     "score": 5.1,
+     "score": 5.0,
      "n": 4,
      "papers": [
       {
@@ -1230,7 +1224,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-cambridge-bbsrc-dtp-2027": {
    "institutions": [
@@ -1244,7 +1238,7 @@
      "name": "David Fairen‐Jiménez",
      "openalex": "https://openalex.org/A5081651773",
      "orcid": "https://orcid.org/0000-0002-5013-1194",
-     "score": 22.0,
+     "score": 22.1,
      "n": 10,
      "papers": [
       {
@@ -1331,7 +1325,7 @@
      "name": "Xu Chen",
      "openalex": "https://openalex.org/A5021357278",
      "orcid": "https://orcid.org/0000-0001-7793-036X",
-     "score": 9.2,
+     "score": 9.3,
      "n": 5,
      "papers": [
       {
@@ -1407,7 +1401,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-nottingham-bbsrc-dtp-2027": {
    "institutions": [
@@ -1456,7 +1450,7 @@
      "name": "Mahdi Bodaghi",
      "openalex": "https://openalex.org/A5043306953",
      "orcid": "https://orcid.org/0000-0002-0707-944X",
-     "score": 14.8,
+     "score": 14.7,
      "n": 8,
      "papers": [
       {
@@ -1590,7 +1584,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-ucl-amr-cdt-2027": {
    "institutions": [
@@ -1605,7 +1599,7 @@
      "name": "Magnus Unemo",
      "openalex": "https://openalex.org/A5069892567",
      "orcid": "https://orcid.org/0000-0003-1710-2081",
-     "score": 19.8,
+     "score": 19.2,
      "n": 17,
      "papers": [
       {
@@ -1768,7 +1762,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1846,6 +1840,12 @@
      "n": 20,
      "papers": [
       {
+       "title": "A research agenda advancing climate change and antimicrobial resistance as interconnected issues",
+       "year": 2025,
+       "venue": "Nature Climate Change",
+       "link": "https://doi.org/10.1038/s41558-025-02507-7"
+      },
+      {
        "title": "Assessing antimicrobial resistance connectivity across One Health sectors",
        "year": 2025,
        "venue": "Nature Water",
@@ -1856,12 +1856,6 @@
        "year": 2024,
        "venue": "Water Research",
        "link": "https://doi.org/10.1016/j.watres.2024.122929"
-      },
-      {
-       "title": "A critical meta-analysis of predicted no effect concentrations for antimicrobial resistance selection in the environment",
-       "year": 2024,
-       "venue": "Water Research",
-       "link": "https://doi.org/10.1016/j.watres.2024.122310"
       }
      ],
      "senior_hint": true,
@@ -1881,27 +1875,27 @@
        "link": "https://doi.org/10.1016/j.watres.2024.122929"
       },
       {
+       "title": "Selective colonization of microplastics, wood and glass by antimicrobial-resistant and pathogenic bacteria",
+       "year": 2024,
+       "venue": "Microbiology",
+       "link": "https://doi.org/10.1099/mic.0.001506"
+      },
+      {
        "title": "A critical meta-analysis of predicted no effect concentrations for antimicrobial resistance selection in the environment",
        "year": 2024,
        "venue": "Water Research",
        "link": "https://doi.org/10.1016/j.watres.2024.122310"
-      },
-      {
-       "title": "A review of wastewater-based epidemiology for antimicrobial resistance surveillance",
-       "year": 2024,
-       "venue": "Journal of Environmental Exposure Assessment",
-       "link": "https://doi.org/10.20517/jeea.2023.29"
       }
      ],
      "senior_hint": true,
      "institution": "University of Exeter"
     },
     {
-     "name": "Martin Llewelyn",
+     "name": "Martin John Llewelyn",
      "openalex": "https://openalex.org/A5055273526",
      "orcid": "https://orcid.org/0000-0002-6811-1124",
-     "score": 15.8,
-     "n": 19,
+     "score": 14.4,
+     "n": 18,
      "papers": [
       {
        "title": "Adaptation of the WHO AWaRe (Access, Watch, Reserve) antibiotic classification to support national antimicrobial stewardship priorities in the UK: findings from a modified Delphi approach to achieve expert consensus",
@@ -1947,7 +1941,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -1961,8 +1955,8 @@
      "name": "Kofi Asare‐Addo",
      "openalex": "https://openalex.org/A5065872485",
      "orcid": "https://orcid.org/0000-0001-6824-5336",
-     "score": 66.5,
-     "n": 37,
+     "score": 64.9,
+     "n": 36,
      "papers": [
       {
        "title": "Chitosan nanoparticles for nasal drug delivery",
@@ -1990,8 +1984,8 @@
      "name": "Barbara R. Conway",
      "openalex": "https://openalex.org/A5069035256",
      "orcid": "https://orcid.org/0000-0001-5570-3318",
-     "score": 51.8,
-     "n": 28,
+     "score": 50.8,
+     "n": 27,
      "papers": [
       {
        "title": "Drug delivery and formulation development of hesperidin: a systematic review",
@@ -2048,8 +2042,8 @@
      "name": "Adeola O. Adebisi",
      "openalex": "https://openalex.org/A5077234561",
      "orcid": "https://orcid.org/0000-0003-1658-148X",
-     "score": 23.0,
-     "n": 8,
+     "score": 22.0,
+     "n": 7,
      "papers": [
       {
        "title": "Electrospun core-sheath nanofibers for transdermal drug delivery with combined UV imaging analysis",
@@ -2124,7 +2118,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2230,7 +2224,7 @@
      "name": "Dov  Joseph Stekel",
      "openalex": "https://openalex.org/A5069506221",
      "orcid": "https://orcid.org/0000-0002-2492-8079",
-     "score": 8.4,
+     "score": 8.3,
      "n": 8,
      "papers": [
       {
@@ -2306,7 +2300,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2378,7 +2372,7 @@
      "name": "Janet J. Maguire",
      "openalex": "https://openalex.org/A5019791662",
      "orcid": "https://orcid.org/0000-0002-9254-7040",
-     "score": 4.4,
+     "score": 4.3,
      "n": 4,
      "papers": [
       {
@@ -2458,11 +2452,11 @@
    ],
    "reading": [
     {
-     "title": "Pharmacological targeting of endoplasmic reticulum stress in disease",
-     "authors": "Stefan John Marciniak et al.",
-     "year": 2021,
-     "link": "https://doi.org/10.1038/s41573-021-00320-3",
-     "venue": "Nature Reviews Drug Discovery",
+     "title": "Indole-containing pharmaceuticals: targets, pharmacological activities, and SAR studies",
+     "authors": "Wei Zeng et al.",
+     "year": 2024,
+     "link": "https://doi.org/10.1039/d3md00677h",
+     "venue": "RSC Medicinal Chemistry",
      "level": "start",
      "why": "Open-access review written at this university: shows how people here think about the field."
     },
@@ -2477,7 +2471,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   }
  },
  "universities": {
