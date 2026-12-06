@@ -1,4 +1,15 @@
 {
  "_help": "Phones that get the morning grace notification. Each 'sealed' blob is a push subscription encrypted in the app to the robot's public key (js/grace.js); only the robot (GitHub secret VAPID_PRIVATE_KEY) can open it, so it is safe in this public repo. Copy new ones from Drive '99 System/push-subscription.json' (or from a 'CORNELIEUR-PUSH ...' code Ocha sends): replace the entry for the same device. Never paste an unsealed subscription here.",
- "subs": []
+ "subs": [
+  {
+   "added": "2026-12-06",
+   "device": "iPhone",
+   "sealed": {
+    "v": 1,
+    "epk": "BEvEGIpenXc3XWLVLkS3RvNucjj64Fply2qW5NGdItxXB4xOvbrvJNsiNeOLZjXmKr-UheQ0eleqdYArB-lTzrw",
+    "iv": "q49pTZQdC2JqbtT5",
+    "ct": "7ALHPHtTWkWdP__YDfZqcx3jVY3t7PzGXibIkqHYpLn5-B6K5_SQhN-xpEfaqT6XOW-Mp8Lb_fDolK1Xf69VMid3VVOpX_9CiGi4OF8iFf6TQtf2eC8JBQbzrP9LGGoNkjg4SIrqr79-0rCKBxMn6Pxu1T5aROaJiDeNYKlrteGS24a9kOjsQJUMNmdmGXM3OXsWfmFdulEgbtmbufFFvySn4JFakj-WddXMk7QDXALozn6I6n838J_aIujrCIjFjMbpvs75oXFjJN6xCUXHFxIRq8StOt_4Ecp_i_jWZPBEkghAjLlgnsvozRJRaS99Pw3IFoCh0emgcKCBCuCdeJpNHJ0t0NTS4cDY3bfUuVarpPvQj9X2e-zA3J4NgSx5RGhuudzHMtsnkI5fa8czA7f-EMfcbSAeaINlZ_R89hxsLBLmPqh071i2Mpj_fUzwenWPtdJKRjAEF1Jg6wSQLST1gK_esb2qNRi8Yyz-oK1L"
+   }
+  }
+ ]
 }

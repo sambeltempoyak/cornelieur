@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-06 · Ocha's iPhone added to the morning grace
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak passed on the sealed "Copy code for Ejak" code from Ocha's iPhone.
+- **What changed:** her sealed subscription added to `config/push-subscriptions.json` (checked: it opens with the robot's key; Apple push). No app change.
+- **Files:** `config/push-subscriptions.json`
+- **Revert to:** 250a817
+- **If it breaks:** nothing in the app can break; if pushes fail, the `grace` job log says why (410 = she turned it off).
+- **Needs Ejak:** the `VAPID_PRIVATE_KEY` secret, if not added yet.
+
 ### 2026-12-06 · A little grace each morning: Today card, Learn archive, phone notification (v2.16)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak wanted a daily line of encouragement for Ocha (like his own daily verse in Pawon, but Catholic Bible verses and uplifting words, no philosophy): shown on Today, archived in a small Learn card, refreshed weekly by the scout, and sent to her phone each morning. Not work nudges.
