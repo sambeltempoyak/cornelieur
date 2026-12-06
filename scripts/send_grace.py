@@ -1,12 +1,14 @@
-"""Send today's "little grace" as a morning notification to every phone in config/push-subscriptions.json.
+"""Send the "little grace" (morning or night) as a notification to every phone in config/push-subscriptions.json.
 
-Runs from the workflow's morning job. Needs the GitHub secret VAPID_PRIVATE_KEY (base64url, 32 bytes): the private half of
+Runs from the workflow's "grace" job. Four crons call it: two per slot, one for winter (GMT) and one for summer (BST),
+so it always lands near 08:00 and 23:00 London time; the script sends only when the cron that fired matches the season
+(see CRONS). A manual run ("Run workflow", grace = morning/night) always sends. Needs the GitHub secret VAPID_PRIVATE_KEY (base64url, 32 bytes): the private half of
 the key whose public half is VAPID_PUBLIC in js/grace.js. That one key does two jobs:
   1. it opens the sealed subscriptions (the app seals each one with ECDH P-256 -> SHA-256 -> AES-GCM; see seal() in js/grace.js);
   2. it signs the push (VAPID), which Apple and Google require.
 Without the secret, or with no subscriptions yet, it says so and exits quietly (never fails the run).
 
-Test without sending:  python3 scripts/send_grace.py --dry-run [--date YYYY-MM-DD]
+Test without sending:  python3 scripts/send_grace.py --dry-run [--slot morning|night] [--date YYYY-MM-DD]
 """
 import base64, datetime, hashlib, json, os, sys
 from zoneinfo import ZoneInfo
@@ -16,6 +18,10 @@ GRACE = os.path.join(ROOT, 'data', 'daily-grace.json')
 SUBS = os.path.join(ROOT, 'config', 'push-subscriptions.json')
 APP = 'https://sambeltempoyak.github.io/cornelieur/'
 DAY = 86400
+# cron string -> (slot, season). Keep in step with the 'schedule' list in the workflow.
+CRONS = {'52 7 * * *': ('morning', 'winter'), '52 6 * * *': ('morning', 'summer'),
+         '57 22 * * *': ('night', 'winter'), '57 21 * * *': ('night', 'summer')}
+TITLES = {'morning': 'Good morning, Ocha 🌸', 'night': 'Good night, Ocha 🌙'}
 
 
 def unb64u(s):
@@ -26,9 +32,13 @@ def london_today():
     return datetime.datetime.now(ZoneInfo('Europe/London')).date().isoformat()
 
 
-def pick_for(items, date):
-    """Same rule as pickFor() in js/grace.js: today's item, else rotate through earlier days."""
-    items = sorted([x for x in items if x.get('date') and x.get('line')], key=lambda x: x['date'])
+def slot_of(x):
+    return 'night' if x.get('slot') == 'night' else 'morning'
+
+
+def pick_for(items, date, slot='morning'):
+    """Same rule as pickFor() in js/grace.js: this date's item for the slot, else rotate through earlier ones of that slot."""
+    items = sorted([x for x in items if x.get('date') and x.get('line') and slot_of(x) == slot], key=lambda x: x['date'])
     for x in items:
         if x['date'] == date:
             return x
@@ -37,6 +47,11 @@ def pick_for(items, date):
         return None
     n = int(datetime.datetime.fromisoformat(date).replace(tzinfo=datetime.timezone.utc).timestamp()) // DAY
     return past[n % len(past)]
+
+
+def season_now():
+    off = datetime.datetime.now(ZoneInfo('Europe/London')).utcoffset()
+    return 'summer' if off and off.total_seconds() else 'winter'
 
 
 def private_key(raw_b64u):
@@ -52,21 +67,32 @@ def open_sealed(sealed, priv):
     return json.loads(AESGCM(key).decrypt(unb64u(sealed['iv']), unb64u(sealed['ct']), None))
 
 
-def message(g):
+def message(g, slot):
     ref = g['verse']['ref']
-    return {'title': 'Good morning, Ocha 🌸', 'body': f"{g['line']}\n— {ref}", 'url': APP + '#/home', 'tag': 'grace-' + g['date']}
+    return {'title': g.get('title') or TITLES[slot], 'body': f"{g['line']}\n— {ref}", 'url': APP + '#/home',
+            'tag': f"grace-{g['date']}-{slot}"}
 
 
 def main():
     args = sys.argv[1:]
     dry = '--dry-run' in args
     date = args[args.index('--date') + 1] if '--date' in args else london_today()
+    cron = os.environ.get('GRACE_CRON', '').strip()
+    slot = args[args.index('--slot') + 1] if '--slot' in args else os.environ.get('GRACE_SLOT', '').strip()
+    if cron:
+        if cron not in CRONS:
+            print(f'Cron "{cron}" is not a grace cron; nothing to do.'); return
+        slot, season = CRONS[cron]
+        if season != season_now():
+            print(f'{slot}: this is the {season}-time cron and London is on {season_now()} time; the other cron sends.'); return
+    if slot not in ('morning', 'night'):
+        slot = 'night' if datetime.datetime.now(ZoneInfo('Europe/London')).hour >= 17 else 'morning'
     items = json.load(open(GRACE, encoding='utf-8')).get('items', [])
-    g = pick_for(items, date)
+    g = pick_for(items, date, slot)
     if not g:
         print('No grace items at all; nothing to send.'); return
-    msg = message(g)
-    print(f"{date}: {g['date']} · {g['verse']['ref']} · {g['line']}")
+    msg = message(g, slot)
+    print(f"{date} {slot}: {g['date']} · {g['verse']['ref']} · {g['line']}")
     if g['date'] != date:
         print('  (no item dated today: rotated an earlier one. The weekly scout should refill data/daily-grace.json.)')
     subs = []

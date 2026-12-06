@@ -801,3 +801,7 @@ html[data-theme=dark] .grace-archive > details > summary{color:#E6EFEC}
 html[data-theme=dark] .grace-item summary{color:#DCE6E3}
 .grace details,.grace-archive details{border:0;background:none;padding:0;border-radius:0}
 .grace-item{border-top:1px solid var(--line)!important;padding:8px 0!important}
+/* v2.17: night grace */
+.grace.grace-night{background:linear-gradient(135deg,#E9EEF6 0%,#EEEAF2 55%,#F4F1EA 100%);border-color:#D9DDEA}
+.grace-swap{display:block;margin-top:8px}
+html[data-theme=dark] .grace.grace-night{background:linear-gradient(135deg,#232A38,#2A2733)}

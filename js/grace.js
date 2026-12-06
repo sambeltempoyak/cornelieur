@@ -30,36 +30,59 @@ export async function loadGrace() {
   return mem;
 }
 
-// Today's item. If the scout missed a week, rotate through earlier days so it never shows the same one two days running.
+// Each date has a 'morning' and a 'night' item (items without a slot count as morning).
+// If the scout missed a week, rotate through earlier items of the same slot so the same one never shows two days running.
 // Same rule as pick_for() in scripts/send_grace.py: keep them in step.
-export function pickFor(items, date) {
-  const exact = items.find(x => x.date === date);
+export const slotOf = x => x.slot === 'night' ? 'night' : 'morning';
+export function pickFor(items, date, slot = 'morning') {
+  const mine = items.filter(x => slotOf(x) === slot);
+  const exact = mine.find(x => x.date === date);
   if (exact) return exact;
-  const past = items.filter(x => x.date < date);
-  const pool = past.length ? past : items;
+  const past = mine.filter(x => x.date < date);
+  const pool = past.length ? past : mine;
   if (!pool.length) return null;
   const n = Math.floor(Date.parse(date + 'T00:00:00Z') / DAY);
   return pool[((n % pool.length) + pool.length) % pool.length];
 }
-export const pastGraces = (items, date) => items.filter(x => x.date <= date).reverse();
+// Which grace fits right now (London time): night from 17:00; before 05:00 it is still last night.
+export function nowSlot(d = new Date()) {
+  const h = +d.toLocaleString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', hour12: false }) % 24;
+  if (h < 5) return { date: londonDate(new Date(d.getTime() - 6 * 3600e3)), slot: 'night' };
+  return { date: londonDate(d), slot: h >= 17 ? 'night' : 'morning' };
+}
+// Everything already "delivered": earlier dates, and today's morning (plus tonight's once it is evening).
+export function pastGraces(items, d = new Date()) {
+  const { date, slot } = nowSlot(d);
+  return items.filter(x => x.date < date || (x.date === date && (slotOf(x) === 'morning' || slot === 'night')))
+    .sort((a, b) => a.date === b.date ? (slotOf(a) === 'night' ? -1 : 1) : (a.date < b.date ? 1 : -1));
+}
+const ICON = { morning: '☀️', night: '🌙' };
+const quoteHTML = q => q ? `<p class="grace-quote">“${esc(q.text)}”${q.note ? `<br><small class="muted">${esc(q.note)}</small>` : ''}<br><small class="muted">— ${esc(q.by)}${q.origin && q.origin !== q.by ? ` · ${esc(q.origin)}` : ''}${q.source ? ` · ${esc(q.source)}` : ''}</small></p>` : '';
 const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 
 /* ---------- Today ---------- */
-export async function mountTodayGrace(box) {
+export async function mountTodayGrace(box, want) {
   if (!box) return;
   const items = await loadGrace();
-  const g = pickFor(items, londonDate());
+  const now = nowSlot();
+  const slot = want || now.slot;
+  const g = pickFor(items, now.date, slot);
   if (!g) { box.hidden = true; return; }
+  const other = slot === 'night' ? 'morning' : 'night';
+  const otherReady = other === 'morning' || now.slot === 'night';   // tonight's stays a surprise until the evening
   box.hidden = false;
+  box.classList.toggle('grace-night', slot === 'night');
   box.innerHTML = `
-    <div class="eyebrow">🌸 A little grace for today</div>
+    <div class="eyebrow">${slot === 'night' ? '🌙 A little grace for tonight' : '🌸 A little grace for today'}</div>
     <p class="grace-line">${esc(g.line)}</p>
     <details class="grace-more"><summary>Read a little more</summary>
       <p>${esc(g.words || '')}</p>
-      ${g.quote ? `<p class="grace-quote">“${esc(g.quote.text)}”<br><small class="muted">${esc(g.quote.by)}</small></p>` : ''}
+      ${quoteHTML(g.quote)}
     </details>
     <p class="grace-verse">“${esc(g.verse.text)}”<br><a href="${esc(g.verse.url)}" target="_blank" rel="noopener">${esc(g.verse.ref)}</a></p>
+    ${otherReady && pickFor(items, now.date, other) ? `<button type="button" class="linkbtn grace-swap">${ICON[other]} ${other === 'night' ? "Tonight's" : "This morning's"}</button>` : ''}
     <div class="grace-bell" id="graceBell"></div>`;
+  const sw = box.querySelector('.grace-swap'); if (sw) sw.onclick = () => mountTodayGrace(box, other);
   bellLink(box.querySelector('#graceBell'));
   resyncPush();
 }
@@ -68,15 +91,16 @@ export async function mountTodayGrace(box) {
 export async function mountGraceArchive(box) {
   if (!box) return;
   const items = await loadGrace();
-  const past = pastGraces(items, londonDate());
+  const past = pastGraces(items);
   if (!past.length) { box.hidden = true; return; }
+  const days = new Set(past.map(x => x.date)).size;
   box.hidden = false;
   box.innerHTML = `<details><summary><span class="eyebrow" style="margin:0">🌸 Little graces</span>
-      <b>${past.length} gentle day${past.length > 1 ? 's' : ''} so far</b><small class="muted"> · tap to look back</small></summary>
-    <div class="grace-list">${past.slice(0, 60).map(g => `
-      <details class="grace-item"><summary><small class="muted">${fmt(g.date)}</small> ${esc(g.line)}</summary>
+      <b>${days} gentle day${days > 1 ? 's' : ''} so far</b><small class="muted"> · tap to look back</small></summary>
+    <div class="grace-list">${past.slice(0, 120).map(g => `
+      <details class="grace-item"><summary><small class="muted">${ICON[slotOf(g)]} ${fmt(g.date)}</small> ${esc(g.line)}</summary>
         <p>${esc(g.words || '')}</p>
-        ${g.quote ? `<p class="grace-quote">“${esc(g.quote.text)}” <small class="muted">${esc(g.quote.by)}</small></p>` : ''}
+        ${quoteHTML(g.quote)}
         <p class="grace-verse">“${esc(g.verse.text)}” <a href="${esc(g.verse.url)}" target="_blank" rel="noopener">${esc(g.verse.ref)}</a></p>
       </details>`).join('')}</div>
     <p class="grace-credit">Scripture texts are taken from the New American Bible, revised edition © 2010, 1991, 1986, 1970 Confraternity of Christian Doctrine, Washington, D.C. All rights reserved.</p>
@@ -146,7 +170,7 @@ export async function turnOn() {
   let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(VAPID_PUBLIC) });
   const saved = await saveSealed(sub);
-  toast(saved ? 'Lovely 🌸 A little grace will arrive each morning, starting within a few days.' : 'Turned on 🌸 One more step: tap “Copy code for Ejak” in Settings and send it to him.');
+  toast(saved ? 'Lovely 🌸 A little grace will arrive each morning and night.' : 'Turned on 🌸 One more step: tap “Copy code for Ejak” in Settings and send it to him.');
   return 'on';
 }
 
@@ -154,7 +178,7 @@ export async function turnOff() {
   try { const reg = await swReady(); const sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (_) {}
   localStorage.removeItem(SEALED_KEY); localStorage.removeItem(EP_KEY);
   if (connected()) { try { await putJSONFile(SUB_FILE, { off: new Date().toISOString().slice(0, 10) }); } catch (_) {} }
-  toast('Morning notifications are off. The little grace is still on Today.');
+  toast('Notifications are off. The little grace is still on Today.');
 }
 
 // A quiet link under today's grace, only while notifications could be turned on.
@@ -162,7 +186,7 @@ async function bellLink(box) {
   if (!box) return;
   const st = await pushState();
   if (st !== 'off') { box.innerHTML = ''; return; }
-  box.innerHTML = `<button type="button" class="linkbtn">🔔 Get this on your phone each morning</button>`;
+  box.innerHTML = `<button type="button" class="linkbtn">🔔 Get these on your phone, morning and night</button>`;
   box.querySelector('button').onclick = async () => { await turnOn(); bellLink(box); };
 }
 
@@ -175,11 +199,11 @@ export async function mountPushSettings(box) {
     'needs-install': `On iPhone, notifications only work in the home-screen app. Add Cornelieur to your home screen (above), open it from the icon, and come back here.`,
     unsupported: `This browser can't show notifications. Try the home-screen app on your iPhone, or Chrome.`,
     blocked: `Notifications are blocked for Cornelieur. On iPhone: Settings → Notifications → Cornelieur → Allow Notifications.`,
-    off: `Each morning, a short line of encouragement and a Bible verse, the same one you see on Today. Nothing about work, ever.`,
-    on: `On 🌸 A little grace arrives each morning.`,
+    off: `Twice a day, a short line of encouragement and a Bible verse: one when you wake up (about 8am) and one when you're home after your shift (about 11pm). The same ones you see on Today.`,
+    on: `On 🌸 A little grace arrives each morning (about 8am) and each night (about 11pm).`,
   }[st];
   box.innerHTML = `<p class="muted" style="margin-top:0">${msg}</p>
-    ${st === 'off' ? `<button class="btn" id="pushOn">Turn on morning notifications</button>` : ''}
+    ${st === 'off' ? `<button class="btn" id="pushOn">Turn on notifications</button>` : ''}
     ${st === 'on' ? `<div class="row"><button class="btn ghost" id="pushOff">Turn off</button>${sealed ? `<button class="btn soft" id="pushCopy">Copy code for Ejak</button>` : ''}</div>
       ${sealed ? `<p class="muted" style="font-size:13px;margin-bottom:0">If no notification has come after a few days, copy the code and send it to Ejak. It's sealed, so it's safe to send by chat.</p>` : ''}` : ''}`;
   const on = box.querySelector('#pushOn'); if (on) on.onclick = async () => { await turnOn(); mountPushSettings(box); };

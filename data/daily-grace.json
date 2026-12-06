@@ -1,6 +1,30 @@
 {
- "_help": "Daily 'little grace' for Cornelieur: one item per date (Europe/London). Shown on Today, archived in Learn, sent as the morning notification (line = notification text, keep <=100 chars). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json).",
+ "_help": "Daily 'little grace' for Cornelieur: TWO items per date (Europe/London), slot 'morning' (~08:00, sent as 'Good morning') and slot 'night' (~23:00, after her shift). 'line' is the whole notification text (<=100 chars). 'kind' follows her week (rhythm below). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json). Quotes: real, attributed (by + origin culture for sayings).",
  "updated": "2026-12-06",
+ "rhythm": {
+  "tz": "Europe/London",
+  "morning": "08:00",
+  "night": "23:00",
+  "daysOff": [
+   "tue",
+   "thu"
+  ],
+  "sometimesOff": [
+   "sun"
+  ],
+  "sundayMorning": "church",
+  "gym": [
+   "mon",
+   "fri"
+  ],
+  "kinds": {
+   "work": "workday: morning = embrace the day, affirm her search for work and love; night = thank her for today's shift, comfort, rest",
+   "dayoff": "Tue/Thu: you deserve rest, go treat yourself; night = gentle, no measuring",
+   "church": "Sunday morning: warm invitation to Mass",
+   "rest": "Sunday night or quiet nights: week-closing peace",
+   "gym": "two workday mornings a week: move for mood and energy, never weight or looks"
+  }
+ },
  "items": [
   {
    "date": "2026-12-06",
@@ -11,68 +35,202 @@
     "ref": "Psalm 46:11",
     "text": "Be still and know that I am God!",
     "url": "https://bible.usccb.org/bible/psalms/46"
+   },
+   "slot": "morning",
+   "kind": "rest"
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "night",
+   "kind": "rest",
+   "theme": "peace",
+   "line": "You made it through the week; let tonight be soft and slow.",
+   "words": "Whatever this week held, it's done now. A warm shower, the phone down a little early, and let God hold what you can't.",
+   "verse": {
+    "ref": "Psalm 4:9",
+    "text": "In peace I will lie down and fall asleep, for you alone, LORD, make me secure.",
+    "url": "https://bible.usccb.org/bible/psalms/4"
    }
   },
   {
    "date": "2026-12-07",
+   "slot": "morning",
+   "kind": "gym",
    "theme": "perseverance",
-   "line": "Small, steady steps still count, even on days when no one sees them.",
-   "words": "Progress in a long season rarely feels like progress from the inside. Every lesson, every careful application, every brave email is a seed already in the ground.",
+   "line": "A new week, a fresh start, and a short gym session could lift your whole mood today.",
+   "words": "Not to change anything about you, just to give your body and mind some fresh air. Twenty easy minutes counts. Then carry that steadiness into the week.",
    "verse": {
-    "ref": "Galatians 6:9",
-    "text": "Let us not grow tired of doing good, for in due time we shall reap our harvest, if we do not give up.",
-    "url": "https://bible.usccb.org/bible/galatians/6"
+    "ref": "Philippians 4:13",
+    "text": "I have the strength for everything through him who empowers me.",
+    "url": "https://bible.usccb.org/bible/philippians/4"
+   },
+   "quote": {
+    "text": "Starting is half the work.",
+    "by": "Korean proverb",
+    "origin": "Korea",
+    "note": "시작이 반이다 (sijagi banida)"
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "night",
+   "kind": "work",
+   "theme": "appreciation",
+   "line": "Thank you for showing up today; every shift you finish is quiet strength.",
+   "words": "Your feet are tired because you gave a lot today. Put them up, drink some water, and let the day be finished. You did enough.",
+   "verse": {
+    "ref": "Psalm 90:17",
+    "text": "May the favor of the Lord our God be ours. Prosper the work of our hands! Prosper the work of our hands!",
+    "url": "https://bible.usccb.org/bible/psalms/90"
+   },
+   "quote": {
+    "text": "Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, 'I will try again tomorrow.'",
+    "by": "Mary Anne Radmacher",
+    "origin": "American writer",
+    "source": "widely shared online"
    }
   },
   {
    "date": "2026-12-08",
-   "theme": "anxiety",
-   "line": "You don't have to carry tomorrow's worries with today's strength.",
-   "words": "When your mind runs ahead, gently bring it back to this one day: one task, one meal, one kind word to yourself. Today is the only day you're asked to live.",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "rest",
+   "line": "It's your day off: you deserve rest, and maybe a little treat too.",
+   "words": "Sleep in if you can. Have the good coffee, the slow breakfast, the walk you like. Rest isn't something you have to earn first.",
    "verse": {
-    "ref": "Matthew 6:34",
-    "text": "Do not worry about tomorrow; tomorrow will take care of itself.",
-    "url": "https://bible.usccb.org/bible/matthew/6"
+    "ref": "Mark 6:31",
+    "text": "Come away by yourselves to a deserted place and rest a while.",
+    "url": "https://bible.usccb.org/bible/mark/6"
+   },
+   "quote": {
+    "text": "You can't pour from an empty cup.",
+    "by": "Common saying",
+    "origin": "modern English self-care saying, author unknown",
+    "source": "widely shared online"
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "rest",
+   "line": "Resting today was not wasting today; sleep well.",
+   "words": "If you rested, that was the whole point. If you did a little searching too, lovely; leave the rest for another day.",
+   "verse": {
+    "ref": "Psalm 127:2",
+    "text": "…all this God gives to his beloved in sleep.",
+    "url": "https://bible.usccb.org/bible/psalms/127"
+   },
+   "quote": {
+    "text": "Rest is not idleness.",
+    "by": "John Lubbock",
+    "origin": "English writer",
+    "source": "The Use of Life (1894)"
    }
   },
   {
    "date": "2026-12-09",
+   "slot": "morning",
+   "kind": "work",
    "theme": "worth",
-   "line": "Your worth was settled long before any yes or no arrived.",
-   "words": "A reply from an employer measures a fit on paper, not a person. You are precious as you are, today, right in the middle of the waiting.",
+   "line": "Every application you send is an act of courage, not a test of your worth.",
+   "words": "Midweek is a good moment to be gentle with yourself. Do one small thing for your search today, then let it go and enjoy your shift.",
    "verse": {
     "ref": "Isaiah 43:4",
     "text": "Because you are precious in my eyes and honored, and I love you…",
     "url": "https://bible.usccb.org/bible/isaiah/43"
+   },
+   "quote": {
+    "text": "Fall seven times, stand up eight.",
+    "by": "Japanese proverb",
+    "origin": "Japan",
+    "note": "七転び八起き (nana korobi ya oki)"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "slot": "night",
+   "kind": "work",
+   "theme": "comfort",
+   "line": "You carried a lot today; you're allowed to put it all down now.",
+   "words": "Tell God the parts that felt heavy. Then let your shoulders drop, breathe out slowly, and let sleep do its quiet work.",
+   "verse": {
+    "ref": "1 Peter 5:7",
+    "text": "Cast all your worries upon him because he cares for you.",
+    "url": "https://bible.usccb.org/bible/1peter/5"
    }
   },
   {
    "date": "2026-12-10",
-   "theme": "rest",
-   "line": "Feeling tired isn't failing; it's a sign of how hard you've been trying.",
-   "words": "Rest is part of the work, not a break from it. Let yourself be carried for a moment before you take the next step.",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "joy",
+   "line": "Day off today: treat yourself kindly, maybe to something small and lovely.",
+   "words": "A pastry, a long call with someone you love, a new corner of London. You've been working hard; let today give something back to you.",
    "verse": {
-    "ref": "Matthew 11:28",
-    "text": "Come to me, all you who labor and are burdened, and I will give you rest.",
-    "url": "https://bible.usccb.org/bible/matthew/11"
+    "ref": "Exodus 33:14",
+    "text": "The LORD answered: I myself will go along, to give you rest.",
+    "url": "https://bible.usccb.org/bible/exodus/33"
+   },
+   "quote": {
+    "text": "Alon-alon asal kelakon.",
+    "by": "Javanese saying",
+    "origin": "Java, Indonesia",
+    "note": "Slowly, as long as it gets done."
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "rest",
+   "line": "You're allowed to have days that are simply gentle.",
+   "words": "No need to measure today. Being rested is part of being ready for what's coming.",
+   "verse": {
+    "ref": "Psalm 23:2-3",
+    "text": "In green pastures he makes me lie down; … he restores my soul.",
+    "url": "https://bible.usccb.org/bible/psalms/23"
    }
   },
   {
    "date": "2026-12-11",
-   "theme": "hope",
-   "line": "Your story isn't stuck; you're just in a middle chapter.",
-   "words": "Middle chapters are the hardest to read from the inside. They are also where the turn usually begins, often quietly, before anyone notices.",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "strength",
+   "line": "Your body carries you through long shifts; give it some strength back at the gym today.",
+   "words": "Go for how it makes you feel: clearer, lighter, a little proud. Even a short session is a kind thing to do for yourself.",
    "verse": {
-    "ref": "Jeremiah 29:11",
-    "text": "…plans for your welfare and not for woe, so as to give you a future of hope.",
-    "url": "https://bible.usccb.org/bible/jeremiah/29"
+    "ref": "Isaiah 40:29",
+    "text": "He gives power to the faint, abundant strength to the weak.",
+    "url": "https://bible.usccb.org/bible/isaiah/40"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "slot": "night",
+   "kind": "work",
+   "theme": "appreciation",
+   "line": "Your hard work this week matters, even when no one says it out loud.",
+   "words": "So let this say it: thank you. Rest now; tomorrow can wait until tomorrow.",
+   "verse": {
+    "ref": "Colossians 3:23",
+    "text": "Whatever you do, do from the heart, as for the Lord and not for others…",
+    "url": "https://bible.usccb.org/bible/colossians/3"
+   },
+   "quote": {
+    "text": "Have patience with all things, but first of all with yourself.",
+    "by": "St Francis de Sales",
+    "origin": "French saint and bishop",
+    "source": "attributed, from his letters"
    }
   },
   {
    "date": "2026-12-12",
+   "slot": "morning",
+   "kind": "work",
    "theme": "love",
-   "line": "You are deeply loved, not for what you achieve, but for who you are.",
-   "words": "Someone rejoices over you simply because you exist. Let that be true for one whole minute before you start arguing with it.",
+   "line": "Your heart is still open, and that's brave; the right people will find their way to it.",
+   "words": "Love that's meant for you won't ask you to be anyone else. Today, just be you: warm, funny and kind, the way you already are.",
    "verse": {
     "ref": "Zephaniah 3:17",
     "text": "The LORD, your God, is in your midst, a mighty savior, Who will rejoice over you with gladness, and renew you in his love…",
@@ -80,25 +238,76 @@
    }
   },
   {
+   "date": "2026-12-12",
+   "slot": "night",
+   "kind": "work",
+   "theme": "comfort",
+   "line": "A busy Saturday is done; rest knowing you gave it your best.",
+   "words": "Weekend shifts are long. Let the noise of the restaurant fade, and let the quiet in.",
+   "verse": {
+    "ref": "Proverbs 3:24",
+    "text": "When you lie down, you will not be afraid, when you rest, your sleep will be sweet.",
+    "url": "https://bible.usccb.org/bible/proverbs/3"
+   }
+  },
+  {
    "date": "2026-12-13",
+   "slot": "morning",
+   "kind": "church",
+   "theme": "faith",
+   "line": "Good Sunday morning; Mass might be the gentlest way to begin this day.",
+   "words": "Go and sit in God's house for an hour. You don't need the right words; come as you are and let the Mass hold you.",
+   "verse": {
+    "ref": "Psalm 122:1",
+    "text": "I rejoiced when they said to me, “Let us go to the house of the LORD.”",
+    "url": "https://bible.usccb.org/bible/psalms/122"
+   },
+   "quote": {
+    "text": "Pray, hope, and don't worry.",
+    "by": "St Padre Pio",
+    "origin": "Italian Capuchin saint",
+    "source": "his well-known counsel"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "slot": "night",
+   "kind": "rest",
    "theme": "peace",
-   "line": "Peace can visit even before the answers do.",
-   "words": "You don't have to wait for everything to be sorted to feel a little calm. Breathe out slowly three times, and let today be enough.",
+   "line": "The week ends here; let your heart rest in the One who holds it.",
+   "words": "Whatever is still undecided can stay undecided tonight. You are held, and so is your future.",
    "verse": {
     "ref": "John 14:27",
     "text": "Peace I leave with you; my peace I give to you. Not as the world gives do I give it to you.",
     "url": "https://bible.usccb.org/bible/john/14"
    },
    "quote": {
-    "text": "All shall be well, and all shall be well, and all manner of thing shall be well.",
-    "by": "Julian of Norwich, Revelations of Divine Love"
+    "text": "Our heart is restless until it rests in you.",
+    "by": "St Augustine",
+    "origin": "North African saint",
+    "source": "Confessions, Book I"
    }
   },
   {
    "date": "2026-12-14",
-   "theme": "insecurity",
-   "line": "The parts of you that feel unfinished don't disqualify you.",
-   "words": "Grace works best in the places we'd rather hide. Your gentleness, your doubts and your honesty are part of what makes you good with people.",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "perseverance",
+   "line": "New week, new energy: a gym session today is a gift to your future self.",
+   "words": "Your mind gets clearer when your body moves. Put on a good playlist, go, and come back ready for the week.",
+   "verse": {
+    "ref": "Isaiah 40:31",
+    "text": "They that hope in the LORD will renew their strength, they will soar on eagles' wings…",
+    "url": "https://bible.usccb.org/bible/isaiah/40"
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "slot": "night",
+   "kind": "work",
+   "theme": "worth",
+   "line": "You did today well enough, and well enough is truly enough.",
+   "words": "Perfection is tiring. Tonight, notice one thing that went right, and let that be your last thought before sleep.",
    "verse": {
     "ref": "2 Corinthians 12:9",
     "text": "My grace is sufficient for you, for power is made perfect in weakness.",
@@ -107,46 +316,105 @@
   },
   {
    "date": "2026-12-15",
-   "theme": "anxiety",
-   "line": "Name the worry, hand it over, and let your shoulders drop a little.",
-   "words": "Worry shrinks when it's spoken. Say it in a prayer, write it on a scrap of paper, or tell a friend, and notice that you are no longer holding it alone.",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "rest",
+   "line": "Your day off is here: slow down, breathe, and do something just for you.",
+   "words": "Rest is how good things grow. Maybe a museum, maybe a nap, maybe both.",
    "verse": {
-    "ref": "Philippians 4:6",
-    "text": "Have no anxiety at all, but in everything, by prayer and petition, with thanksgiving, make your requests known to God.",
-    "url": "https://bible.usccb.org/bible/philippians/4"
+    "ref": "Matthew 11:28",
+    "text": "Come to me, all you who labor and are burdened, and I will give you rest.",
+    "url": "https://bible.usccb.org/bible/matthew/11"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "hope",
+   "line": "Hope keeps singing quietly, even on days you can't hear it.",
+   "words": "Whatever today was, you are still on your way. Sleep now; tomorrow brings new mercy.",
+   "verse": {
+    "ref": "Psalm 143:8",
+    "text": "In the morning let me hear of your mercy,…",
+    "url": "https://bible.usccb.org/bible/psalms/143"
+   },
+   "quote": {
+    "text": "Hope is the thing with feathers / That perches in the soul.",
+    "by": "Emily Dickinson",
+    "origin": "American poet",
+    "source": "poem, c. 1861"
    }
   },
   {
    "date": "2026-12-16",
-   "theme": "perseverance",
-   "line": "Strength comes back; today you only need enough for one small step.",
-   "words": "Hope isn't a feeling you wait for. It's something you lean on, and it lifts you a little more each time you do.",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "hope",
+   "line": "Your story isn't stuck; you're in a middle chapter, and it's still being written.",
+   "words": "Middle chapters are the hardest to read from the inside. They are also where the turn usually begins, often quietly.",
    "verse": {
-    "ref": "Isaiah 40:31",
-    "text": "They that hope in the LORD will renew their strength, they will soar on eagles' wings…",
-    "url": "https://bible.usccb.org/bible/isaiah/40"
+    "ref": "Jeremiah 29:11",
+    "text": "…plans for your welfare and not for woe, so as to give you a future of hope.",
+    "url": "https://bible.usccb.org/bible/jeremiah/29"
+   },
+   "quote": {
+    "text": "Berakit-rakit ke hulu, berenang-renang ke tepian; bersakit-sakit dahulu, bersenang-senang kemudian.",
+    "by": "Malay-Indonesian peribahasa",
+    "origin": "Malay world, Indonesia",
+    "note": "Paddle upstream first, swim to the shore later: hardship first, joy afterwards."
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "night",
+   "kind": "work",
+   "theme": "comfort",
+   "line": "Hard days pass, and this one is already behind you.",
+   "words": "Let today's worries go to bed before you do. Tomorrow only asks for tomorrow's strength.",
+   "verse": {
+    "ref": "Matthew 6:34",
+    "text": "Do not worry about tomorrow; tomorrow will take care of itself.",
+    "url": "https://bible.usccb.org/bible/matthew/6"
+   },
+   "quote": {
+    "text": "This too shall pass.",
+    "by": "Persian adage",
+    "origin": "medieval Persian Sufi poets",
+    "source": "brought into English by Edward FitzGerald (1852)"
    }
   },
   {
    "date": "2026-12-17",
-   "theme": "love",
-   "line": "Some love doesn't leave, and you are held in it right now.",
-   "words": "Plans can shift and people can drift, but you are not alone in this season. Let yourself receive kindness today, including your own.",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "joy",
+   "line": "Day off again: go treat yourself, you've truly earned some joy.",
+   "words": "Plan one small pleasure for today and actually do it. Joy is good for you, not a reward you have to wait for.",
    "verse": {
-    "ref": "Isaiah 54:10",
-    "text": "My love shall never fall away from you…",
-    "url": "https://bible.usccb.org/bible/isaiah/54"
+    "ref": "Psalm 118:24",
+    "text": "This is the day the LORD has made; let us rejoice in it and be glad.",
+    "url": "https://bible.usccb.org/bible/psalms/118"
+   },
+   "quote": {
+    "text": "Habis gelap terbitlah terang.",
+    "by": "R.A. Kartini",
+    "origin": "Indonesia",
+    "source": "Indonesian title of her letters, Door Duisternis tot Licht (1911)",
+    "note": "After darkness, light."
    }
   },
   {
-   "date": "2026-12-18",
-   "theme": "hope",
-   "line": "What's meant for you is still on its way, and it won't be late.",
-   "words": "Waiting isn't wasted time. The right door often opens at a moment we didn't choose, and it opens all the same.",
+   "date": "2026-12-17",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "peace",
+   "line": "Peace can visit even before the answers do.",
+   "words": "You don't have to wait for everything to be sorted to feel a little calm. Breathe out slowly three times, and let today be enough.",
    "verse": {
-    "ref": "Habakkuk 2:3",
-    "text": "For the vision is a witness for the appointed time, a testimony to the end; it will not disappoint.",
-    "url": "https://bible.usccb.org/bible/habakkuk/2"
+    "ref": "Isaiah 26:3",
+    "text": "With firm purpose you maintain peace; in peace, because of our trust in you.",
+    "url": "https://bible.usccb.org/bible/isaiah/26"
    }
   }
  ]

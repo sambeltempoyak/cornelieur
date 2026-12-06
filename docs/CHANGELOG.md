@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-06 · Grace twice a day: morning and night, shaped to her week (v2.17)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak wanted two graces a day: a morning one (~08:00, embrace the day, affirm her search for work and love) and a night one (~23:00, after her shift: thanks for today's work, comfort, rest). Days off Tue/Thu ("you deserve rest, treat yourself"), Sunday morning invites her to Mass, the gym twice a week. Quotes from popular culture with who said it, or which culture a saying comes from.
+- **What changed:** each date now has a `morning` and a `night` item (`slot`, `kind`), plus a "rhythm" block in the data. Today shows this morning's until 17:00 and tonight's after (with a small link to swap); the night card is a cool blue. Learn's "Little graces" lists ☀️/🌙 rows. Quotes show by · origin · source and an optional translation. Settings text and the bell link say morning and night. The workflow has four grace crons (winter and summer for each slot; the script picks the one that matches London time) and the manual test is now a choice: morning / night. Graces rewritten from 7 Dec to fit her week; 6–17 Dec seeded (24 items, 13 quotes). Version v2.17.
+- **Files:** `data/daily-grace.json`, `js/grace.js`, `js/app.js`, `css/style.css`, `scripts/send_grace.py`, `.github/workflows/Update radar and publish.yml`, `docs/weekly-scout-prompt.md`, `README.md` (6d), `CLAUDE.md`
+- **Revert to:** 85a166d
+- **If it breaks:** the radar must still run at 06:17 UTC and on pushes (check the `update-and-deploy` `if:`). A grace run that says "the other cron sends" is normal (twice a day). The old `grace_only` test switch is gone; use grace = morning/night.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-06 · Ocha's iPhone added to the morning grace
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak passed on the sealed "Copy code for Ejak" code from Ocha's iPhone.
