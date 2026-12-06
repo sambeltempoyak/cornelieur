@@ -24,7 +24,7 @@
    "rest": "Sunday night or quiet nights: week-closing peace",
    "gym": "two workday mornings a week: move for mood and energy, never weight or looks"
   },
-  "quotes": "About half the items carry a quote; most quotes are Sundanese sayings (she is Sundanese); now and then a saying from Flores (her late father's home), only when verified; the rest from other cultures, saints and writers."
+  "quotes": "About half the items carry a quote. Mostly quotes from well-known writers (Shakespeare, Austen, Alcott, Montgomery, Dickinson, Kartini…), saints, and popular quotes whose author is known. Common sayings/proverbs only about once a week: usually Sundanese (she is Sundanese); now and then one from Flores (her late father's home), only when verified."
  },
  "items": [
   {
@@ -66,10 +66,10 @@
     "url": "https://bible.usccb.org/bible/philippians/4"
    },
    "quote": {
-    "text": "Starting is half the work.",
-    "by": "Korean proverb",
-    "origin": "Korea",
-    "note": "시작이 반이다 (sijagi banida)"
+    "text": "Tomorrow is always fresh, with no mistakes in it yet.",
+    "by": "L. M. Montgomery",
+    "origin": "Canadian writer",
+    "source": "Anne of Green Gables (1908)"
    }
   },
   {
@@ -104,10 +104,10 @@
     "url": "https://bible.usccb.org/bible/mark/6"
    },
    "quote": {
-    "text": "You can't pour from an empty cup.",
-    "by": "Common saying",
-    "origin": "modern English self-care saying, author unknown",
-    "source": "widely shared online"
+    "text": "There is nothing like staying at home for real comfort.",
+    "by": "Jane Austen",
+    "origin": "English writer",
+    "source": "Emma (1815)"
    }
   },
   {
@@ -142,10 +142,10 @@
     "url": "https://bible.usccb.org/bible/isaiah/43"
    },
    "quote": {
-    "text": "Fall seven times, stand up eight.",
-    "by": "Japanese proverb",
-    "origin": "Japan",
-    "note": "七転び八起き (nana korobi ya oki)"
+    "text": "Our doubts are traitors, and make us lose the good we oft might win by fearing to attempt.",
+    "by": "William Shakespeare",
+    "origin": "English playwright",
+    "source": "Measure for Measure, Act 1, Scene 4"
    }
   },
   {
@@ -161,11 +161,11 @@
     "url": "https://bible.usccb.org/bible/1peter/5"
    },
    "quote": {
-    "text": "Sabar subur.",
-    "by": "Sundanese saying",
-    "origin": "Sunda, West Java",
-    "source": "Sundanese paribasa",
-    "note": "Be patient, and you will flourish."
+    "text": "Sleep that knits up the ravell'd sleave of care.",
+    "by": "William Shakespeare",
+    "origin": "English playwright",
+    "source": "Macbeth, Act 2, Scene 2",
+    "note": "Sleep untangles the knotted threads of worry."
    }
   },
   {
@@ -179,12 +179,6 @@
     "ref": "Exodus 33:14",
     "text": "The LORD answered: I myself will go along, to give you rest.",
     "url": "https://bible.usccb.org/bible/exodus/33"
-   },
-   "quote": {
-    "text": "Alon-alon asal kelakon.",
-    "by": "Javanese saying",
-    "origin": "Java, Indonesia",
-    "note": "Slowly, as long as it gets done."
    }
   },
   {
@@ -198,13 +192,6 @@
     "ref": "Psalm 23:2-3",
     "text": "In green pastures he makes me lie down; … he restores my soul.",
     "url": "https://bible.usccb.org/bible/psalms/23"
-   },
-   "quote": {
-    "text": "Neka hemong kuni agu kalo.",
-    "by": "Manggarai saying",
-    "origin": "Manggarai, Flores",
-    "source": "Manggarai proverb",
-    "note": "Never forget the place you come from: the people and the land that hold you."
    }
   },
   {
@@ -252,11 +239,10 @@
     "url": "https://bible.usccb.org/bible/zephaniah/3"
    },
    "quote": {
-    "text": "Silih asih, silih asah, silih asuh.",
-    "by": "Sundanese saying",
-    "origin": "Sunda, West Java",
-    "source": "Sundanese paribasa",
-    "note": "Love one another, sharpen one another, care for one another."
+    "text": "Love all, trust a few, do wrong to none.",
+    "by": "William Shakespeare",
+    "origin": "English playwright",
+    "source": "All's Well That Ends Well, Act 1, Scene 1"
    }
   },
   {
@@ -408,10 +394,10 @@
     "url": "https://bible.usccb.org/bible/matthew/6"
    },
    "quote": {
-    "text": "This too shall pass.",
-    "by": "Persian adage",
-    "origin": "medieval Persian Sufi poets",
-    "source": "brought into English by Edward FitzGerald (1852)"
+    "text": "I am not afraid of storms, for I am learning how to sail my ship.",
+    "by": "Louisa May Alcott",
+    "origin": "American writer",
+    "source": "Little Women (1868)"
    }
   },
   {

@@ -124,7 +124,7 @@ G. DAILY GRACE (every run). Keep data/daily-grace.json topped up so that at leas
    - quote: on about half the items. A real quote you can see attributed in a reliable source (book, interview, the author's own page, a
      reputable quotes reference); popular social-media quotes are fine if the author is known. "by" = the person, or "<culture> proverb /
      saying"; "origin" = their culture or where a common saying comes from; "source" = work or where it is shared; "note" = original words
-     or a translation. Weight: she is Sundanese, so most quotes (about half or more) are Sundanese sayings (paribasa/babasan, origin "Sunda, West Java"), with the meaning in "note"; now and then (about once a week, only if you can verify it) a saying from Flores, her late father's home (name the people, e.g. Manggarai, Ngada, Sikka, Lio); the rest from other cultures, saints and writers. No philosophy passages. Never misattribute:
+     or a translation. Weight: mostly quotes from well-known writers (e.g. Shakespeare, Austen, Alcott, Montgomery, Dickinson, Kartini), saints, and popular quotes with a known author. Common sayings/proverbs only about ONCE a week: usually a Sundanese one (she is Sundanese; origin "Sunda, West Java", meaning in "note"), now and then (about once a month, only if verified) one from Flores, her late father's home (name the people, e.g. Manggarai, Ngada, Sikka, Lio). No philosophy passages. Never misattribute:
      if unsure, write "attributed" in source or skip it.
    - Never mention rejection, visa, money, dating apps or anything private. Love = being loved and worthy of love, gently hopeful.
    Never edit or reorder past items. Keep "_help" and "rhythm". Validate the JSON. Commit data/daily-grace.json on its own:

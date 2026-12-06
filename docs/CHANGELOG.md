@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-06 · Graces: fewer common sayings, more writers
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak: not too many common sayings (about once a week); add popular quotes from well-known writers such as Shakespeare.
+- **What changed:** seeded quotes now: Montgomery, Austen, three Shakespeare, Alcott; sayings cut to one a week (Sundanese, 12 and 16 Dec). Rhythm note in `data/daily-grace.json`, scout doc, README. No app change.
+- **Files:** `data/daily-grace.json`, `docs/weekly-scout-prompt.md`, `README.md`
+- **Revert to:** 42a4115
+- **If it breaks:** nothing structural changed.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-06 · Night grace time varies; more Sundanese (and Flores) sayings
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak: she sometimes gets home later, or is still on the train at 23:00; vary the night time. She is Sundanese, so give Sundanese sayings more weight, and once in a while a saying from Flores (her late father's home).
