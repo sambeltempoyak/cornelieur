@@ -2,6 +2,7 @@ import { S, save, esc, $, $$, toast, addXP, today } from './util.js';
 import { UNITS, ALL_LESSONS } from './lessons.js';
 import * as CR from './coderunner.js';
 import { randomJoke } from './jokes.js';
+import { mountGraceArchive } from './grace.js';
 
 /* ---------------- progress helpers ---------------- */
 const isDone = id => !!S().lessons[id]?.done;
@@ -30,6 +31,7 @@ export function renderLearn(el) {
     ${rc ? `<a class="card dew" href="#/lesson/review" style="text-decoration:none;color:inherit"><div class="eyebrow">Spaced review</div><b style="color:var(--forest)">${rc} question${rc > 1 ? 's' : ''} to revisit →</b><br><small class="muted">Things you missed come back until they stick.</small></a>`
       : `<div class="card dew"><div class="eyebrow">Spaced review</div><b style="color:var(--forest)">Nothing to review</b><br><small class="muted">Questions you miss will collect here.</small></div>`}
   </div>
+  <section class="card grace-archive" id="graceArchive" hidden></section>
   <div class="path">${UNITS.map(u => `
     <div class="unit"><div class="row between"><h2>${u.icon} ${esc(u.title)}</h2><small>${u.lessons.filter(l => isDone(l.id)).length}/${u.lessons.length}</small></div><small>${esc(u.blurb)}</small></div>
     <div class="nodes">${u.lessons.map(l => {
@@ -59,6 +61,7 @@ export function renderLearn(el) {
       ['CHEERS 2022', 'The reporting checklist for economic evaluations.', 'https://www.equator-network.org/reporting-guidelines/cheers/']]
       .map(([t, d, u]) => `<a class="linkcard" href="${u}" target="_blank" rel="noopener"><b>${t} ↗</b><small class="muted">${d}</small></a>`).join('')}
   </div></section>`;
+  mountGraceArchive(el.querySelector('#graceArchive'));
 }
 
 /* ---------------- lesson runner ---------------- */

@@ -108,7 +108,27 @@ E. Validate the JSON (e.g. python -m json.tool). Commit only data/agent-radar.js
    Message: "Weekly scout YYYY-MM-DD: N items, M PhDs researched". git pull --rebase first, then push to main.
    Never commit secrets, Drive URLs or passcodes. Never touch .github/, js/ or css/.
 
+G. DAILY GRACE (every run). Keep data/daily-grace.json topped up so that at least 10 days after today (Europe/London) have an item:
+   usually 7-10 new items, one per missing date, continuing from the last date. Item:
+   {"date":"YYYY-MM-DD","theme":"perseverance|peace|rest|worth|insecurity|anxiety|hope|love","line":"...","words":"...",
+    "verse":{"ref":"Book c:v","text":"...","url":"https://bible.usccb.org/bible/<book>/<chapter>"},"quote":{"text":"...","by":"..."} (optional)}
+   - line: ONE sentence, at most 100 characters, complete on its own: it is the morning notification. The kind of thing a gentle
+     therapist or a good friend would say: steadiness, rest, worth beyond achievement, calm in anxiety, hope, being loved.
+     Rotate themes; never the same theme two days running.
+   - words: 1-3 warm, practical sentences (max ~60 words). No preaching, no "you should", no pressure.
+   - verse: copied EXACTLY from the NABRE on bible.usccb.org (open the chapter page; never from memory). A short verse or one clause,
+     with "…" where you cut. Never repeat a verse reference already in daily-grace.json or emailed-picks.json.
+   - quote: optional, at most one item in five: short, uplifting, from a saint or writer, only if you can see it attributed in a reliable
+     source. No philosophy passages.
+   - Never mention jobs, applications, rejection, visa, money, dating or anything private. Never edit or reorder past items. Keep "_help".
+   Validate, then commit data/daily-grace.json on its own: "Daily grace YYYY-MM-DD: queued to YYYY-MM-DD".
+H. PHONE SYNC for the morning notification. With the Google Drive connector, find the newest file named push-subscription.json
+   (Cornelieur Drive, 99 System). If it holds a "sealed" object whose "ct" is not already in config/push-subscriptions.json, put it in
+   "subs" as {added, device, sealed}, replacing the older entry for the same device. If it holds "off", empty "subs". Never write anything
+   unsealed. Commit config/push-subscriptions.json on its own: "Push subscription sync YYYY-MM-DD". Nothing to do if Drive isn't available.
+
 REPORT (short, plain, for Ejak)
+- Daily grace: how many days added, queued up to which date, verse references used. Phone sync: changed or not.
 - How many items added, kept, dropped, and the top 3 with one-line reasons.
 - The split: how many good bets / reaches / long shots, and how many jobs vs PhDs. Which listed employers had a fitting open role.
 - How many PhDs got research (new / kept from last week), and any where no supervisor or paper could be confirmed.

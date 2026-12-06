@@ -9,6 +9,7 @@ import { renderProgress } from './progress.js';
 import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, authMethods, githubLoginUrl, signOut, signedInGh, loadPublicUrl, serverInfo, serverInfoNow, claimSession } from './drive.js';
 import { VERDICT } from './analyze.js';
 import { getStall, SLOTS, stallMode, setStallPref, POSTER } from './stall.js';
+import { mountTodayGrace, mountPushSettings } from './grace.js';
 
 /* ---- theme: light / dark / follow the phone ---- */
 const THEME_KEY = 'cornelieur.theme';
@@ -220,6 +221,7 @@ async function renderHome(el) {
     </div>
   </div>
   <a class="from-claude" id="fromClaude" href="#/progress" hidden></a>
+  <section class="card grace" id="graceToday" hidden aria-label="A little grace for today"></section>
   <section class="stall" aria-label="Your flower stall">
     <div class="stall-view" id="stallView" tabindex="0" data-mode="${mode}" aria-label="Your flower stall: each pot holds one part of today. Use the tags, or the arrow keys to browse.">
       <img class="stall-poster" src="${POSTER}" alt="Your watercolour flower stall: a striped awning over five pots of flowers on a wooden crate" draggable="false">
@@ -268,6 +270,7 @@ async function renderHome(el) {
     <div id="homePaper"><p class="muted">Finding one open-access review in your interests…</p></div>
   </section>`}`;
   fromClaude(el);
+  mountTodayGrace($('#graceToday', el));
 
   $('[data-theme-btn]', el).onclick = cycleTheme;
   const newJoke = () => { H.joke = randomJoke(); const jk = $('#joke', el); if (jk) jk.textContent = H.joke; const sj = $('#scJoke', el); if (sj) sj.textContent = H.joke; stall.hearts('relief', 5); };
@@ -349,6 +352,10 @@ function renderSettings(el) {
       <h2>Use it like an app</h2>
       <div id="appBody"></div>
     </section>
+    <section class="card" id="pushCard">
+      <h2>🌸 Morning grace</h2>
+      <div id="pushBody"></div>
+    </section>
     <section class="card">
       <h2>Back up &amp; move devices</h2>
       <p class="muted">Your progress is saved in this browser and, when Drive is connected, synced to Drive. A downloaded backup is still a good safety net.</p>
@@ -359,13 +366,14 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.15 · 5 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.16 · 6 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
   $$('#themeSeg button').forEach(b => b.onclick = () => { localStorage.setItem(THEME_KEY, b.dataset.v); applyTheme(); $$('#themeSeg button').forEach(x => x.classList.toggle('on', x === b)); });
   driveCard();
   appCard();
+  mountPushSettings(document.getElementById('pushBody'));
   $('#saveProfile').onclick = () => {
     const split = v => v.split(',').map(x => x.trim()).filter(Boolean);
     s.profile.name = $('#pName').value.trim() || 'Ocha';

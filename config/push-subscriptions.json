@@ -1,0 +1,4 @@
+{
+ "_help": "Phones that get the morning grace notification. Each 'sealed' blob is a push subscription encrypted in the app to the robot's public key (js/grace.js); only the robot (GitHub secret VAPID_PRIVATE_KEY) can open it, so it is safe in this public repo. Copy new ones from Drive '99 System/push-subscription.json' (or from a 'CORNELIEUR-PUSH ...' code Ocha sends): replace the entry for the same device. Never paste an unsealed subscription here.",
+ "subs": []
+}

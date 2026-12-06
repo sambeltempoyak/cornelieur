@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-06 · A little grace each morning: Today card, Learn archive, phone notification (v2.16)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak wanted a daily line of encouragement for Ocha (like his own daily verse in Pawon, but Catholic Bible verses and uplifting words, no philosophy): shown on Today, archived in a small Learn card, refreshed weekly by the scout, and sent to her phone each morning. Not work nudges.
+- **What changed:** Today has a small card at the top, "🌸 A little grace for today": one encouraging line, a few warm words behind "Read a little more", and a short verse (NABRE). Learn has a folded "Little graces" card with past days. Settings has "🌸 Morning grace" to turn the notification on or off, and Today offers a quiet "🔔 Get this on your phone each morning" link while it's off. The service worker now shows notifications and opens Today when one is tapped. A new workflow job, "grace", runs on its own schedule (~07:47 UTC) and sends today's line. 13 days are seeded (6-18 Dec); the scout adds more weekly. Version v2.16.
+- **Files:** `js/grace.js` (new), `scripts/send_grace.py` (new), `data/daily-grace.json` (new, scout-maintained), `config/push-subscriptions.json` (new, empty), `js/app.js`, `js/learn.js`, `sw.js`, `css/style.css`, `.github/workflows/Update radar and publish.yml` (second cron + `grace` job + "grace only" manual input; the old job is unchanged except it skips the grace schedule), `docs/weekly-scout-prompt.md` (steps G, H), `README.md` (6d), `CLAUDE.md` (map)
+- **Revert to:** 12a39a4
+- **If it breaks:** if Today misbehaves, the card lives in `#graceToday` (remove the `mountTodayGrace` call in `js/app.js`). If the workflow goes red, check the `if:` lines first (the radar job must still run on the 06:17 schedule and on pushes). Reverting is safe: phones that subscribed just stop getting pushes. `sw.js` only gained two listeners, so `CACHE_VERSION` stays v1.
+- **Needs Ejak:** add the repo secret `VAPID_PRIVATE_KEY` (value given in chat, never in the repo). Until then the job prints "secret not set" and sends nothing.
+
 ### 2026-12-05 · Installable app: works offline, opens full screen (v2.15)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak wanted Cornelieur to be a full PWA while staying on GitHub Pages (no move to Cloudflare), as the first step towards phone notifications.

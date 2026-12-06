@@ -9,7 +9,7 @@ Read this whole file before you change anything in this repo. It applies to ever
 - **She is still finding her way around the app** and finds it a lot at once. Introduce one feature at a time, in plain words, and prefer quieter, simpler changes over more features.
 - **Three other writers push to `main` too.** Expect to find their commits:
   - `cornelieur-robot` (GitHub Actions): every day around 06:17 UTC it commits `data/opportunities.json`, `data/sponsors.json` and `data/people.json`.
-  - The **weekly scout** (Ejak's scheduled Claude task, Thursdays around 12:00 London): it commits `data/agent-radar.json` and `data/emailed-picks.json`, and sometimes `config/ocha-profile.md` or `docs/weekly-scout-prompt.md`.
+  - The **weekly scout** (Ejak's scheduled Claude task, Thursdays around 12:00 London): it commits `data/agent-radar.json`, `data/emailed-picks.json`, `data/daily-grace.json` (the daily little grace) and `config/push-subscriptions.json`, and sometimes `config/ocha-profile.md` or `docs/weekly-scout-prompt.md`.
   - **Ejak's Claude sessions** (author "Reza (via Claude)" or "Claude"): they can change anything.
 
 ## 2. What the app is (map)
@@ -32,11 +32,12 @@ js/progress.js    Progress (#/progress): application infographic, per-applicatio
 js/autodraft.js   "Draft with my Claude": builds the prompt (rules + advert + her Library), opens claude.ai, files the pasted pack to Drive + tracker
 js/stall.js       the 3D flower stall on Today (three.js) with painting fallback
 js/jokes.js       jokes on Today
+js/grace.js       "a little grace": today's line + verse card on Today, small archive in Learn, morning-notification sign-up (seals the push subscription to the robot's key)
 assets/           stall model and pictures, logo, favicons
-config/           sources.json (robot feeds + keywords), people.json, ocha-profile.md (read by the scout),
+config/           sources.json (robot feeds + keywords), people.json, ocha-profile.md (read by the scout), push-subscriptions.json (sealed phones for the morning grace),
                   drive.json (the Drive script's public /exec URL, for the start-up GitHub sign-in)
 data/             written by the robot and the scout (hand edits get overwritten)
-scripts/          the robot's Python
+scripts/          the robot's Python; send_grace.py = the morning notification (workflow job "grace", needs secret VAPID_PRIVATE_KEY)
 apps-script/Code.gs   Drive server, runs in Ejak's Google account (not from this repo)
 .github/workflows/    the one workflow: robot + deploy
 docs/             weekly scout prompt, feed strategy, auto-draft-rules.md (what any Claude follows when drafting a pack; the app pastes it into the prompt), CHANGELOG.md (the shared change log), drive-server-v3/ (GitHub sign-in server code + setup steps for Ejak)

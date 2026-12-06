@@ -5,7 +5,13 @@ on:
     branches: [main]
   schedule:
     - cron: "17 6 * * *"      # every day ~06:17 UTC: job & PhD feeds
+    - cron: "47 7 * * *"      # every day ~07:47 UTC: morning grace notification only (job "grace" below)
   workflow_dispatch:          # "Run workflow" button in the Actions tab
+    inputs:
+      grace_only:
+        description: "Only send today's morning grace notification (no radar, no deploy)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,6 +24,7 @@ concurrency:
 
 jobs:
   update-and-deploy:
+    if: github.event.schedule != '47 7 * * *' && !inputs.grace_only
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -63,3 +70,24 @@ jobs:
         run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Morning grace (v2.16): today's line from data/daily-grace.json to every phone in config/push-subscriptions.json.
+  # Needs the repo secret VAPID_PRIVATE_KEY; without it, or with no phones yet, it prints why and stops (never red).
+  grace:
+    if: github.event.schedule == '47 7 * * *' || inputs.grace_only
+    runs-on: ubuntu-latest
+    concurrency:
+      group: grace
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send today's little grace
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          pip install --quiet "pywebpush==2.5.0" || { echo "Could not install pywebpush; nothing sent."; exit 0; }
+          python -B scripts/send_grace.py
+        continue-on-error: true

@@ -1,0 +1,153 @@
+{
+ "_help": "Daily 'little grace' for Cornelieur: one item per date (Europe/London). Shown on Today, archived in Learn, sent as the morning notification (line = notification text, keep <=100 chars). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json).",
+ "updated": "2026-12-06",
+ "items": [
+  {
+   "date": "2026-12-06",
+   "theme": "peace",
+   "line": "You're allowed to rest today; nothing good in your life depends on you rushing.",
+   "words": "Sundays can be slow on purpose. Put the search down for a few hours. It will still be there tomorrow, and you'll meet it with clearer eyes.",
+   "verse": {
+    "ref": "Psalm 46:11",
+    "text": "Be still and know that I am God!",
+    "url": "https://bible.usccb.org/bible/psalms/46"
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "theme": "perseverance",
+   "line": "Small, steady steps still count, even on days when no one sees them.",
+   "words": "Progress in a long season rarely feels like progress from the inside. Every lesson, every careful application, every brave email is a seed already in the ground.",
+   "verse": {
+    "ref": "Galatians 6:9",
+    "text": "Let us not grow tired of doing good, for in due time we shall reap our harvest, if we do not give up.",
+    "url": "https://bible.usccb.org/bible/galatians/6"
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "theme": "anxiety",
+   "line": "You don't have to carry tomorrow's worries with today's strength.",
+   "words": "When your mind runs ahead, gently bring it back to this one day: one task, one meal, one kind word to yourself. Today is the only day you're asked to live.",
+   "verse": {
+    "ref": "Matthew 6:34",
+    "text": "Do not worry about tomorrow; tomorrow will take care of itself.",
+    "url": "https://bible.usccb.org/bible/matthew/6"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "theme": "worth",
+   "line": "Your worth was settled long before any yes or no arrived.",
+   "words": "A reply from an employer measures a fit on paper, not a person. You are precious as you are, today, right in the middle of the waiting.",
+   "verse": {
+    "ref": "Isaiah 43:4",
+    "text": "Because you are precious in my eyes and honored, and I love you…",
+    "url": "https://bible.usccb.org/bible/isaiah/43"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "theme": "rest",
+   "line": "Feeling tired isn't failing; it's a sign of how hard you've been trying.",
+   "words": "Rest is part of the work, not a break from it. Let yourself be carried for a moment before you take the next step.",
+   "verse": {
+    "ref": "Matthew 11:28",
+    "text": "Come to me, all you who labor and are burdened, and I will give you rest.",
+    "url": "https://bible.usccb.org/bible/matthew/11"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "theme": "hope",
+   "line": "Your story isn't stuck; you're just in a middle chapter.",
+   "words": "Middle chapters are the hardest to read from the inside. They are also where the turn usually begins, often quietly, before anyone notices.",
+   "verse": {
+    "ref": "Jeremiah 29:11",
+    "text": "…plans for your welfare and not for woe, so as to give you a future of hope.",
+    "url": "https://bible.usccb.org/bible/jeremiah/29"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "theme": "love",
+   "line": "You are deeply loved, not for what you achieve, but for who you are.",
+   "words": "Someone rejoices over you simply because you exist. Let that be true for one whole minute before you start arguing with it.",
+   "verse": {
+    "ref": "Zephaniah 3:17",
+    "text": "The LORD, your God, is in your midst, a mighty savior, Who will rejoice over you with gladness, and renew you in his love…",
+    "url": "https://bible.usccb.org/bible/zephaniah/3"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "theme": "peace",
+   "line": "Peace can visit even before the answers do.",
+   "words": "You don't have to wait for everything to be sorted to feel a little calm. Breathe out slowly three times, and let today be enough.",
+   "verse": {
+    "ref": "John 14:27",
+    "text": "Peace I leave with you; my peace I give to you. Not as the world gives do I give it to you.",
+    "url": "https://bible.usccb.org/bible/john/14"
+   },
+   "quote": {
+    "text": "All shall be well, and all shall be well, and all manner of thing shall be well.",
+    "by": "Julian of Norwich, Revelations of Divine Love"
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "theme": "insecurity",
+   "line": "The parts of you that feel unfinished don't disqualify you.",
+   "words": "Grace works best in the places we'd rather hide. Your gentleness, your doubts and your honesty are part of what makes you good with people.",
+   "verse": {
+    "ref": "2 Corinthians 12:9",
+    "text": "My grace is sufficient for you, for power is made perfect in weakness.",
+    "url": "https://bible.usccb.org/bible/2corinthians/12"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "theme": "anxiety",
+   "line": "Name the worry, hand it over, and let your shoulders drop a little.",
+   "words": "Worry shrinks when it's spoken. Say it in a prayer, write it on a scrap of paper, or tell a friend, and notice that you are no longer holding it alone.",
+   "verse": {
+    "ref": "Philippians 4:6",
+    "text": "Have no anxiety at all, but in everything, by prayer and petition, with thanksgiving, make your requests known to God.",
+    "url": "https://bible.usccb.org/bible/philippians/4"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "theme": "perseverance",
+   "line": "Strength comes back; today you only need enough for one small step.",
+   "words": "Hope isn't a feeling you wait for. It's something you lean on, and it lifts you a little more each time you do.",
+   "verse": {
+    "ref": "Isaiah 40:31",
+    "text": "They that hope in the LORD will renew their strength, they will soar on eagles' wings…",
+    "url": "https://bible.usccb.org/bible/isaiah/40"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "theme": "love",
+   "line": "Some love doesn't leave, and you are held in it right now.",
+   "words": "Plans can shift and people can drift, but you are not alone in this season. Let yourself receive kindness today, including your own.",
+   "verse": {
+    "ref": "Isaiah 54:10",
+    "text": "My love shall never fall away from you…",
+    "url": "https://bible.usccb.org/bible/isaiah/54"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "theme": "hope",
+   "line": "What's meant for you is still on its way, and it won't be late.",
+   "words": "Waiting isn't wasted time. The right door often opens at a moment we didn't choose, and it opens all the same.",
+   "verse": {
+    "ref": "Habakkuk 2:3",
+    "text": "For the vision is a witness for the appointed time, a testimony to the end; it will not disappoint.",
+    "url": "https://bible.usccb.org/bible/habakkuk/2"
+   }
+  }
+ ]
+}

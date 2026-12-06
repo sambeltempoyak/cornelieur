@@ -78,3 +78,27 @@ self.addEventListener('fetch', ev => {
     ev.respondWith(cacheFirst(ev));
   }
 });
+
+/* Morning grace notifications (v2.16). The daily robot sends {title, body, url}; iPhones require a visible notification
+   for every push, so always show one. Tapping it opens Today. */
+self.addEventListener('push', ev => {
+  let d = {};
+  try { d = ev.data ? ev.data.json() : {}; } catch (_) { d = { body: ev.data ? ev.data.text() : '' }; }
+  const scope = self.registration.scope;
+  ev.waitUntil(self.registration.showNotification(d.title || 'Cornelieur 🌸', {
+    body: d.body || 'A little grace is waiting for you on Today.',
+    icon: scope + 'assets/logo/icon-192.png',
+    badge: scope + 'assets/logo/icon-192.png',
+    tag: d.tag || 'grace',
+    data: { url: new URL(d.url || './#/home', scope).href },
+  }));
+});
+
+self.addEventListener('notificationclick', ev => {
+  ev.notification.close();
+  const url = (ev.notification.data && ev.notification.data.url) || self.registration.scope;
+  ev.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) if (c.url.startsWith(self.registration.scope) && 'focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); }
+    return self.clients.openWindow(url);
+  }));
+});

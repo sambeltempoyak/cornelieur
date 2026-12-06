@@ -29,12 +29,15 @@ css/style.css         colours (macaron palette, gradients, night mode) and layou
 js/                   the app: app.js (pages, settings), radar.js (adverts), analyze.js (reads an advert),
                       files.js + classify.js + pdf2md.js (My files), reader.js + md.js (phone reader), drive.js (Drive client),
                       learn.js + lessons.js + lessons-heor.js + coderunner.js (Learn), read.js (Read), jokes.js,
+                      grace.js (the daily "little grace": Today card, Learn archive, morning notification sign-up),
                       stall.js (the flower stall on Today: 3D with three.js, or the flat painting)
 assets/stall/         her watercolour stall: stall-lite.glb (low-poly 3D, ~7k triangles, 250 KB; pots and flowers on the front only),
                       stall-poster.webp (the same view as a picture, shown first and on slow phones), stall-pots.webp (pot thumbnails)
 assets/logo/          the stall logo cut from her painting (sidebar, favicon, phone home-screen icon)
 config/sources.json   the feeds the robot reads and its relevance keywords
 config/ocha-profile.md  her situation, for the weekly scout
+config/push-subscriptions.json  phones that get the morning grace (sealed: only the robot can open them)
+data/daily-grace.json one gentle line + Bible verse per day (written weekly by the scout)
 data/                 written by the robot / scout (do not upload over it, see 4)
 scripts/              the robot's Python code
 apps-script/Code.gs   the Drive server code (paste into Google Apps Script)
@@ -172,6 +175,14 @@ If a patch changes `apps-script/Code.gs`: open your script, replace everything w
 ## 6c. Fit labels on the radar (v2.13)
 - Every advert gets **How ready you are**: 🌱 Good bet (her strongest lane: health economics, HTA, market access, evidence synthesis, with light lab demands), 🪜 Reach, or 🎯 Long shot (a lot of hands-on lab work). Rules: `LANE` and `LAB` in `js/analyze.js`; the weekly scout can set `fit` itself, and the app trusts it.
 - "🌟 Start here" is only given to good bets; good bets lead Today, the digest and the auto-draft picker. Cached advert reads carry `v` (`AN_VERSION`); bump it when the rules change so old reads are redone.
+
+## 6d. Morning grace (v2.16)
+- **What she sees:** a small card at the top of Today, "🌸 A little grace for today": one encouraging line, a few warm words behind "Read a little more", and a short Bible verse (NABRE). Learn has a small folded card, "Little graces", with every past day. Nothing in it is about work.
+- **Where it comes from:** `data/daily-grace.json`, one item per date (Europe/London). The weekly scout (Thursdays) writes 7–10 new days and keeps at least 10 queued. If it ever runs dry, the app and the robot both rotate earlier days (same rule in `js/grace.js` `pickFor` and `scripts/send_grace.py` `pick_for`), so it never repeats on two days in a row.
+- **The notification:** the workflow's second schedule (`47 7 * * *`, about 07:47 UTC, so ~8am London in winter, ~9am in summer; GitHub can run it late) runs only the `grace` job: `scripts/send_grace.py` sends today's line (title "Good morning, Ocha 🌸", body = the line + verse reference) to every phone in `config/push-subscriptions.json`. Test it any time: Actions → Update radar and publish → Run workflow → tick "Only send today's morning grace".
+- **How a phone gets on the list:** she taps "🔔 Get this on your phone each morning" (under today's grace) or Settings → Morning grace. On iPhone this only works in the home-screen app (iOS 16.4+). The app seals the phone's push address to the robot's public key (`VAPID_PUBLIC` in `js/grace.js`) and saves it to her Drive, `99 System/push-subscription.json`. A Claude session or the weekly scout copies that sealed blob into `config/push-subscriptions.json`. If she isn't signed in to Drive in the app, Settings shows "Copy code for Ejak"; the code (`CORNELIEUR-PUSH …`) is sealed too, so chat is fine. Paste it to Claude.
+- **The one secret:** `VAPID_PRIVATE_KEY` in the repo's Settings → Secrets and variables → Actions. It signs the pushes and opens the sealed blobs. If it's ever lost or leaked: make a new key pair, put the new public key in `js/grace.js`, the private one in the secret, empty `subs`, and ask her to turn notifications off and on again.
+- **If nothing arrives:** read the `grace` job's log (it says "secret not set", "no phones yet", "sent", or "HTTP 410 = gone"). On her iPhone: Settings → Notifications → Cornelieur must be allowed, and she must have opened the home-screen icon at least once since v2.16.
 
 ## 6b. The flower stall on Today
 - Each pot is one part of the day: orange blossoms = fresh picks (radar), red tulips = applications (tracker), the succulent = Learn,

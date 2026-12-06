@@ -773,3 +773,31 @@ html[data-theme=dark] .pg-meter{background:#223033}
 .lib-keycard p{margin:0;font-size:14px}
 .lib-keyline{color:var(--forest);font-weight:600}
 .lib-keycard .row{margin-top:6px;gap:8px}
+
+/* ---- A little grace (v2.16): today's card on Today, small archive in Learn ---- */
+.grace{margin:0 0 16px;background:linear-gradient(135deg,#FDF1EE 0%,#F4F1EA 50%,#E7F2EF 100%);border-color:#EBD9D5}
+.grace .grace-line{font-family:var(--serif);font-size:20px;line-height:1.35;color:var(--forest);margin:4px 0 8px}
+.grace-verse{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink);margin:8px 0 0}
+.grace-verse a{font-style:normal;font-family:var(--sans);font-size:13px;text-decoration:none}
+.grace-quote{font-family:var(--serif);font-size:15px}
+.grace-more summary,.grace-archive summary,.grace-item summary{cursor:pointer;color:var(--indigo);font-size:13.5px}
+.grace-more p{margin:6px 0}
+.grace-bell:empty{display:none}
+.grace-bell{margin-top:10px}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--indigo);font-weight:600;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.grace-archive{margin:16px 0 4px;padding:14px 18px}
+.grace-archive > details > summary{list-style:none;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;color:var(--forest)}
+.grace-archive > details > summary::-webkit-details-marker{display:none}
+.grace-list{margin-top:10px;max-height:420px;overflow:auto}
+.grace-item{border-top:1px solid var(--line);padding:8px 0}
+.grace-item summary{color:var(--ink);font-size:14px}
+.grace-item p{margin:6px 0;font-size:14px}
+.grace-credit{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+html[data-theme=dark] .grace{background:linear-gradient(135deg,#2A2E30,#22313B);border-color:#2E4547}
+html[data-theme=dark] .grace .grace-line{color:#E6EFEC}
+html[data-theme=dark] .grace-verse{color:#D3DDDA}
+html[data-theme=dark] :is(.grace-more summary,.grace-archive summary,.linkbtn){color:#8FC4DC}
+html[data-theme=dark] .grace-archive > details > summary{color:#E6EFEC}
+html[data-theme=dark] .grace-item summary{color:#DCE6E3}
+.grace details,.grace-archive details{border:0;background:none;padding:0;border-radius:0}
+.grace-item{border-top:1px solid var(--line)!important;padding:8px 0!important}
