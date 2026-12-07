@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -46,7 +46,7 @@
      "name": "Sakib Saleem Yousaf",
      "openalex": "https://openalex.org/A5016361838",
      "orcid": "https://orcid.org/0000-0001-7010-4663",
-     "score": 16.1,
+     "score": 16.0,
      "n": 5,
      "papers": [
       {
@@ -75,7 +75,7 @@
      "name": "Satyajit Dey Sarker",
      "openalex": "https://openalex.org/A5012769245",
      "orcid": "https://orcid.org/0000-0003-4038-0514",
-     "score": 15.4,
+     "score": 15.5,
      "n": 10,
      "papers": [
       {
@@ -180,7 +180,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-manchester-nanomip-brca2": {
    "institutions": [
@@ -194,7 +194,7 @@
      "name": "Jonathan Richard Lloyd",
      "openalex": "https://openalex.org/A5028241795",
      "orcid": "https://orcid.org/0000-0002-0719-0498",
-     "score": 19.3,
+     "score": 19.4,
      "n": 8,
      "papers": [
       {
@@ -204,16 +204,16 @@
        "link": "https://doi.org/10.1002/smll.202500210"
       },
       {
-       "title": "Biosynthesis Parameters Control the Physicochemical and Catalytic Properties of Microbially Supported Pd Nanoparticles",
-       "year": 2024,
-       "venue": "Small",
-       "link": "https://doi.org/10.1002/smll.202311016"
-      },
-      {
        "title": "Impact of Solution Chemistry on the Biotechnological Synthesis and Properties of Palladium Nanoparticles",
        "year": 2023,
        "venue": "Johnson Matthey Technology Review",
        "link": "https://doi.org/10.1595/205651323x16813753335431"
+      },
+      {
+       "title": "Insights into the Biosynthesis of Nanoparticles by the Genus Shewanella",
+       "year": 2021,
+       "venue": "Applied and Environmental Microbiology",
+       "link": "https://doi.org/10.1128/aem.01390-21"
       }
      ],
      "senior_hint": true,
@@ -262,16 +262,16 @@
        "link": "https://doi.org/10.1002/smll.202500210"
       },
       {
-       "title": "Biosynthesis Parameters Control the Physicochemical and Catalytic Properties of Microbially Supported Pd Nanoparticles",
-       "year": 2024,
-       "venue": "Small",
-       "link": "https://doi.org/10.1002/smll.202311016"
-      },
-      {
        "title": "Low‐Temperature Exsolution of Ni–Ru Bimetallic Nanoparticles from A‐Site Deficient Double Perovskites",
        "year": 2022,
        "venue": "Small",
        "link": "https://doi.org/10.1002/smll.202107020"
+      },
+      {
+       "title": "Automating 3D Imaging of Inorganic Nanoparticles",
+       "year": 2021,
+       "venue": "Microscopy and Microanalysis",
+       "link": "https://doi.org/10.1017/s1431927621009995"
       }
      ],
      "senior_hint": false,
@@ -357,7 +357,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -521,7 +521,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -594,8 +594,8 @@
      "name": "Pierre‐Louis Toutain",
      "openalex": "https://openalex.org/A5101620231",
      "orcid": "https://orcid.org/0000-0002-8846-8892",
-     "score": 6.5,
-     "n": 5,
+     "score": 6.0,
+     "n": 4,
      "papers": [
       {
        "title": "Meta-Analysis and Physiologically-Based Modeling of the Pharmacokinetics and Pharmacodynamics of Dexamethasone in Horses",
@@ -699,7 +699,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-bham-oral-biologics-microdevice": {
    "institutions": [
@@ -757,16 +757,16 @@
        "link": "https://doi.org/10.53550/pr.2026.v45i4.019"
       },
       {
-       "title": "Interdisciplinary insights on selection, surveillance and mitigations of antimicrobial resistance dynamics on a UK dairy farm with relevance to other one health sectors",
-       "year": 2026,
-       "venue": "Frontiers in Veterinary Science",
-       "link": "https://doi.org/10.3389/fvets.2026.1829030"
-      },
-      {
        "title": "Towards One Health action for addressing antimicrobial resistance in the age of polycrisis",
        "year": 2026,
        "venue": "Nature Sustainability",
        "link": "https://doi.org/10.1038/s41893-025-01753-z"
+      },
+      {
+       "title": "Modelling the impact of wastewater flows and management practices on antimicrobial resistance in dairy farms",
+       "year": 2024,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-024-00029-4"
       }
      ],
      "senior_hint": true,
@@ -869,7 +869,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-manchester-ipp-2027": {
    "institutions": [
@@ -887,12 +887,6 @@
      "n": 9,
      "papers": [
       {
-       "title": "Current Smoking and Pharmacological Treatment Responses in Chronic Obstructive Pulmonary Disease: Not Clear-Cut",
-       "year": 2025,
-       "venue": "American Journal of Respiratory and Critical Care Medicine",
-       "link": "https://doi.org/10.1164/rccm.202504-0891le"
-      },
-      {
        "title": "Pharmacological management of COPD",
        "year": 2025,
        "venue": "La Presse Médicale",
@@ -903,6 +897,12 @@
        "year": 2025,
        "venue": "Drugs",
        "link": "https://doi.org/10.1007/s40265-025-02188-8"
+      },
+      {
+       "title": "Call to Action: How Can We Promote the Development of New Pharmacologic Treatments in Chronic Obstructive Pulmonary Disease?",
+       "year": 2024,
+       "venue": "American Journal of Respiratory and Critical Care Medicine",
+       "link": "https://doi.org/10.1164/rccm.202311-2180pp"
       }
      ],
      "senior_hint": true,
@@ -912,7 +912,7 @@
      "name": "Michael Hughes",
      "openalex": "https://openalex.org/A5010681869",
      "orcid": "https://orcid.org/0000-0003-3361-4909",
-     "score": 4.5,
+     "score": 4.6,
      "n": 4,
      "papers": [
       {
@@ -1046,7 +1046,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-portsmouth-islet-signalling": {
    "institutions": [
@@ -1224,7 +1224,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-cambridge-bbsrc-dtp-2027": {
    "institutions": [
@@ -1238,7 +1238,7 @@
      "name": "David Fairen‐Jiménez",
      "openalex": "https://openalex.org/A5081651773",
      "orcid": "https://orcid.org/0000-0002-5013-1194",
-     "score": 22.1,
+     "score": 22.0,
      "n": 10,
      "papers": [
       {
@@ -1401,7 +1401,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-nottingham-bbsrc-dtp-2027": {
    "institutions": [
@@ -1450,7 +1450,7 @@
      "name": "Mahdi Bodaghi",
      "openalex": "https://openalex.org/A5043306953",
      "orcid": "https://orcid.org/0000-0002-0707-944X",
-     "score": 14.7,
+     "score": 14.8,
      "n": 8,
      "papers": [
       {
@@ -1584,7 +1584,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-ucl-amr-cdt-2027": {
    "institutions": [
@@ -1599,7 +1599,7 @@
      "name": "Magnus Unemo",
      "openalex": "https://openalex.org/A5069892567",
      "orcid": "https://orcid.org/0000-0003-1710-2081",
-     "score": 19.2,
+     "score": 19.1,
      "n": 17,
      "papers": [
       {
@@ -1762,7 +1762,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1774,6 +1774,35 @@
     "antimicrobial"
    ],
    "people": [
+    {
+     "name": "Ali Nokhodchi",
+     "openalex": "https://openalex.org/A5023571572",
+     "orcid": "https://orcid.org/0000-0002-3244-2482",
+     "score": 33.6,
+     "n": 18,
+     "papers": [
+      {
+       "title": "Metal, metal oxide and polymeric nanoformulations for the inhibition of bacterial quorum sensing",
+       "year": 2022,
+       "venue": "Drug Discovery Today",
+       "link": "https://doi.org/10.1016/j.drudis.2022.103392"
+      },
+      {
+       "title": "Development of a PVA/PCL/CS-Based Nanofibrous Membrane for Guided Tissue Regeneration and Controlled Delivery of Doxycycline Hydrochloride in Management of Periodontitis: In Vivo Evaluation in Rats",
+       "year": 2024,
+       "venue": "AAPS PharmSciTech",
+       "link": "https://doi.org/10.1208/s12249-024-02735-8"
+      },
+      {
+       "title": "Fabrication and evaluating the potentials of minocycline hydrochloride-loaded nanofibrous membranes in periodontal guided tissue regeneration: In vivo release and biocompatibility analysis",
+       "year": 2023,
+       "venue": "Journal of Drug Delivery Science and Technology",
+       "link": "https://doi.org/10.1016/j.jddst.2023.104919"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Sussex"
+    },
     {
      "name": "Roberto Marcello La Ragione",
      "openalex": "https://openalex.org/A5056667622",
@@ -1802,35 +1831,6 @@
      ],
      "senior_hint": true,
      "institution": "University of Surrey"
-    },
-    {
-     "name": "Ali Nokhodchi",
-     "openalex": "https://openalex.org/A5023571572",
-     "orcid": "https://orcid.org/0000-0002-3244-2482",
-     "score": 26.5,
-     "n": 15,
-     "papers": [
-      {
-       "title": "Metal, metal oxide and polymeric nanoformulations for the inhibition of bacterial quorum sensing",
-       "year": 2022,
-       "venue": "Drug Discovery Today",
-       "link": "https://doi.org/10.1016/j.drudis.2022.103392"
-      },
-      {
-       "title": "Development of a PVA/PCL/CS-Based Nanofibrous Membrane for Guided Tissue Regeneration and Controlled Delivery of Doxycycline Hydrochloride in Management of Periodontitis: In Vivo Evaluation in Rats",
-       "year": 2024,
-       "venue": "AAPS PharmSciTech",
-       "link": "https://doi.org/10.1208/s12249-024-02735-8"
-      },
-      {
-       "title": "Fabrication and evaluating the potentials of minocycline hydrochloride-loaded nanofibrous membranes in periodontal guided tissue regeneration: In vivo release and biocompatibility analysis",
-       "year": 2023,
-       "venue": "Journal of Drug Delivery Science and Technology",
-       "link": "https://doi.org/10.1016/j.jddst.2023.104919"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Sussex"
     },
     {
      "name": "William H. Gaze",
@@ -1875,16 +1875,16 @@
        "link": "https://doi.org/10.1016/j.watres.2024.122929"
       },
       {
-       "title": "Selective colonization of microplastics, wood and glass by antimicrobial-resistant and pathogenic bacteria",
-       "year": 2024,
-       "venue": "Microbiology",
-       "link": "https://doi.org/10.1099/mic.0.001506"
-      },
-      {
        "title": "A critical meta-analysis of predicted no effect concentrations for antimicrobial resistance selection in the environment",
        "year": 2024,
        "venue": "Water Research",
        "link": "https://doi.org/10.1016/j.watres.2024.122310"
+      },
+      {
+       "title": "A review of wastewater-based epidemiology for antimicrobial resistance surveillance",
+       "year": 2024,
+       "venue": "Journal of Environmental Exposure Assessment",
+       "link": "https://doi.org/10.20517/jeea.2023.29"
       }
      ],
      "senior_hint": true,
@@ -1894,7 +1894,7 @@
      "name": "Martin John Llewelyn",
      "openalex": "https://openalex.org/A5055273526",
      "orcid": "https://orcid.org/0000-0002-6811-1124",
-     "score": 14.4,
+     "score": 14.5,
      "n": 18,
      "papers": [
       {
@@ -1941,7 +1941,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -1955,8 +1955,8 @@
      "name": "Kofi Asare‐Addo",
      "openalex": "https://openalex.org/A5065872485",
      "orcid": "https://orcid.org/0000-0001-6824-5336",
-     "score": 64.9,
-     "n": 36,
+     "score": 70.0,
+     "n": 39,
      "papers": [
       {
        "title": "Chitosan nanoparticles for nasal drug delivery",
@@ -2118,7 +2118,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2224,7 +2224,7 @@
      "name": "Dov  Joseph Stekel",
      "openalex": "https://openalex.org/A5069506221",
      "orcid": "https://orcid.org/0000-0002-2492-8079",
-     "score": 8.3,
+     "score": 8.4,
      "n": 8,
      "papers": [
       {
@@ -2300,7 +2300,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2452,11 +2452,11 @@
    ],
    "reading": [
     {
-     "title": "Indole-containing pharmaceuticals: targets, pharmacological activities, and SAR studies",
-     "authors": "Wei Zeng et al.",
-     "year": 2024,
-     "link": "https://doi.org/10.1039/d3md00677h",
-     "venue": "RSC Medicinal Chemistry",
+     "title": "Pharmacological targeting of endoplasmic reticulum stress in disease",
+     "authors": "Stefan John Marciniak et al.",
+     "year": 2021,
+     "link": "https://doi.org/10.1038/s41573-021-00320-3",
+     "venue": "Nature Reviews Drug Discovery",
      "level": "start",
      "why": "Open-access review written at this university: shows how people here think about the field."
     },
@@ -2471,7 +2471,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-06"
+   "checked": "2026-12-07"
   }
  },
  "universities": {
