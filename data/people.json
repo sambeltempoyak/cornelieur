@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -75,7 +75,7 @@
      "name": "Satyajit Dey Sarker",
      "openalex": "https://openalex.org/A5012769245",
      "orcid": "https://orcid.org/0000-0003-4038-0514",
-     "score": 15.5,
+     "score": 15.4,
      "n": 10,
      "papers": [
       {
@@ -104,7 +104,7 @@
      "name": "Imran Y. Saleem",
      "openalex": "https://openalex.org/A5058060165",
      "orcid": "https://orcid.org/0000-0003-2382-6668",
-     "score": 14.1,
+     "score": 14.0,
      "n": 6,
      "papers": [
       {
@@ -180,7 +180,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-manchester-nanomip-brca2": {
    "institutions": [
@@ -204,16 +204,16 @@
        "link": "https://doi.org/10.1002/smll.202500210"
       },
       {
+       "title": "Biosynthesis Parameters Control the Physicochemical and Catalytic Properties of Microbially Supported Pd Nanoparticles",
+       "year": 2024,
+       "venue": "Small",
+       "link": "https://doi.org/10.1002/smll.202311016"
+      },
+      {
        "title": "Impact of Solution Chemistry on the Biotechnological Synthesis and Properties of Palladium Nanoparticles",
        "year": 2023,
        "venue": "Johnson Matthey Technology Review",
        "link": "https://doi.org/10.1595/205651323x16813753335431"
-      },
-      {
-       "title": "Insights into the Biosynthesis of Nanoparticles by the Genus Shewanella",
-       "year": 2021,
-       "venue": "Applied and Environmental Microbiology",
-       "link": "https://doi.org/10.1128/aem.01390-21"
       }
      ],
      "senior_hint": true,
@@ -252,8 +252,8 @@
      "name": "Sarah J. Haigh",
      "openalex": "https://openalex.org/A5080752278",
      "orcid": "https://orcid.org/0000-0001-5509-6706",
-     "score": 15.7,
-     "n": 8,
+     "score": 16.2,
+     "n": 9,
      "papers": [
       {
        "title": "Hydrogenase Mediated Biosynthesis of Catalytically Active Cu Nanoparticles",
@@ -262,16 +262,16 @@
        "link": "https://doi.org/10.1002/smll.202500210"
       },
       {
+       "title": "Biosynthesis Parameters Control the Physicochemical and Catalytic Properties of Microbially Supported Pd Nanoparticles",
+       "year": 2024,
+       "venue": "Small",
+       "link": "https://doi.org/10.1002/smll.202311016"
+      },
+      {
        "title": "Low‐Temperature Exsolution of Ni–Ru Bimetallic Nanoparticles from A‐Site Deficient Double Perovskites",
        "year": 2022,
        "venue": "Small",
        "link": "https://doi.org/10.1002/smll.202107020"
-      },
-      {
-       "title": "Automating 3D Imaging of Inorganic Nanoparticles",
-       "year": 2021,
-       "venue": "Microscopy and Microanalysis",
-       "link": "https://doi.org/10.1017/s1431927621009995"
       }
      ],
      "senior_hint": false,
@@ -310,7 +310,7 @@
      "name": "Matthew I. Gibson",
      "openalex": "https://openalex.org/A5072841592",
      "orcid": "https://orcid.org/0000-0002-8297-1278",
-     "score": 11.7,
+     "score": 11.8,
      "n": 4,
      "papers": [
       {
@@ -338,11 +338,11 @@
    ],
    "reading": [
     {
-     "title": "Nanoparticles in thermotropic and lyotropic liquid crystals",
-     "authors": "Chung‐Hao Chen et al.",
-     "year": 2025,
-     "link": "https://doi.org/10.3389/frsfm.2024.1518796",
-     "venue": "Frontiers in Soft Matter",
+     "title": "Nanoparticles in pregnancy: the next frontier in reproductive therapeutics",
+     "authors": "Natasha Pritchard et al.",
+     "year": 2020,
+     "link": "https://doi.org/10.1093/humupd/dmaa049",
+     "venue": "Human Reproduction Update",
      "level": "start",
      "why": "Open-access review written at this university: shows how people here think about the field."
     },
@@ -357,7 +357,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -521,7 +521,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -533,40 +533,11 @@
    ],
    "people": [
     {
-     "name": "Nicola Maffulli",
-     "openalex": "https://openalex.org/A5024159880",
-     "orcid": "https://orcid.org/0000-0002-5327-3702",
-     "score": 8.0,
-     "n": 9,
-     "papers": [
-      {
-       "title": "Active and passive physical therapy in patients with chronic low-back pain: a level I Bayesian network meta-analysis",
-       "year": 2025,
-       "venue": "Journal of Orthopaedics and Traumatology",
-       "link": "https://doi.org/10.1186/s10195-025-00885-4"
-      },
-      {
-       "title": "Management of Juvenile Fibromyalgia: A Level I Evidence-Based Systematic Review",
-       "year": 2025,
-       "venue": "Medical Sciences",
-       "link": "https://doi.org/10.3390/medsci13030203"
-      },
-      {
-       "title": "IS SARM – Selective Androgen Receptor Modulator: A Chance for Therapeutic Approach in Muscle-Wasting Chronic Conditions?",
-       "year": 2024,
-       "venue": "Muscles Ligaments and Tendons Journal",
-       "link": "https://doi.org/10.32098/mltj.02.2024.17"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of London"
-    },
-    {
      "name": "Michael Heinrich",
      "openalex": "https://openalex.org/A5047348736",
      "orcid": "https://orcid.org/0000-0003-2611-6303",
-     "score": 7.7,
-     "n": 6,
+     "score": 9.5,
+     "n": 7,
      "papers": [
       {
        "title": "Topical and transdermal botanical formulations of the Chinese pharmacopoeia—A review",
@@ -594,8 +565,8 @@
      "name": "Pierre‐Louis Toutain",
      "openalex": "https://openalex.org/A5101620231",
      "orcid": "https://orcid.org/0000-0002-8846-8892",
-     "score": 6.0,
-     "n": 4,
+     "score": 7.9,
+     "n": 7,
      "papers": [
       {
        "title": "Meta-Analysis and Physiologically-Based Modeling of the Pharmacokinetics and Pharmacodynamics of Dexamethasone in Horses",
@@ -610,10 +581,10 @@
        "link": "https://doi.org/10.1016/j.tips.2026.08.008"
       },
       {
-       "title": "Pharmacology, safety, efficacy and clinical uses of the COX‐2 inhibitor robenacoxib",
-       "year": 2022,
+       "title": "Pharmacokinetic–Pharmacodynamic Cutoff Values for Doxycycline in Pigs to Support the Establishment of Clinical Breakpoints for Antimicrobial Susceptibility Testing",
+       "year": 2025,
        "venue": "Journal of Veterinary Pharmacology and Therapeutics",
-       "link": "https://doi.org/10.1111/jvp.13052"
+       "link": "https://doi.org/10.1111/jvp.13511"
       }
      ],
      "senior_hint": true,
@@ -649,33 +620,56 @@
      "institution": "University College London"
     },
     {
-     "name": "Pedro Machado",
-     "openalex": "https://openalex.org/A5077451505",
-     "orcid": "https://orcid.org/0000-0002-8411-7972",
-     "score": 4.1,
+     "name": "Jingyi Gu",
+     "openalex": "https://openalex.org/A5058362192",
+     "orcid": "https://orcid.org/0000-0002-1055-4299",
+     "score": 5.0,
+     "n": 2,
+     "papers": [
+      {
+       "title": "Delivery of penetration-enhancing antioxidant polyphenol nanoparticles with Codonopsis pilosula polysaccharide microneedles for synergistic treatment of psoriasis",
+       "year": 2025,
+       "venue": "Carbohydrate Polymers",
+       "link": "https://doi.org/10.1016/j.carbpol.2025.123777"
+      },
+      {
+       "title": "Topical and transdermal botanical formulations of the Chinese pharmacopoeia—A review",
+       "year": 2024,
+       "venue": "Phytotherapy Research",
+       "link": "https://doi.org/10.1002/ptr.8286"
+      }
+     ],
+     "senior_hint": false,
+     "institution": "University of London"
+    },
+    {
+     "name": "Banaz Jalil",
+     "openalex": "https://openalex.org/A5019621013",
+     "orcid": "https://orcid.org/0000-0002-1535-3744",
+     "score": 4.8,
      "n": 3,
      "papers": [
       {
-       "title": "Efficacy and safety of pharmacological treatments in inclusion body myositis: a systematic review",
+       "title": "Delivery of penetration-enhancing antioxidant polyphenol nanoparticles with Codonopsis pilosula polysaccharide microneedles for synergistic treatment of psoriasis",
        "year": 2025,
-       "venue": "RMD Open",
-       "link": "https://doi.org/10.1136/rmdopen-2024-005176"
+       "venue": "Carbohydrate Polymers",
+       "link": "https://doi.org/10.1016/j.carbpol.2025.123777"
       },
       {
-       "title": "Efficacy of pharmacological interventions: a systematic review informing the 2023 EULAR recommendations for the management of fatigue in people with inflammatory rheumatic and musculoskeletal diseases",
-       "year": 2023,
-       "venue": "RMD Open",
-       "link": "https://doi.org/10.1136/rmdopen-2023-003349"
+       "title": "Core publications in drug discovery and natural product research",
+       "year": 2024,
+       "venue": "Frontiers in Natural Products",
+       "link": "https://doi.org/10.3389/fntpr.2024.1493720"
       },
       {
-       "title": "Efficacy of non-pharmacological interventions: a systematic review informing the 2023 EULAR recommendations for the management of fatigue in people with inflammatory rheumatic and musculoskeletal diseases",
+       "title": "From the CONSORT to the ConPhyMP statement and beyond—how to ascertain best practice",
        "year": 2023,
-       "venue": "RMD Open",
-       "link": "https://doi.org/10.1136/rmdopen-2023-003350"
+       "venue": "Frontiers in Pharmacology",
+       "link": "https://doi.org/10.3389/fphar.2023.1338710"
       }
      ],
      "senior_hint": true,
-     "institution": "University College London"
+     "institution": "University of London"
     }
    ],
    "reading": [
@@ -699,7 +693,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-bham-oral-biologics-microdevice": {
    "institutions": [
@@ -757,16 +751,16 @@
        "link": "https://doi.org/10.53550/pr.2026.v45i4.019"
       },
       {
+       "title": "Interdisciplinary insights on selection, surveillance and mitigations of antimicrobial resistance dynamics on a UK dairy farm with relevance to other one health sectors",
+       "year": 2026,
+       "venue": "Frontiers in Veterinary Science",
+       "link": "https://doi.org/10.3389/fvets.2026.1829030"
+      },
+      {
        "title": "Towards One Health action for addressing antimicrobial resistance in the age of polycrisis",
        "year": 2026,
        "venue": "Nature Sustainability",
        "link": "https://doi.org/10.1038/s41893-025-01753-z"
-      },
-      {
-       "title": "Modelling the impact of wastewater flows and management practices on antimicrobial resistance in dairy farms",
-       "year": 2024,
-       "venue": "npj Antimicrobials and Resistance",
-       "link": "https://doi.org/10.1038/s44259-024-00029-4"
       }
      ],
      "senior_hint": true,
@@ -869,7 +863,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-manchester-ipp-2027": {
    "institutions": [
@@ -1046,7 +1040,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-portsmouth-islet-signalling": {
    "institutions": [
@@ -1224,7 +1218,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-cambridge-bbsrc-dtp-2027": {
    "institutions": [
@@ -1325,7 +1319,7 @@
      "name": "Xu Chen",
      "openalex": "https://openalex.org/A5021357278",
      "orcid": "https://orcid.org/0000-0001-7793-036X",
-     "score": 9.3,
+     "score": 9.2,
      "n": 5,
      "papers": [
       {
@@ -1401,7 +1395,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-nottingham-bbsrc-dtp-2027": {
    "institutions": [
@@ -1417,6 +1411,35 @@
     "pharmacokinetics"
    ],
    "people": [
+    {
+     "name": "Vincenzo Taresco",
+     "openalex": "https://openalex.org/A5056060581",
+     "orcid": "https://orcid.org/0000-0003-4476-8233",
+     "score": 15.7,
+     "n": 7,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
     {
      "name": "Dmitry V. Volodkin",
      "openalex": "https://openalex.org/A5083341771",
@@ -1474,35 +1497,6 @@
      ],
      "senior_hint": true,
      "institution": "Nottingham Trent University"
-    },
-    {
-     "name": "Vincenzo Taresco",
-     "openalex": "https://openalex.org/A5056060581",
-     "orcid": "https://orcid.org/0000-0003-4476-8233",
-     "score": 14.6,
-     "n": 6,
-     "papers": [
-      {
-       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
-       "year": 2025,
-       "venue": "Macromolecular Bioscience",
-       "link": "https://doi.org/10.1002/mabi.202500432"
-      },
-      {
-       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
-       "year": 2024,
-       "venue": "Journal of Polymer Science",
-       "link": "https://doi.org/10.1002/pol.20240762"
-      },
-      {
-       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
-       "year": 2023,
-       "venue": "Journal of Colloid and Interface Science",
-       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Nottingham"
     },
     {
      "name": "Farooq Sher",
@@ -1584,7 +1578,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-ucl-amr-cdt-2027": {
    "institutions": [
@@ -1599,8 +1593,8 @@
      "name": "Magnus Unemo",
      "openalex": "https://openalex.org/A5069892567",
      "orcid": "https://orcid.org/0000-0003-1710-2081",
-     "score": 19.1,
-     "n": 17,
+     "score": 21.4,
+     "n": 19,
      "papers": [
       {
        "title": "Antimicrobial resistance in Neisseria gonorrhoeae and co‐infections (Vienna, Austria; 2015–2024)",
@@ -1762,7 +1756,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1778,7 +1772,7 @@
      "name": "Ali Nokhodchi",
      "openalex": "https://openalex.org/A5023571572",
      "orcid": "https://orcid.org/0000-0002-3244-2482",
-     "score": 33.6,
+     "score": 33.5,
      "n": 18,
      "papers": [
       {
@@ -1840,12 +1834,6 @@
      "n": 20,
      "papers": [
       {
-       "title": "A research agenda advancing climate change and antimicrobial resistance as interconnected issues",
-       "year": 2025,
-       "venue": "Nature Climate Change",
-       "link": "https://doi.org/10.1038/s41558-025-02507-7"
-      },
-      {
        "title": "Assessing antimicrobial resistance connectivity across One Health sectors",
        "year": 2025,
        "venue": "Nature Water",
@@ -1856,6 +1844,12 @@
        "year": 2024,
        "venue": "Water Research",
        "link": "https://doi.org/10.1016/j.watres.2024.122929"
+      },
+      {
+       "title": "A critical meta-analysis of predicted no effect concentrations for antimicrobial resistance selection in the environment",
+       "year": 2024,
+       "venue": "Water Research",
+       "link": "https://doi.org/10.1016/j.watres.2024.122310"
       }
      ],
      "senior_hint": true,
@@ -1894,7 +1888,7 @@
      "name": "Martin John Llewelyn",
      "openalex": "https://openalex.org/A5055273526",
      "orcid": "https://orcid.org/0000-0002-6811-1124",
-     "score": 14.5,
+     "score": 14.4,
      "n": 18,
      "papers": [
       {
@@ -1941,7 +1935,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -2118,7 +2112,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2137,8 +2131,8 @@
      "name": "Vincenzo Taresco",
      "openalex": "https://openalex.org/A5056060581",
      "orcid": "https://orcid.org/0000-0003-4476-8233",
-     "score": 14.6,
-     "n": 6,
+     "score": 15.7,
+     "n": 7,
      "papers": [
       {
        "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
@@ -2250,23 +2244,23 @@
      "institution": "University of Nottingham"
     },
     {
-     "name": "Eleni Axioti",
-     "openalex": "https://openalex.org/A5093864321",
-     "orcid": "https://orcid.org/0009-0006-6751-557X",
-     "score": 6.6,
-     "n": 3,
+     "name": "Philippa L. Jacob",
+     "openalex": "https://openalex.org/A5012553320",
+     "orcid": "https://orcid.org/0000-0002-2555-3168",
+     "score": 6.9,
+     "n": 4,
      "papers": [
-      {
-       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
-       "year": 2025,
-       "venue": "Macromolecular Bioscience",
-       "link": "https://doi.org/10.1002/mabi.202500432"
-      },
       {
        "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
        "year": 2024,
        "venue": "Journal of Polymer Science",
        "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
       },
       {
        "title": "Multiple drug-delivery strategies to enhance the pharmacological and toxicological properties of Mefenamic acid",
@@ -2300,7 +2294,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2372,7 +2366,7 @@
      "name": "Janet J. Maguire",
      "openalex": "https://openalex.org/A5019791662",
      "orcid": "https://orcid.org/0000-0002-9254-7040",
-     "score": 4.3,
+     "score": 4.4,
      "n": 4,
      "papers": [
       {
@@ -2471,7 +2465,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   }
  },
  "universities": {
@@ -2535,34 +2529,6 @@
      "senior_hint": true
     },
     {
-     "name": "Magnus Unemo",
-     "openalex": "https://openalex.org/A5069892567",
-     "orcid": "https://orcid.org/0000-0003-1710-2081",
-     "score": 8.5,
-     "n": 7,
-     "papers": [
-      {
-       "title": "Antimicrobial resistance in Neisseria gonorrhoeae and co‐infections (Vienna, Austria; 2015–2024)",
-       "year": 2026,
-       "venue": "Journal of the European Academy of Dermatology and Venereology",
-       "link": "https://doi.org/10.1111/jdv.70316"
-      },
-      {
-       "title": "Antimicrobial resistance in Neisseria gonorrhoeae in nine sentinel countries within the World Health Organization Enhanced Gonococcal Antimicrobial Surveillance Programme (EGASP), 2023: a retrospective observational study",
-       "year": 2025,
-       "venue": "The Lancet Regional Health - Western Pacific",
-       "link": "https://doi.org/10.1016/j.lanwpc.2025.101663"
-      },
-      {
-       "title": "Antimicrobial treatment and resistance in sexually transmitted bacterial infections",
-       "year": 2024,
-       "venue": "Nature Reviews Microbiology",
-       "link": "https://doi.org/10.1038/s41579-024-01023-3"
-      }
-     ],
-     "senior_hint": true
-    },
-    {
      "name": "Álvaro Goyanes",
      "openalex": "https://openalex.org/A5031888549",
      "orcid": "https://orcid.org/0000-0002-3378-6797",
@@ -2586,6 +2552,34 @@
        "year": 2023,
        "venue": "Advanced Materials",
        "link": "https://doi.org/10.1002/adma.202309164"
+      }
+     ],
+     "senior_hint": true
+    },
+    {
+     "name": "Magnus Unemo",
+     "openalex": "https://openalex.org/A5069892567",
+     "orcid": "https://orcid.org/0000-0003-1710-2081",
+     "score": 7.1,
+     "n": 6,
+     "papers": [
+      {
+       "title": "Antimicrobial resistance in Neisseria gonorrhoeae and co‐infections (Vienna, Austria; 2015–2024)",
+       "year": 2026,
+       "venue": "Journal of the European Academy of Dermatology and Venereology",
+       "link": "https://doi.org/10.1111/jdv.70316"
+      },
+      {
+       "title": "Antimicrobial resistance in Neisseria gonorrhoeae in nine sentinel countries within the World Health Organization Enhanced Gonococcal Antimicrobial Surveillance Programme (EGASP), 2023: a retrospective observational study",
+       "year": 2025,
+       "venue": "The Lancet Regional Health - Western Pacific",
+       "link": "https://doi.org/10.1016/j.lanwpc.2025.101663"
+      },
+      {
+       "title": "Antimicrobial treatment and resistance in sexually transmitted bacterial infections",
+       "year": 2024,
+       "venue": "Nature Reviews Microbiology",
+       "link": "https://doi.org/10.1038/s41579-024-01023-3"
       }
      ],
      "senior_hint": true
@@ -2620,7 +2614,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "King's College London": {
    "openalex": "I183935753",
@@ -2657,7 +2651,7 @@
      "name": "Khuloud T. Al‐Jamal",
      "openalex": "https://openalex.org/A5026580896",
      "orcid": "https://orcid.org/0000-0001-5165-2699",
-     "score": 7.4,
+     "score": 7.3,
      "n": 3,
      "papers": [
       {
@@ -2749,7 +2743,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "Imperial College London": {
    "openalex": "I47508984",
@@ -2783,10 +2777,66 @@
      "senior_hint": true
     },
     {
+     "name": "Aula Abbara",
+     "openalex": "https://openalex.org/A5050295216",
+     "orcid": "https://orcid.org/0000-0002-7049-8399",
+     "score": 7.4,
+     "n": 7,
+     "papers": [
+      {
+       "title": "Clinical implications of antimicrobial resistance in armed conflicts",
+       "year": 2026,
+       "venue": "The Lancet Infectious Diseases",
+       "link": "https://doi.org/10.1016/s1473-3099(26)00534-7"
+      },
+      {
+       "title": "Communicable episode 40: Antimicrobial resistance in conflict and crisis zones",
+       "year": 2025,
+       "venue": "CMI Communications",
+       "link": "https://doi.org/10.1016/j.cmicom.2025.105166"
+      },
+      {
+       "title": "Syria’s intersecting crises exacerbate antimicrobial resistance",
+       "year": 2025,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-025-00164-6"
+      }
+     ],
+     "senior_hint": true
+    },
+    {
+     "name": "Luke S. P. Moore",
+     "openalex": "https://openalex.org/A5050198943",
+     "orcid": "https://orcid.org/0000-0001-7095-7922",
+     "score": 7.2,
+     "n": 6,
+     "papers": [
+      {
+       "title": "Conflict wounds and antimicrobial resistance: a systematic review on local antimicrobials to prevent infection after extremity open fracture",
+       "year": 2026,
+       "venue": "BMJ Military Health",
+       "link": "https://doi.org/10.1136/military-2026-003255"
+      },
+      {
+       "title": "Assessment of the Prioritization of Diagnostics in National Action Plans for Antimicrobial Resistance",
+       "year": 2026,
+       "venue": "Clinical Infectious Diseases",
+       "link": "https://doi.org/10.1093/cid/ciag020"
+      },
+      {
+       "title": "The effect of geopolitical flux on antimicrobial resistance",
+       "year": 2025,
+       "venue": "Nature Medicine",
+       "link": "https://doi.org/10.1038/s41591-025-03758-9"
+      }
+     ],
+     "senior_hint": true
+    },
+    {
      "name": "Nazila Kamaly",
      "openalex": "https://openalex.org/A5052029617",
      "orcid": "https://orcid.org/0000-0002-9716-5121",
-     "score": 6.8,
+     "score": 6.9,
      "n": 3,
      "papers": [
       {
@@ -2811,86 +2861,30 @@
      "senior_hint": true
     },
     {
-     "name": "Aula Abbara",
-     "openalex": "https://openalex.org/A5050295216",
-     "orcid": "https://orcid.org/0000-0002-7049-8399",
-     "score": 6.4,
-     "n": 6,
-     "papers": [
-      {
-       "title": "Communicable episode 40: Antimicrobial resistance in conflict and crisis zones",
-       "year": 2025,
-       "venue": "CMI Communications",
-       "link": "https://doi.org/10.1016/j.cmicom.2025.105166"
-      },
-      {
-       "title": "Healthcare providers’ perspectives on antimicrobial resistance in Northwest Syria: an exploratory qualitative study",
-       "year": 2025,
-       "venue": "Frontiers in Public Health",
-       "link": "https://doi.org/10.3389/fpubh.2025.1662934"
-      },
-      {
-       "title": "Syria’s intersecting crises exacerbate antimicrobial resistance",
-       "year": 2025,
-       "venue": "npj Antimicrobials and Resistance",
-       "link": "https://doi.org/10.1038/s44259-025-00164-6"
-      }
-     ],
-     "senior_hint": true
-    },
-    {
-     "name": "Luke S. P. Moore",
-     "openalex": "https://openalex.org/A5050198943",
-     "orcid": "https://orcid.org/0000-0001-7095-7922",
-     "score": 6.3,
-     "n": 5,
-     "papers": [
-      {
-       "title": "Conflict wounds and antimicrobial resistance: a systematic review on local antimicrobials to prevent infection after extremity open fracture",
-       "year": 2026,
-       "venue": "BMJ Military Health",
-       "link": "https://doi.org/10.1136/military-2026-003255"
-      },
-      {
-       "title": "Assessment of the Prioritization of Diagnostics in National Action Plans for Antimicrobial Resistance",
-       "year": 2026,
-       "venue": "Clinical Infectious Diseases",
-       "link": "https://doi.org/10.1093/cid/ciag020"
-      },
-      {
-       "title": "The effect of geopolitical flux on antimicrobial resistance",
-       "year": 2025,
-       "venue": "Nature Medicine",
-       "link": "https://doi.org/10.1038/s41591-025-03758-9"
-      }
-     ],
-     "senior_hint": true
-    },
-    {
-     "name": "Molly M. Stevens",
-     "openalex": "https://openalex.org/A5044430674",
-     "orcid": "https://orcid.org/0000-0002-7335-266X",
-     "score": 4.9,
+     "name": "Luka Blagojevic",
+     "openalex": "https://openalex.org/A5020666849",
+     "orcid": "https://orcid.org/0000-0001-6509-3234",
+     "score": 5.0,
      "n": 2,
      "papers": [
       {
-       "title": "Nanoscale Biodegradable Printing for Designed Tuneability of Vaccine Delivery Kinetics",
+       "title": "Nanogels: A chemically versatile drug delivery platform",
        "year": 2025,
-       "venue": "Advanced Materials",
-       "link": "https://doi.org/10.1002/adma.202417290"
+       "venue": "Nano Today",
+       "link": "https://doi.org/10.1016/j.nantod.2025.102645"
       },
       {
-       "title": "Coupling Lipid Nanoparticle Structure and Automated Single‐Particle Composition Analysis to Design Phospholipase‐Responsive Nanocarriers",
-       "year": 2022,
-       "venue": "Advanced Materials",
-       "link": "https://doi.org/10.1002/adma.202200839"
+       "title": "Design, synthesis, and analysis of crosslinked polymeric nanoparticles for drug delivery applications",
+       "year": 2023,
+       "venue": "",
+       "link": "https://doi.org/10.25560/126597"
       }
      ],
-     "senior_hint": true
+     "senior_hint": false
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Nottingham": {
    "openalex": "I142263535",
@@ -2899,8 +2893,8 @@
      "name": "Vincenzo Taresco",
      "openalex": "https://openalex.org/A5056060581",
      "orcid": "https://orcid.org/0000-0003-4476-8233",
-     "score": 14.6,
-     "n": 6,
+     "score": 15.7,
+     "n": 7,
      "papers": [
       {
        "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
@@ -2983,7 +2977,7 @@
      "name": "Dov  Joseph Stekel",
      "openalex": "https://openalex.org/A5069506221",
      "orcid": "https://orcid.org/0000-0002-2492-8079",
-     "score": 8.3,
+     "score": 8.4,
      "n": 8,
      "papers": [
       {
@@ -3008,23 +3002,23 @@
      "senior_hint": true
     },
     {
-     "name": "Eleni Axioti",
-     "openalex": "https://openalex.org/A5093864321",
-     "orcid": "https://orcid.org/0009-0006-6751-557X",
-     "score": 6.6,
-     "n": 3,
+     "name": "Philippa L. Jacob",
+     "openalex": "https://openalex.org/A5012553320",
+     "orcid": "https://orcid.org/0000-0002-2555-3168",
+     "score": 6.9,
+     "n": 4,
      "papers": [
-      {
-       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
-       "year": 2025,
-       "venue": "Macromolecular Bioscience",
-       "link": "https://doi.org/10.1002/mabi.202500432"
-      },
       {
        "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
        "year": 2024,
        "venue": "Journal of Polymer Science",
        "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
       },
       {
        "title": "Multiple drug-delivery strategies to enhance the pharmacological and toxicological properties of Mefenamic acid",
@@ -3037,7 +3031,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Strathclyde": {
    "openalex": "I181647926",
@@ -3046,7 +3040,7 @@
      "name": "Brian Godman",
      "openalex": "https://openalex.org/A5100656935",
      "orcid": "https://orcid.org/0000-0001-6539-6972",
-     "score": 29.2,
+     "score": 29.7,
      "n": 32,
      "papers": [
       {
@@ -3074,7 +3068,7 @@
      "name": "Aikaterini Lalatsa",
      "openalex": "https://openalex.org/A5069328902",
      "orcid": "https://orcid.org/0000-0003-4791-7468",
-     "score": 10.2,
+     "score": 10.3,
      "n": 4,
      "papers": [
       {
@@ -3099,10 +3093,38 @@
      "senior_hint": true
     },
     {
+     "name": "Amanj Baker Kurdi",
+     "openalex": "https://openalex.org/A5019668892",
+     "orcid": "https://orcid.org/0000-0001-5036-1988",
+     "score": 9.8,
+     "n": 12,
+     "papers": [
+      {
+       "title": "Antimicrobial Resistance Across Four Iraqi Governorates: A Multicenter Cross-Sectional Surveillance Analysis With Implications for Antimicrobial Stewardship Policy and WHO AWaRe–Aligned Public Health Strategies",
+       "year": 2026,
+       "venue": "JMIR Public Health and Surveillance",
+       "link": "https://doi.org/10.2196/94436"
+      },
+      {
+       "title": "Knowledge and attitudes towards antibiotics and antimicrobial resistance among patients in rural South Africa and the implications for future policies",
+       "year": 2026,
+       "venue": "Frontiers in Pharmacology",
+       "link": "https://doi.org/10.3389/fphar.2026.1756239"
+      },
+      {
+       "title": "A Simulated Client Study on Non-Prescription Antibiotic Sales and Counselling Practices in Iraqi Nurse-Led Clinics: Implications for Antimicrobial Resistance",
+       "year": 2025,
+       "venue": "Infection and Drug Resistance",
+       "link": "https://doi.org/10.2147/idr.s533590"
+      }
+     ],
+     "senior_hint": true
+    },
+    {
      "name": "Valerie Anne Ferro",
      "openalex": "https://openalex.org/A5089950244",
      "orcid": "https://orcid.org/0000-0003-1967-3603",
-     "score": 9.3,
+     "score": 9.4,
      "n": 4,
      "papers": [
       {
@@ -3127,38 +3149,10 @@
      "senior_hint": true
     },
     {
-     "name": "Amanj Baker Kurdi",
-     "openalex": "https://openalex.org/A5019668892",
-     "orcid": "https://orcid.org/0000-0001-5036-1988",
-     "score": 8.9,
-     "n": 11,
-     "papers": [
-      {
-       "title": "Antimicrobial Resistance Across Four Iraqi Governorates: A Multicenter Cross-Sectional Surveillance Analysis With Implications for Antimicrobial Stewardship Policy and WHO AWaRe–Aligned Public Health Strategies",
-       "year": 2026,
-       "venue": "JMIR Public Health and Surveillance",
-       "link": "https://doi.org/10.2196/94436"
-      },
-      {
-       "title": "Knowledge and attitudes towards antibiotics and antimicrobial resistance among patients in rural South Africa and the implications for future policies",
-       "year": 2026,
-       "venue": "Frontiers in Pharmacology",
-       "link": "https://doi.org/10.3389/fphar.2026.1756239"
-      },
-      {
-       "title": "A Simulated Client Study on Non-Prescription Antibiotic Sales and Counselling Practices in Iraqi Nurse-Led Clinics: Implications for Antimicrobial Resistance",
-       "year": 2025,
-       "venue": "Infection and Drug Resistance",
-       "link": "https://doi.org/10.2147/idr.s533590"
-      }
-     ],
-     "senior_hint": true
-    },
-    {
      "name": "Paul Flowers",
      "openalex": "https://openalex.org/A5012589788",
      "orcid": "https://orcid.org/0000-0001-6239-5616",
-     "score": 8.9,
+     "score": 9.0,
      "n": 8,
      "papers": [
       {
@@ -3184,7 +3178,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Manchester": {
    "openalex": "I28407311",
@@ -3331,7 +3325,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "Cardiff University": {
    "openalex": "I79510175",
@@ -3478,7 +3472,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "Aston University": {
    "openalex": "I169199633",
@@ -3515,7 +3509,7 @@
      "name": "Afzal R. Mohammed",
      "openalex": "https://openalex.org/A5022107797",
      "orcid": "https://orcid.org/0000-0002-5212-3040",
-     "score": 21.4,
+     "score": 21.3,
      "n": 11,
      "papers": [
       {
@@ -3599,7 +3593,7 @@
      "name": "Paul D. Topham",
      "openalex": "https://openalex.org/A5049923344",
      "orcid": "https://orcid.org/0000-0003-4152-6976",
-     "score": 13.0,
+     "score": 13.1,
      "n": 10,
      "papers": [
       {
@@ -3625,7 +3619,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Hertfordshire": {
    "openalex": "I141584323",
@@ -3634,7 +3628,7 @@
      "name": "Rasha Abdelsalam Elshenawy",
      "openalex": "https://openalex.org/A5086480418",
      "orcid": "https://orcid.org/0000-0002-8954-0817",
-     "score": 50.1,
+     "score": 49.8,
      "n": 41,
      "papers": [
       {
@@ -3662,7 +3656,7 @@
      "name": "Zoe Aslanpour",
      "openalex": "https://openalex.org/A5077991744",
      "orcid": "https://orcid.org/0000-0002-2567-0540",
-     "score": 28.8,
+     "score": 28.6,
      "n": 20,
      "papers": [
       {
@@ -3690,7 +3684,7 @@
      "name": "Nkiruka Umaru",
      "openalex": "https://openalex.org/A5113058571",
      "orcid": "https://orcid.org/0000-0002-8378-5987",
-     "score": 16.8,
+     "score": 16.6,
      "n": 18,
      "papers": [
       {
@@ -3718,8 +3712,8 @@
      "name": "Guogang Ren",
      "openalex": "https://openalex.org/A5030306649",
      "orcid": "https://orcid.org/0000-0001-8865-1526",
-     "score": 13.7,
-     "n": 6,
+     "score": 11.6,
+     "n": 5,
      "papers": [
       {
        "title": "Applied Methods to Assess the Antimicrobial Activity of Metallic-Based Nanoparticles",
@@ -3734,77 +3728,49 @@
        "link": "https://doi.org/10.1016/j.carbpol.2022.120516"
       },
       {
-       "title": "pH Alteration in Plant-Mediated Green Synthesis and Its Resultant Impact on Antimicrobial Properties of Silver Nanoparticles (AgNPs)",
+       "title": "Efficacy of Green Cerium Oxide Nanoparticles for Potential Therapeutic Applications: Circumstantial Insight on Mechanistic Aspects",
        "year": 2022,
-       "venue": "Antibiotics",
-       "link": "https://doi.org/10.3390/antibiotics11111592"
+       "venue": "Nanomaterials",
+       "link": "https://doi.org/10.3390/nano12122117"
       }
      ],
      "senior_hint": true
     },
     {
-     "name": "Etelka Chung",
-     "openalex": "https://openalex.org/A5032723115",
-     "orcid": "https://orcid.org/0000-0001-6919-4876",
-     "score": 9.3,
+     "name": "Nada K. Sedky",
+     "openalex": "https://openalex.org/A5078839649",
+     "orcid": "https://orcid.org/0000-0002-2359-3799",
+     "score": 8.4,
      "n": 4,
      "papers": [
       {
-       "title": "Applied Methods to Assess the Antimicrobial Activity of Metallic-Based Nanoparticles",
+       "title": "Sustainable Nanomedicine: Enhancement of Asplatin’s Cytotoxicity In Vitro and In Vivo Using Green-Synthesized Zinc Oxide Nanoparticles Formed via Microwave-Assisted and Gambogic Acid-Mediated Processes",
+       "year": 2024,
+       "venue": "Molecules",
+       "link": "https://doi.org/10.3390/molecules29225327"
+      },
+      {
+       "title": "Innovative microwave-assisted biosynthesis of copper oxide nanoparticles loaded with platinum(ii) based complex for halting colon cancer: cellular, molecular, and computational investigations",
+       "year": 2024,
+       "venue": "RSC Advances",
+       "link": "https://doi.org/10.1039/d3ra08779d"
+      },
+      {
+       "title": "Retama monosperma chemical profile, green synthesis of silver nanoparticles, and antimicrobial potential: a study supported by network pharmacology and molecular docking",
        "year": 2023,
-       "venue": "Bioengineering",
-       "link": "https://doi.org/10.3390/bioengineering10111259"
-      },
-      {
-       "title": "Sustainable γ-cyclodextrin frameworks containing ultra-fine silver nanoparticles with enhanced antimicrobial efficacy",
-       "year": 2022,
-       "venue": "Carbohydrate Polymers",
-       "link": "https://doi.org/10.1016/j.carbpol.2022.120516"
-      },
-      {
-       "title": "pH Alteration in Plant-Mediated Green Synthesis and Its Resultant Impact on Antimicrobial Properties of Silver Nanoparticles (AgNPs)",
-       "year": 2022,
-       "venue": "Antibiotics",
-       "link": "https://doi.org/10.3390/antibiotics11111592"
+       "venue": "RSC Advances",
+       "link": "https://doi.org/10.1039/d3ra05116a"
       }
      ],
-     "senior_hint": false
+     "senior_hint": true
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Greenwich": {
    "openalex": "I55060895",
    "people": [
-    {
-     "name": "Dennis Douroumis",
-     "openalex": "https://openalex.org/A5090614750",
-     "orcid": "https://orcid.org/0000-0002-3782-0091",
-     "score": 16.4,
-     "n": 11,
-     "papers": [
-      {
-       "title": "Exosome-like genistein-loaded nanoparticles developed by thin-film hydration and 3D-printed Tesla microfluidic chip: A comparative study",
-       "year": 2024,
-       "venue": "International Journal of Pharmaceutics",
-       "link": "https://doi.org/10.1016/j.ijpharm.2024.123788"
-      },
-      {
-       "title": "Solid lipid nanoparticles: An effective lipid-based technology for cancer treatment",
-       "year": 2023,
-       "venue": "Journal of Drug Delivery Science and Technology",
-       "link": "https://doi.org/10.1016/j.jddst.2023.104709"
-      },
-      {
-       "title": "3D Bioprinted Alginate‐Gelatin‐Collagen Based Hydrogels Laden With Fibroblast and Keratinocyte Cells Show Potential for Regeneration of Injured Skin",
-       "year": 2026,
-       "venue": "Macromolecular Bioscience",
-       "link": "https://doi.org/10.1002/mabi.70253"
-      }
-     ],
-     "senior_hint": true
-    },
     {
      "name": "Joshua Siaw Boateng",
      "openalex": "https://openalex.org/A5033241727",
@@ -3834,29 +3800,29 @@
      "senior_hint": true
     },
     {
-     "name": "Delia Grace",
-     "openalex": "https://openalex.org/A5005472729",
-     "orcid": "https://orcid.org/0000-0002-0195-9489",
-     "score": 10.7,
-     "n": 11,
+     "name": "Dennis Douroumis",
+     "openalex": "https://openalex.org/A5090614750",
+     "orcid": "https://orcid.org/0000-0002-3782-0091",
+     "score": 15.3,
+     "n": 10,
      "papers": [
       {
-       "title": "Prevalence and Antimicrobial-Resistant Campylobacter jejuni and Campylobacter coli in Free-Range Chickens in Northwest Ethiopia",
-       "year": 2025,
-       "venue": "American Journal of Tropical Medicine and Hygiene",
-       "link": "https://doi.org/10.4269/ajtmh.24-0578"
-      },
-      {
-       "title": "Systematic Review and Meta-Analysis on Prevalence and Antimicrobial Resistance Patterns of Important Foodborne Pathogens Isolated from Retail Chicken Meat and Associated Environments in India",
-       "year": 2025,
-       "venue": "Foods",
-       "link": "https://doi.org/10.3390/foods14040555"
-      },
-      {
-       "title": "Campylobacter jejuni and Campylobacter coli infection, determinants and antimicrobial resistance patterns among under-five children with diarrhea in Amhara National Regional State, Northwest Ethiopia",
+       "title": "Exosome-like genistein-loaded nanoparticles developed by thin-film hydration and 3D-printed Tesla microfluidic chip: A comparative study",
        "year": 2024,
-       "venue": "PLoS ONE",
-       "link": "https://doi.org/10.1371/journal.pone.0304409"
+       "venue": "International Journal of Pharmaceutics",
+       "link": "https://doi.org/10.1016/j.ijpharm.2024.123788"
+      },
+      {
+       "title": "Solid lipid nanoparticles: An effective lipid-based technology for cancer treatment",
+       "year": 2023,
+       "venue": "Journal of Drug Delivery Science and Technology",
+       "link": "https://doi.org/10.1016/j.jddst.2023.104709"
+      },
+      {
+       "title": "3D Bioprinted Alginate‐Gelatin‐Collagen Based Hydrogels Laden With Fibroblast and Keratinocyte Cells Show Potential for Regeneration of Injured Skin",
+       "year": 2026,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.70253"
       }
      ],
      "senior_hint": true
@@ -3890,10 +3856,38 @@
      "senior_hint": true
     },
     {
+     "name": "Delia Grace",
+     "openalex": "https://openalex.org/A5005472729",
+     "orcid": "https://orcid.org/0000-0002-0195-9489",
+     "score": 10.0,
+     "n": 10,
+     "papers": [
+      {
+       "title": "Prevalence and Antimicrobial-Resistant Campylobacter jejuni and Campylobacter coli in Free-Range Chickens in Northwest Ethiopia",
+       "year": 2025,
+       "venue": "American Journal of Tropical Medicine and Hygiene",
+       "link": "https://doi.org/10.4269/ajtmh.24-0578"
+      },
+      {
+       "title": "Systematic Review and Meta-Analysis on Prevalence and Antimicrobial Resistance Patterns of Important Foodborne Pathogens Isolated from Retail Chicken Meat and Associated Environments in India",
+       "year": 2025,
+       "venue": "Foods",
+       "link": "https://doi.org/10.3390/foods14040555"
+      },
+      {
+       "title": "Campylobacter jejuni and Campylobacter coli infection, determinants and antimicrobial resistance patterns among under-five children with diarrhea in Amhara National Regional State, Northwest Ethiopia",
+       "year": 2024,
+       "venue": "PLoS ONE",
+       "link": "https://doi.org/10.1371/journal.pone.0304409"
+      }
+     ],
+     "senior_hint": true
+    },
+    {
      "name": "Siva Satyanarayana Kolipaka",
      "openalex": "https://openalex.org/A5094128405",
      "orcid": "https://orcid.org/0009-0002-6037-9721",
-     "score": 8.6,
+     "score": 8.5,
      "n": 4,
      "papers": [
       {
@@ -3919,7 +3913,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of West London": {
    "openalex": "I177463362",
@@ -3984,8 +3978,8 @@
      "name": "Hanieh Khalili",
      "openalex": "https://openalex.org/A5087587877",
      "orcid": "https://orcid.org/0000-0002-6612-1628",
-     "score": 10.1,
-     "n": 8,
+     "score": 8.8,
+     "n": 7,
      "papers": [
       {
        "title": "3D-printed alginate implants for sustained-release of Faricimab; fabrication and characterisation",
@@ -4066,7 +4060,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Bath": {
    "openalex": "I51601045",
@@ -4156,34 +4150,6 @@
      "senior_hint": true
     },
     {
-     "name": "Nikoletta Fotaki",
-     "openalex": "https://openalex.org/A5072811095",
-     "orcid": "https://orcid.org/0000-0003-1826-7363",
-     "score": 6.5,
-     "n": 4,
-     "papers": [
-      {
-       "title": "Performance Evaluation of Montelukast Pediatric Formulations: Part II — a PBPK Modelling Approach",
-       "year": 2022,
-       "venue": "The AAPS Journal",
-       "link": "https://doi.org/10.1208/s12248-021-00662-1"
-      },
-      {
-       "title": "Lymphatic Targeting of Flubendazole via Long-Chain Fatty Acid Nanoemulsion: Pharmacokinetic Evidence of Chylomicron-Mediated Uptake in Rats",
-       "year": 2026,
-       "venue": "ACS Omega",
-       "link": "https://doi.org/10.1021/acsomega.6c02880"
-      },
-      {
-       "title": "Transforming Treatment: The Impact of Bariatric Surgery on Oral Drug Absorption",
-       "year": 2025,
-       "venue": "Obesity Reviews",
-       "link": "https://doi.org/10.1111/obr.70044"
-      }
-     ],
-     "senior_hint": true
-    },
-    {
      "name": "Randall J. Mrsny",
      "openalex": "https://openalex.org/A5002768937",
      "orcid": "https://orcid.org/0000-0001-8505-8516",
@@ -4210,10 +4176,38 @@
       }
      ],
      "senior_hint": true
+    },
+    {
+     "name": "Nikoletta Fotaki",
+     "openalex": "https://openalex.org/A5072811095",
+     "orcid": "https://orcid.org/0000-0003-1826-7363",
+     "score": 5.0,
+     "n": 3,
+     "papers": [
+      {
+       "title": "Performance Evaluation of Montelukast Pediatric Formulations: Part II — a PBPK Modelling Approach",
+       "year": 2022,
+       "venue": "The AAPS Journal",
+       "link": "https://doi.org/10.1208/s12248-021-00662-1"
+      },
+      {
+       "title": "Lymphatic Targeting of Flubendazole via Long-Chain Fatty Acid Nanoemulsion: Pharmacokinetic Evidence of Chylomicron-Mediated Uptake in Rats",
+       "year": 2026,
+       "venue": "ACS Omega",
+       "link": "https://doi.org/10.1021/acsomega.6c02880"
+      },
+      {
+       "title": "Current challenges and future perspectives in oral absorption research: An opinion of the UNGAP network",
+       "year": 2021,
+       "venue": "Advanced Drug Delivery Reviews",
+       "link": "https://doi.org/10.1016/j.addr.2021.02.001"
+      }
+     ],
+     "senior_hint": true
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Bradford": {
    "openalex": "I139894009",
@@ -4303,7 +4297,7 @@
      "senior_hint": true
     },
     {
-     "name": "Anant R. Paradkar",
+     "name": "Anant Raghunath Paradkar",
      "openalex": "https://openalex.org/A5012634277",
      "orcid": "https://orcid.org/0000-0003-1704-9858",
      "score": 9.4,
@@ -4360,7 +4354,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Reading": {
    "openalex": "I71052956",
@@ -4369,8 +4363,8 @@
      "name": "Vitaliy V. Khutoryanskiy",
      "openalex": "https://openalex.org/A5037839028",
      "orcid": "https://orcid.org/0000-0002-7221-2630",
-     "score": 72.0,
-     "n": 30,
+     "score": 69.1,
+     "n": 29,
      "papers": [
       {
        "title": "Dynamic light scattering and transmission electron microscopy in drug delivery: a roadmap for correct characterization of nanoparticles and interpretation of results",
@@ -4422,34 +4416,6 @@
      "senior_hint": true
     },
     {
-     "name": "Adrian C. Williams",
-     "openalex": "https://openalex.org/A5022568201",
-     "orcid": "https://orcid.org/0000-0003-3654-7916",
-     "score": 10.3,
-     "n": 5,
-     "papers": [
-      {
-       "title": "Development of maleimide-modified poly(N-(2-hydroxylpropyl)methacrylamide) as a novel mucoadhesive polymer for nasal drug delivery",
-       "year": 2025,
-       "venue": "European Polymer Journal",
-       "link": "https://doi.org/10.1016/j.eurpolymj.2025.114193"
-      },
-      {
-       "title": "Synthesis of Poly (2‐hydroxyethyl ethyleneimine) and Its Mucoadhesive Film Formulations When Blended with Chitosan for Buccal Delivery of Haloperidol",
-       "year": 2025,
-       "venue": "Macromolecular Bioscience",
-       "link": "https://doi.org/10.1002/mabi.202400642"
-      },
-      {
-       "title": "Transdermal drug delivery in horses: An in vitro comparison of skin structure and permeation of two model drugs at various anatomical sites",
-       "year": 2023,
-       "venue": "Veterinary Dermatology",
-       "link": "https://doi.org/10.1111/vde.13162"
-      }
-     ],
-     "senior_hint": true
-    },
-    {
      "name": "Rosemary Hwee Mei Lim",
      "openalex": "https://openalex.org/A5018777189",
      "orcid": "https://orcid.org/0000-0003-1705-1480",
@@ -4473,6 +4439,34 @@
        "year": 2022,
        "venue": "Antibiotics",
        "link": "https://doi.org/10.3390/antibiotics11050587"
+      }
+     ],
+     "senior_hint": true
+    },
+    {
+     "name": "Adrian C. Williams",
+     "openalex": "https://openalex.org/A5022568201",
+     "orcid": "https://orcid.org/0000-0003-3654-7916",
+     "score": 8.7,
+     "n": 5,
+     "papers": [
+      {
+       "title": "Development of maleimide-modified poly(N-(2-hydroxylpropyl)methacrylamide) as a novel mucoadhesive polymer for nasal drug delivery",
+       "year": 2025,
+       "venue": "European Polymer Journal",
+       "link": "https://doi.org/10.1016/j.eurpolymj.2025.114193"
+      },
+      {
+       "title": "Transdermal drug delivery in horses: An in vitro comparison of skin structure and permeation of two model drugs at various anatomical sites",
+       "year": 2023,
+       "venue": "Veterinary Dermatology",
+       "link": "https://doi.org/10.1111/vde.13162"
+      },
+      {
+       "title": "Synthesis and Evaluation of Methacrylated Poly(2-ethyl-2-oxazoline) as a Mucoadhesive Polymer for Nasal Drug Delivery",
+       "year": 2021,
+       "venue": "ACS Applied Polymer Materials",
+       "link": "https://doi.org/10.1021/acsapm.1c01097"
       }
      ],
      "senior_hint": true
@@ -4507,7 +4501,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "University of Liverpool": {
    "openalex": "I146655781",
@@ -4516,8 +4510,8 @@
      "name": "William W. Hope",
      "openalex": "https://openalex.org/A5057302419",
      "orcid": "https://orcid.org/0000-0001-6187-878X",
-     "score": 18.3,
-     "n": 16,
+     "score": 17.1,
+     "n": 15,
      "papers": [
       {
        "title": "Antimicrobial pharmacodynamics: defining regimens of antibiotics that are safe, effective and prevent the emergence of resistance",
@@ -4544,7 +4538,7 @@
      "name": "Alison Helen Holmes",
      "openalex": "https://openalex.org/A5044991598",
      "orcid": "https://orcid.org/0000-0001-5554-5743",
-     "score": 12.5,
+     "score": 12.4,
      "n": 10,
      "papers": [
       {
@@ -4597,29 +4591,29 @@
      "senior_hint": true
     },
     {
-     "name": "Dishon  M. Muloi",
-     "openalex": "https://openalex.org/A5091256264",
-     "orcid": "https://orcid.org/0000-0002-6236-2280",
-     "score": 6.9,
+     "name": "Alex Howard",
+     "openalex": "https://openalex.org/A5106404035",
+     "orcid": "https://orcid.org/0000-0002-4195-6821",
+     "score": 7.1,
      "n": 7,
      "papers": [
       {
-       "title": "Prevalence and patterns of antimicrobial resistance among wildlife populations in Africa: a systematic review",
-       "year": 2026,
-       "venue": "npj Antimicrobials and Resistance",
-       "link": "https://doi.org/10.1038/s44259-025-00179-z"
+       "title": "Artificial intelligence and infectious diseases: tackling antimicrobial resistance, from personalised care to antibiotic discovery",
+       "year": 2025,
+       "venue": "The Lancet Infectious Diseases",
+       "link": "https://doi.org/10.1016/s1473-3099(25)00313-5"
       },
       {
-       "title": "Assessing the antimicrobial resistance testing capacity of public and private veterinary laboratories in Kenya",
-       "year": 2026,
-       "venue": "One Health Outlook",
-       "link": "https://doi.org/10.1186/s42522-025-00192-2"
+       "title": "Combining antibiotics to tackle antimicrobial resistance",
+       "year": 2025,
+       "venue": "Nature Microbiology",
+       "link": "https://doi.org/10.1038/s41564-025-01969-x"
       },
       {
-       "title": "Scaling Antimicrobial Resistance Surveillance Nationally: The Case of the Fleming Fund in Kenya",
+       "title": "Bayesian estimation of the prevalence of antimicrobial resistance: a mathematical modelling study",
        "year": 2024,
-       "venue": "One Health Cases",
-       "link": "https://doi.org/10.1079/onehealthcases.2024.0009"
+       "venue": "Journal of Antimicrobial Chemotherapy",
+       "link": "https://doi.org/10.1093/jac/dkae230"
       }
      ],
      "senior_hint": true
@@ -4654,7 +4648,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   },
   "Queen's University Belfast": {
    "openalex": "I126231945",
@@ -4663,8 +4657,8 @@
      "name": "Ryan Francis Donnelly",
      "openalex": "https://openalex.org/A5035668087",
      "orcid": "https://orcid.org/0000-0002-0766-4147",
-     "score": 49.1,
-     "n": 23,
+     "score": 47.4,
+     "n": 22,
      "papers": [
       {
        "title": "Poly (lactic-co-glycolic acid)-based microneedles for drug delivery across different biological barriers",
@@ -4691,8 +4685,8 @@
      "name": "Lalitkumar K. Vora",
      "openalex": "https://openalex.org/A5058455782",
      "orcid": "https://orcid.org/0000-0001-8106-9066",
-     "score": 26.8,
-     "n": 11,
+     "score": 27.5,
+     "n": 12,
      "papers": [
       {
        "title": "Poly (lactic-co-glycolic acid)-based microneedles for drug delivery across different biological barriers",
@@ -4747,7 +4741,7 @@
      "name": "Alejandro J. Paredes",
      "openalex": "https://openalex.org/A5070773926",
      "orcid": "https://orcid.org/0000-0002-0414-8972",
-     "score": 11.9,
+     "score": 12.0,
      "n": 6,
      "papers": [
       {
@@ -4801,12 +4795,12 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-01"
+   "checked": "2026-12-08"
   }
  },
  "report": {
   "phds": 14,
-  "calls": 59,
+  "calls": 87,
   "failed": 0
  }
 }
