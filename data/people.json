@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -180,7 +180,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-manchester-nanomip-brca2": {
    "institutions": [
@@ -281,7 +281,7 @@
      "name": "Sergei P. Fedotov",
      "openalex": "https://openalex.org/A5002550790",
      "orcid": "https://orcid.org/0000-0003-2722-4330",
-     "score": 14.5,
+     "score": 14.4,
      "n": 5,
      "papers": [
       {
@@ -357,7 +357,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -521,7 +521,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -591,7 +591,7 @@
      "institution": "University of London"
     },
     {
-     "name": "Olha Мykhailenko",
+     "name": "Olha Mykhailenko",
      "openalex": "https://openalex.org/A5054289206",
      "orcid": "https://orcid.org/0000-0003-3822-8409",
      "score": 5.6,
@@ -693,7 +693,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-bham-oral-biologics-microdevice": {
    "institutions": [
@@ -751,16 +751,16 @@
        "link": "https://doi.org/10.53550/pr.2026.v45i4.019"
       },
       {
-       "title": "Interdisciplinary insights on selection, surveillance and mitigations of antimicrobial resistance dynamics on a UK dairy farm with relevance to other one health sectors",
-       "year": 2026,
-       "venue": "Frontiers in Veterinary Science",
-       "link": "https://doi.org/10.3389/fvets.2026.1829030"
-      },
-      {
        "title": "Towards One Health action for addressing antimicrobial resistance in the age of polycrisis",
        "year": 2026,
        "venue": "Nature Sustainability",
        "link": "https://doi.org/10.1038/s41893-025-01753-z"
+      },
+      {
+       "title": "Modelling the impact of wastewater flows and management practices on antimicrobial resistance in dairy farms",
+       "year": 2024,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-024-00029-4"
       }
      ],
      "senior_hint": true,
@@ -863,7 +863,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-manchester-ipp-2027": {
    "institutions": [
@@ -1040,7 +1040,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-portsmouth-islet-signalling": {
    "institutions": [
@@ -1218,367 +1218,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
-  },
-  "scout-cambridge-bbsrc-dtp-2027": {
-   "institutions": [
-    "University of Cambridge"
-   ],
-   "topics": [
-    "drug delivery"
-   ],
-   "people": [
-    {
-     "name": "David Fairen‐Jiménez",
-     "openalex": "https://openalex.org/A5081651773",
-     "orcid": "https://orcid.org/0000-0002-5013-1194",
-     "score": 22.0,
-     "n": 10,
-     "papers": [
-      {
-       "title": "Drug Delivery With Metal–Organic Frameworks",
-       "year": 2026,
-       "venue": "Angewandte Chemie Novit",
-       "link": "https://doi.org/10.1002/anov.70037"
-      },
-      {
-       "title": "Guiding the rational design of biocompatible metal-organic frameworks for drug delivery",
-       "year": 2025,
-       "venue": "Matter",
-       "link": "https://doi.org/10.1016/j.matt.2025.101958"
-      },
-      {
-       "title": "Enhancing Drug Delivery Efficacy Through Bilayer Coating of Zirconium-Based Metal–Organic Frameworks: Sustained Release and Improved Chemical Stability and Cellular Uptake for Cancer Therapy",
-       "year": 2024,
-       "venue": "Chemistry of Materials",
-       "link": "https://doi.org/10.1021/acs.chemmater.3c02954"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Cambridge"
-    },
-    {
-     "name": "Ljiljana Fruk",
-     "openalex": "https://openalex.org/A5031178143",
-     "orcid": "https://orcid.org/0000-0003-2104-5817",
-     "score": 18.8,
-     "n": 8,
-     "papers": [
-      {
-       "title": "Drug Delivery With Metal–Organic Frameworks",
-       "year": 2026,
-       "venue": "Angewandte Chemie Novit",
-       "link": "https://doi.org/10.1002/anov.70037"
-      },
-      {
-       "title": "Hollow-core polydopamine nanocarriers for ultrasound-enhanced drug delivery",
-       "year": 2026,
-       "venue": "Nanoscale Horizons",
-       "link": "https://doi.org/10.1039/d5nh00297d"
-      },
-      {
-       "title": "A 3D spheroid model for assessing nanocarrier-based drug delivery to solid tumors",
-       "year": 2025,
-       "venue": "npj Biomedical Innovations.",
-       "link": "https://doi.org/10.1038/s44385-025-00041-x"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Cambridge"
-    },
-    {
-     "name": "Ishtiaq Ahmed",
-     "openalex": "https://openalex.org/A5037403087",
-     "orcid": "https://orcid.org/0000-0003-3005-5793",
-     "score": 9.6,
-     "n": 4,
-     "papers": [
-      {
-       "title": "A 3D spheroid model for assessing nanocarrier-based drug delivery to solid tumors",
-       "year": 2025,
-       "venue": "npj Biomedical Innovations.",
-       "link": "https://doi.org/10.1038/s44385-025-00041-x"
-      },
-      {
-       "title": "Tailoring Indocyanine Green J-Aggregates for Imaging, Cancer Phototherapy, and Drug Delivery: A Review",
-       "year": 2024,
-       "venue": "ACS Applied Bio Materials",
-       "link": "https://doi.org/10.1021/acsabm.4c00651"
-      },
-      {
-       "title": "Size-tuneable and immunocompatible polymer nanocarriers for drug delivery in pancreatic cancer",
-       "year": 2022,
-       "venue": "Nanoscale",
-       "link": "https://doi.org/10.1039/d2nr00864e"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Cambridge"
-    },
-    {
-     "name": "Xu Chen",
-     "openalex": "https://openalex.org/A5021357278",
-     "orcid": "https://orcid.org/0000-0001-7793-036X",
-     "score": 9.2,
-     "n": 5,
-     "papers": [
-      {
-       "title": "Drug Delivery With Metal–Organic Frameworks",
-       "year": 2026,
-       "venue": "Angewandte Chemie Novit",
-       "link": "https://doi.org/10.1002/anov.70037"
-      },
-      {
-       "title": "Enhancing Drug Delivery Efficacy Through Bilayer Coating of Zirconium-Based Metal–Organic Frameworks: Sustained Release and Improved Chemical Stability and Cellular Uptake for Cancer Therapy",
-       "year": 2024,
-       "venue": "Chemistry of Materials",
-       "link": "https://doi.org/10.1021/acs.chemmater.3c02954"
-      },
-      {
-       "title": "Rational Design of Metal–Organic Frameworks for Pancreatic Cancer Therapy: from Machine Learning Screening to In Vivo Efficacy",
-       "year": 2025,
-       "venue": "Advanced Materials",
-       "link": "https://doi.org/10.1002/adma.202412757"
-      }
-     ],
-     "senior_hint": false,
-     "institution": "University of Cambridge"
-    },
-    {
-     "name": "Badri Parshad",
-     "openalex": "https://openalex.org/A5030102830",
-     "orcid": "https://orcid.org/0000-0001-6496-8844",
-     "score": 9.0,
-     "n": 4,
-     "papers": [
-      {
-       "title": "Size-tuneable and immunocompatible polymer nanocarriers for drug delivery in pancreatic cancer",
-       "year": 2022,
-       "venue": "Nanoscale",
-       "link": "https://doi.org/10.1039/d2nr00864e"
-      },
-      {
-       "title": "Newer Non‐ionic A2B2‐Type Enzyme‐Responsive Amphiphiles for Drug Delivery",
-       "year": 2021,
-       "venue": "ChemMedChem",
-       "link": "https://doi.org/10.1002/cmdc.202100031"
-      },
-      {
-       "title": "Self-assembly of carbohydrate-based small amphiphiles and their applications in pathogen inhibition and drug delivery: a review",
-       "year": 2021,
-       "venue": "Materials Advances",
-       "link": "https://doi.org/10.1039/d0ma00916d"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Cambridge"
-    }
-   ],
-   "reading": [
-    {
-     "title": "Metal–organic frameworks for biological applications",
-     "authors": "Isabel Abánades Lázaro et al.",
-     "year": 2024,
-     "link": "https://doi.org/10.1038/s43586-024-00320-8",
-     "venue": "Nature Reviews Methods Primers",
-     "level": "start",
-     "why": "Open-access review written at this university: shows how people here think about the field."
-    },
-    {
-     "title": "Engineering precision nanoparticles for drug delivery",
-     "authors": "Michael J. Mitchell et al.",
-     "year": 2020,
-     "link": "https://doi.org/10.1038/s41573-020-0090-8",
-     "venue": "Nature Reviews Drug Discovery",
-     "level": "start",
-     "why": "Well-cited open-access review: a readable overview of the topic before you write to anyone."
-    }
-   ],
-   "scanned": 100,
-   "checked": "2026-12-08"
-  },
-  "scout-nottingham-bbsrc-dtp-2027": {
-   "institutions": [
-    "University of Nottingham",
-    "Nottingham Trent University"
-   ],
-   "topics": [
-    "drug delivery",
-    "pharmaceutics",
-    "formulation",
-    "nanoparticles",
-    "biopharmaceutics",
-    "pharmacokinetics"
-   ],
-   "people": [
-    {
-     "name": "Vincenzo Taresco",
-     "openalex": "https://openalex.org/A5056060581",
-     "orcid": "https://orcid.org/0000-0003-4476-8233",
-     "score": 15.7,
-     "n": 7,
-     "papers": [
-      {
-       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
-       "year": 2025,
-       "venue": "Macromolecular Bioscience",
-       "link": "https://doi.org/10.1002/mabi.202500432"
-      },
-      {
-       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
-       "year": 2024,
-       "venue": "Journal of Polymer Science",
-       "link": "https://doi.org/10.1002/pol.20240762"
-      },
-      {
-       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
-       "year": 2023,
-       "venue": "Journal of Colloid and Interface Science",
-       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Nottingham"
-    },
-    {
-     "name": "Dmitry V. Volodkin",
-     "openalex": "https://openalex.org/A5083341771",
-     "orcid": "https://orcid.org/0000-0001-7474-5329",
-     "score": 15.6,
-     "n": 10,
-     "papers": [
-      {
-       "title": "Calcium carbonate in drug delivery: functional carrier design, applications, and data-driven perspectives",
-       "year": 2025,
-       "venue": "Expert Opinion on Drug Delivery",
-       "link": "https://doi.org/10.1080/17425247.2025.2587907"
-      },
-      {
-       "title": "Hydrophilic carriers for encapsulation of hydrophobic drug cannabidiol: Vaterite CaCO3 crystals and multilayer microgels made of sustainable polymers",
-       "year": 2026,
-       "venue": "Biomaterials Advances",
-       "link": "https://doi.org/10.1016/j.bioadv.2026.214906"
-      },
-      {
-       "title": "Encapsulation Strategy Matters: Pre- and Post-Loading of Macromolecules into Surface-Supported Microgels Formed via Vaterite Templates",
-       "year": 2025,
-       "venue": "ACS Materials Au",
-       "link": "https://doi.org/10.1021/acsmaterialsau.5c00099"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "Nottingham Trent University"
-    },
-    {
-     "name": "Mahdi Bodaghi",
-     "openalex": "https://openalex.org/A5043306953",
-     "orcid": "https://orcid.org/0000-0002-0707-944X",
-     "score": 14.8,
-     "n": 8,
-     "papers": [
-      {
-       "title": "Revolutionizing drug delivery by bioinspired 4D transdermal microneedles: Advances and future horizons",
-       "year": 2024,
-       "venue": "European Polymer Journal",
-       "link": "https://doi.org/10.1016/j.eurpolymj.2024.112952"
-      },
-      {
-       "title": "Nonordered dendritic mesoporous silica nanoparticles as promising platforms for advanced methods of diagnosis and therapies",
-       "year": 2022,
-       "venue": "Materials Today Chemistry",
-       "link": "https://doi.org/10.1016/j.mtchem.2022.101144"
-      },
-      {
-       "title": "Engineering multifunctional dynamic hydrogel for biomedical and tissue regenerative applications",
-       "year": 2024,
-       "venue": "Chemical Engineering Journal",
-       "link": "https://doi.org/10.1016/j.cej.2024.150403"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "Nottingham Trent University"
-    },
-    {
-     "name": "Farooq Sher",
-     "openalex": "https://openalex.org/A5038687492",
-     "orcid": "https://orcid.org/0000-0003-2890-5912",
-     "score": 14.5,
-     "n": 8,
-     "papers": [
-      {
-       "title": "Nanotechnology in medicine revolutionizing drug delivery for cancer and viral infection treatments",
-       "year": 2024,
-       "venue": "International Journal of Pharmaceutics",
-       "link": "https://doi.org/10.1016/j.ijpharm.2024.124345"
-      },
-      {
-       "title": "Nanostructured Materials for Drug Delivery and Tissue Engineering Applications",
-       "year": 2023,
-       "venue": "Molecular Biotechnology",
-       "link": "https://doi.org/10.1007/s12033-023-00784-1"
-      },
-      {
-       "title": "Effects of intestinal flora on pharmacokinetics and pharmacodynamics of drugs",
-       "year": 2023,
-       "venue": "Drug Metabolism Reviews",
-       "link": "https://doi.org/10.1080/03602532.2023.2186313"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "Nottingham Trent University"
-    },
-    {
-     "name": "Gareth W. V. Cave",
-     "openalex": "https://openalex.org/A5000847694",
-     "orcid": "https://orcid.org/0000-0002-4167-1332",
-     "score": 12.4,
-     "n": 7,
-     "papers": [
-      {
-       "title": "Amino Acid-Coated Nanoparticles for Preservation of Cut Roses: Formulation and Performance",
-       "year": 2026,
-       "venue": "ACS Omega",
-       "link": "https://doi.org/10.1021/acsomega.6c00583"
-      },
-      {
-       "title": "Surface-Functionalised Copper Oxide Nanoparticles: A Pathway to Multidrug-Resistant Pathogen Control in Medical Devices",
-       "year": 2024,
-       "venue": "Nanomaterials",
-       "link": "https://doi.org/10.3390/nano14231899"
-      },
-      {
-       "title": "Vaterite vectors for the protection, storage and release of silver nanoparticles",
-       "year": 2022,
-       "venue": "Journal of Colloid and Interface Science",
-       "link": "https://doi.org/10.1016/j.jcis.2022.10.094"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "Nottingham Trent University"
-    }
-   ],
-   "reading": [
-    {
-     "title": "Investigating the Application of Liposomes as Drug Delivery Systems for the Diagnosis and Treatment of Cancer",
-     "authors": "Latifa W. Allahou et al.",
-     "year": 2021,
-     "link": "https://doi.org/10.1155/2021/3041969",
-     "venue": "International Journal of Biomaterials",
-     "level": "start",
-     "why": "Open-access review written at this university: shows how people here think about the field."
-    },
-    {
-     "title": "Technologies and Formulation Design of Polysaccharide-Based Hydrogels for Drug Delivery",
-     "authors": "Giulia Auriemma et al.",
-     "year": 2020,
-     "link": "https://doi.org/10.3390/molecules25143156",
-     "venue": "Molecules",
-     "level": "start",
-     "why": "Well-cited open-access review: a readable overview of the topic before you write to anyone."
-    }
-   ],
-   "scanned": 200,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-ucl-amr-cdt-2027": {
    "institutions": [
@@ -1593,7 +1233,7 @@
      "name": "Magnus Unemo",
      "openalex": "https://openalex.org/A5069892567",
      "orcid": "https://orcid.org/0000-0003-1710-2081",
-     "score": 21.4,
+     "score": 21.3,
      "n": 19,
      "papers": [
       {
@@ -1756,7 +1396,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1772,7 +1412,7 @@
      "name": "Ali Nokhodchi",
      "openalex": "https://openalex.org/A5023571572",
      "orcid": "https://orcid.org/0000-0002-3244-2482",
-     "score": 33.5,
+     "score": 33.6,
      "n": 18,
      "papers": [
       {
@@ -1935,7 +1575,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -1949,8 +1589,8 @@
      "name": "Kofi Asare‐Addo",
      "openalex": "https://openalex.org/A5065872485",
      "orcid": "https://orcid.org/0000-0001-6824-5336",
-     "score": 70.0,
-     "n": 39,
+     "score": 70.8,
+     "n": 40,
      "papers": [
       {
        "title": "Chitosan nanoparticles for nasal drug delivery",
@@ -1978,7 +1618,7 @@
      "name": "Barbara R. Conway",
      "openalex": "https://openalex.org/A5069035256",
      "orcid": "https://orcid.org/0000-0001-5570-3318",
-     "score": 50.8,
+     "score": 50.7,
      "n": 27,
      "papers": [
       {
@@ -2007,7 +1647,7 @@
      "name": "Muhammad Usman Ghori",
      "openalex": "https://openalex.org/A5072701255",
      "orcid": "https://orcid.org/0000-0003-1884-6648",
-     "score": 31.7,
+     "score": 31.6,
      "n": 15,
      "papers": [
       {
@@ -2112,7 +1752,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2131,8 +1771,8 @@
      "name": "Vincenzo Taresco",
      "openalex": "https://openalex.org/A5056060581",
      "orcid": "https://orcid.org/0000-0003-4476-8233",
-     "score": 15.7,
-     "n": 7,
+     "score": 14.6,
+     "n": 6,
      "papers": [
       {
        "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
@@ -2160,7 +1800,7 @@
      "name": "Diane A.I. Ashiru-Oredope",
      "openalex": "https://openalex.org/A5050622865",
      "orcid": "https://orcid.org/0000-0001-9579-2028",
-     "score": 9.0,
+     "score": 9.1,
      "n": 7,
      "papers": [
       {
@@ -2244,23 +1884,23 @@
      "institution": "University of Nottingham"
     },
     {
-     "name": "Philippa L. Jacob",
-     "openalex": "https://openalex.org/A5012553320",
-     "orcid": "https://orcid.org/0000-0002-2555-3168",
-     "score": 6.9,
-     "n": 4,
+     "name": "Eleni Axioti",
+     "openalex": "https://openalex.org/A5093864321",
+     "orcid": "https://orcid.org/0009-0006-6751-557X",
+     "score": 6.6,
+     "n": 3,
      "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
       {
        "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
        "year": 2024,
        "venue": "Journal of Polymer Science",
        "link": "https://doi.org/10.1002/pol.20240762"
-      },
-      {
-       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
-       "year": 2023,
-       "venue": "Journal of Colloid and Interface Science",
-       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
       },
       {
        "title": "Multiple drug-delivery strategies to enhance the pharmacological and toxicological properties of Mefenamic acid",
@@ -2294,7 +1934,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2465,7 +2105,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   }
  },
  "universities": {
@@ -4799,8 +4439,8 @@
   }
  },
  "report": {
-  "phds": 14,
-  "calls": 87,
+  "phds": 12,
+  "calls": 52,
   "failed": 0
  }
 }

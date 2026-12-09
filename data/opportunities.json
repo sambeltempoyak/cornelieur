@@ -1,22 +1,14 @@
 {
- "updated": "2026-12-08T18:17:00+00:00",
- "count": 7,
+ "updated": "2026-12-09T20:51:51+00:00",
+ "count": 8,
  "sources": [
-  {
-   "name": "Univ. of Nottingham — studentships",
-   "count": 2
-  },
-  {
-   "name": "Cambridge — Pharmacology",
-   "count": 1
-  },
   {
    "name": "Univ. of Bath",
    "count": 3
   },
   {
    "name": "Univ. of Bath",
-   "count": 1
+   "count": 2
   },
   {
    "name": "Univ. of Bath",
@@ -24,7 +16,7 @@
   },
   {
    "name": "Univ. of Bath",
-   "count": 1
+   "count": 2
   },
   {
    "name": "LSHTM",
@@ -74,8 +66,9 @@
   },
   {
    "name": "Univ. of Nottingham — studentships",
-   "count": 2,
-   "ok": true
+   "count": 0,
+   "ok": false,
+   "error": "<urlopen error timed out>"
   },
   {
    "name": "Aston University — Pharmacy",
@@ -89,7 +82,7 @@
   },
   {
    "name": "Cambridge — Pharmacology",
-   "count": 1,
+   "count": 0,
    "ok": true
   },
   {
@@ -109,7 +102,7 @@
   },
   {
    "name": "Univ. of Bath · Department for Health",
-   "count": 1,
+   "count": 2,
    "ok": true
   },
   {
@@ -139,7 +132,7 @@
   },
   {
    "name": "Univ. of Bath · Management, Specialist and Administration",
-   "count": 1,
+   "count": 2,
    "ok": true
   },
   {
@@ -599,6 +592,21 @@
   }
  ],
  "items": [
+  {
+   "id": "re76904985c98",
+   "title": "Operations Officer (Centre for 21st Century Public Health) (ED14019R)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=ED14019R",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Management, Specialist and Administration",
+   "type": "job",
+   "summary": "The UK is experiencing a growing population health challenge – an ageing society, stalling life expectancy, increasing health inequality, and a growing number of people living with a major illness. Meanwhile, approximately 40% of chronic disease deaths globally are directly linked to just four products manufactured by transnational corporations: tobacco, ultra-processed foods, alcohol, and fossil fuels. The Centre for 21st Century Public Health is a multi-disciplinary research Centre directed by Professors Gilmore and Rutter and spanning the Departments for Health, Social and Policy Sciences, Economics, Psychology, and Management. The C21PH is a globally leading centre for public health research, working closely with civil society and policymakers to improve human health and the natural systems on which it depends at the local, national, and international level. We conduct policy-relevan",
+   "published": "2026-12-09",
+   "deadline": "2027-01-04",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-09",
+   "salary": "£31,861 to £38,448"
+  },
   {
    "id": "r69852aa234f8",
    "title": "Research Associate (ED14121)",
