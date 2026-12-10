@@ -1,6 +1,6 @@
 {
  "_help": "Daily 'little grace' for Cornelieur: TWO items per date (Europe/London), slot 'morning' (~08:00; on days off ~09:30-10:00) and slot 'night' (~23:00-23:45, after her shift). 'push' {title, body} is exactly what her lock screen shows: the title (<=32 chars, max 40) is the message itself, the body (<=110, max 150) the verse, quote or saying with its source, or one more warm sentence. 'voice' rotates (verse, writer, saint, saying, affirm, soothe, encourage, blessing, smile; never the same twice running). 'line', 'words', 'verse' and 'quote' make the card on Today. 'kind' follows her week (rhythm below); a morning with kind 'dayoff' is sent late. HOW TO WRITE THEM: docs/grace-guide.md. CHECK: python3 scripts/check_grace.py (0 errors). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json). Quotes: real, exact, attributed (by + origin culture for sayings).",
- "updated": "2026-12-06",
+ "updated": "2026-12-10",
  "rhythm": {
   "tz": "Europe/London",
   "morning": "08:00 (days off ~09:30-10:00, so it never wakes her)",
@@ -553,6 +553,410 @@
     "ref": "Isaiah 26:3",
     "text": "With firm purpose you maintain peace; in peace, because of our trust in you.",
     "url": "https://bible.usccb.org/bible/isaiah/26"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "energy",
+   "voice": "encourage",
+   "push": {
+    "title": "One small step is plenty.",
+    "body": "Let the day be light on its feet. Fresh air, a song you love, then whatever comes next. 🌿"
+   },
+   "line": "A little movement can brighten a whole morning.",
+   "words": "If you feel like it, go and move a bit today, just for the energy and the good mood after. Ten easy minutes count. Then carry that lightness into your day.",
+   "verse": {
+    "ref": "Psalm 121:3",
+    "text": "He will not allow your foot to slip; or your guardian to sleep.",
+    "url": "https://bible.usccb.org/bible/psalms/121"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "night",
+   "kind": "work",
+   "theme": "appreciation",
+   "voice": "writer",
+   "push": {
+    "title": "A soft heart is a real strength.",
+    "body": "“There is no charm equal to tenderness of heart.” — Jane Austen, Emma"
+   },
+   "line": "Being gentle with people all evening is real work, and you did it.",
+   "words": "Thank you for the patience and the small kindnesses nobody wrote down. Now some of that tenderness can come back to you. Let your shoulders drop.",
+   "verse": {
+    "ref": "Psalm 139:5",
+    "text": "Behind and before you encircle me and rest your hand upon me.",
+    "url": "https://bible.usccb.org/bible/psalms/139"
+   },
+   "quote": {
+    "text": "There is no charm equal to tenderness of heart.",
+    "by": "Jane Austen",
+    "origin": "English novelist",
+    "source": "Emma (1815)"
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "perseverance",
+   "voice": "affirm",
+   "push": {
+    "title": "Showing up quietly still counts.",
+    "body": "Not every good thing gets noticed. It still happened, and it still matters."
+   },
+   "line": "What you have been building is real, even where nobody can see it yet.",
+   "words": "Seeds look like nothing for a long while, and then they don’t. The effort you keep making is going somewhere. Today only needs today’s small part of it.",
+   "verse": {
+    "ref": "Luke 1:45",
+    "text": "Blessed are you who believed that what was spoken to you by the Lord would be fulfilled.",
+    "url": "https://bible.usccb.org/bible/luke/1"
+   },
+   "quote": {
+    "text": "good in every thing",
+    "by": "William Shakespeare",
+    "origin": "English playwright",
+    "source": "As You Like It, Act 2, Scene 1",
+    "note": "The Duke, finding good even in the forest he never planned to live in."
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "slot": "night",
+   "kind": "work",
+   "theme": "comfort",
+   "voice": "soothe",
+   "push": {
+    "title": "Shoes off, shoulders down.",
+    "body": "Nothing else needs doing tonight. The world can look after itself till morning."
+   },
+   "line": "Someone else is keeping watch, so you can close your eyes.",
+   "words": "Your part of today is finished. If a thought keeps circling, tell it you’ll meet it after breakfast. One slow breath out, longer than the one in.",
+   "verse": {
+    "ref": "Psalm 121:4",
+    "text": "Behold, the guardian of Israel never slumbers nor sleeps.",
+    "url": "https://bible.usccb.org/bible/psalms/121"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "morning",
+   "kind": "church",
+   "theme": "faith",
+   "voice": "verse",
+   "push": {
+    "title": "Nothing is too big for God.",
+    "body": "“…nothing will be impossible for God.” — Luke 1:37"
+   },
+   "line": "It’s the last Sunday of Advent: the candles are lit and there is a place for you.",
+   "words": "If you’re free today, Mass could be a soft place to sit for an hour. Come tired, come late, come with nothing to say. You’re welcome as you are.",
+   "verse": {
+    "ref": "Luke 1:37",
+    "text": "…nothing will be impossible for God.",
+    "url": "https://bible.usccb.org/bible/luke/1"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "slot": "night",
+   "kind": "rest",
+   "theme": "peace",
+   "voice": "blessing",
+   "push": {
+    "title": "May this week close gently.",
+    "body": "Whatever got done is enough, and whatever didn’t can sleep too."
+   },
+   "line": "You can put the whole week down now, even the untidy bits.",
+   "words": "There’s no need to add it all up tonight. Think of one nice moment from the week, however small, and take that one to bed with you.",
+   "verse": {
+    "ref": "Psalm 139:12",
+    "text": "Darkness is not dark for you, and night shines as the day.",
+    "url": "https://bible.usccb.org/bible/psalms/139"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "hope",
+   "voice": "writer",
+   "push": {
+    "title": "Patience has a nicer name: hope.",
+    "body": "“…give it a more fascinating name, call it hope.” — Jane Austen, Sense and Sensibility"
+   },
+   "line": "Good things are on their way to you, love among them, at their own pace.",
+   "words": "Waiting isn’t empty time; things grow in it. If your body would like a stretch or a walk this morning, let it shake the sleep off and lift your mood.",
+   "verse": {
+    "ref": "Isaiah 43:19",
+    "text": "See, I am doing something new! Now it springs forth, do you not perceive it?",
+    "url": "https://bible.usccb.org/bible/isaiah/43"
+   },
+   "quote": {
+    "text": "Know your own happiness. You want nothing but patience—or give it a more fascinating name, call it hope.",
+    "by": "Jane Austen",
+    "origin": "English novelist",
+    "source": "Sense and Sensibility (1811)"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "night",
+   "kind": "work",
+   "theme": "kindness",
+   "voice": "saying",
+   "push": {
+    "title": "Kindness goes out and returns.",
+    "body": "Silih asih, silih asah, silih asuh: a Sundanese saying. Love, teach and look after one another."
+   },
+   "line": "You looked after people tonight; let something look after you now.",
+   "words": "A warm drink, a hot shower, a soft blanket: choose one. Being cared for counts just as much when you are the one doing the caring.",
+   "verse": {
+    "ref": "Psalm 121:5",
+    "text": "The LORD is your guardian; the LORD is your shade at your right hand.",
+    "url": "https://bible.usccb.org/bible/psalms/121"
+   },
+   "quote": {
+    "text": "Silih asih, silih asah, silih asuh.",
+    "by": "Sundanese saying",
+    "origin": "Sunda, West Java",
+    "source": "Sundanese paribasa",
+    "note": "Love one another, sharpen one another, look after one another."
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "joy",
+   "voice": "smile",
+   "push": {
+    "title": "Officially a slow coffee day.",
+    "body": "The lights are up all over London, and nobody is counting how long you look. ✨"
+   },
+   "line": "A day off just before Christmas: go and enjoy something sparkly.",
+   "words": "Treat yourself to a little wander, a pastry, or a whole morning under the duvet. You’ve earned every unhurried minute of it.",
+   "verse": {
+    "ref": "Luke 1:47",
+    "text": "my spirit rejoices in God my savior.",
+    "url": "https://bible.usccb.org/bible/luke/1"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "rest",
+   "voice": "soothe",
+   "push": {
+    "title": "Ordinary evenings are good too.",
+    "body": "Low lights, warm socks, nowhere to be. Let that be plenty."
+   },
+   "line": "Nothing about today needs a score.",
+   "words": "If you rested, good. If you pottered about, also good. A happy quiet mind is a fine way to end a day.",
+   "verse": {
+    "ref": "Psalm 139:3",
+    "text": "You sift through my travels and my rest; with all my ways you are familiar.",
+    "url": "https://bible.usccb.org/bible/psalms/139"
+   },
+   "quote": {
+    "text": "I had a pleasant time with my mind, for it was happy.",
+    "by": "Louisa May Alcott",
+    "origin": "American writer",
+    "source": "her childhood diary, 1843"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "strength",
+   "voice": "affirm",
+   "push": {
+    "title": "Your pace is a good pace.",
+    "body": "Flowers don’t open faster when someone watches. Steady is fine today. 🌷"
+   },
+   "line": "You keep finding your way, one honest step after another.",
+   "words": "You don’t have to see the whole road this morning. A bit of movement, if you fancy it, can clear the head and warm you up for the day.",
+   "verse": {
+    "ref": "Isaiah 43:16",
+    "text": "Thus says the LORD, who opens a way in the sea, a path in the mighty waters,…",
+    "url": "https://bible.usccb.org/bible/isaiah/43"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "night",
+   "kind": "work",
+   "theme": "comfort",
+   "voice": "verse",
+   "push": {
+    "title": "Held fast, wherever you are.",
+    "body": "“Even there your hand guides me, your right hand holds me fast.” — Psalm 139:10"
+   },
+   "line": "On the train or under the blanket, you are not on your own tonight.",
+   "words": "It’s a busy time of year, and you carried your share of it. Let the noise fade out slowly. Tomorrow is yours.",
+   "verse": {
+    "ref": "Psalm 139:10",
+    "text": "Even there your hand guides me, your right hand holds me fast.",
+    "url": "https://bible.usccb.org/bible/psalms/139"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "joy",
+   "voice": "writer",
+   "push": {
+    "title": "Nowhere better to be than here.",
+    "body": "“I like this place. And willingly could waste my time in it.” — Shakespeare, As You Like It"
+   },
+   "line": "Christmas Eve and a day off: waste a little time beautifully.",
+   "words": "Wrap up warm, buy yourself something small and lovely, sit somewhere with a nice view. You deserve a treat that has no reason at all.",
+   "verse": {
+    "ref": "Luke 2:19",
+    "text": "And Mary kept all these things, reflecting on them in her heart.",
+    "url": "https://bible.usccb.org/bible/luke/2"
+   },
+   "quote": {
+    "text": "I like this place. And willingly could waste my time in it.",
+    "by": "William Shakespeare",
+    "origin": "English playwright",
+    "source": "As You Like It, Act 2, Scene 4"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "hope",
+   "voice": "blessing",
+   "push": {
+    "title": "May a little light find you.",
+    "body": "Candles are being lit tonight, and the dark is a bit less dark."
+   },
+   "line": "It’s Christmas Eve: the night that light chose to arrive quietly.",
+   "words": "However you spend tonight, at Midnight Mass or in your pyjamas, may it feel warm. The best things often come softly, in simple places.",
+   "verse": {
+    "ref": "Luke 1:78",
+    "text": "…the daybreak from on high will visit us…",
+    "url": "https://bible.usccb.org/bible/luke/1"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "morning",
+   "kind": "church",
+   "theme": "joy",
+   "voice": "verse",
+   "push": {
+    "title": "Good news of great joy, for you.",
+    "body": "“…behold, I proclaim to you good news of great joy…” — Luke 2:10"
+   },
+   "line": "Merry Christmas, Ocha. Selamat Natal!",
+   "words": "If you can get to Mass today, the carols alone are worth it. If the day is busy, the joy is still yours; it doesn’t check attendance.",
+   "verse": {
+    "ref": "Luke 2:10",
+    "text": "Do not be afraid; for behold, I proclaim to you good news of great joy…",
+    "url": "https://bible.usccb.org/bible/luke/2"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "night",
+   "kind": "rest",
+   "theme": "peace",
+   "voice": "soothe",
+   "push": {
+    "title": "All is calm enough for sleep.",
+    "body": "Let the day settle like snow: no hurry, no noise, nothing left to carry."
+   },
+   "line": "However Christmas went, it can rest now, and so can you.",
+   "words": "Keep one small warm thing from today: a taste, a song, a smile. The rest can wait outside the door.",
+   "verse": {
+    "ref": "Luke 2:14",
+    "text": "Glory to God in the highest and on earth peace to those on whom his favor rests.",
+    "url": "https://bible.usccb.org/bible/luke/2"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "renewal",
+   "voice": "writer",
+   "push": {
+    "title": "Today starts from right here.",
+    "body": "“…it’s no use going back to yesterday, because I was a different person then.” — Lewis Carroll"
+   },
+   "line": "You’re a little wiser than yesterday, and today gets the benefit.",
+   "words": "Whatever the last few weeks looked like, you meet this morning as someone who has learned and grown. Take one good, hopeful step and let it be enough.",
+   "verse": {
+    "ref": "Psalm 121:8",
+    "text": "The LORD will guard your coming and going both now and forever.",
+    "url": "https://bible.usccb.org/bible/psalms/121"
+   },
+   "quote": {
+    "text": "it’s no use going back to yesterday, because I was a different person then.",
+    "by": "Lewis Carroll",
+    "origin": "English writer",
+    "source": "Alice’s Adventures in Wonderland (1865), ch. 10"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "night",
+   "kind": "work",
+   "theme": "worth",
+   "voice": "affirm",
+   "push": {
+    "title": "Today had your kindness in it.",
+    "body": "Someone’s evening went better because you were there. Rest on that."
+   },
+   "line": "You are easy to be glad of, and you are loved as you are.",
+   "words": "You don’t have to be more than this to be worth loving. Thank you for everything you gave today. Let sleep give a bit back.",
+   "verse": {
+    "ref": "Psalm 139:14",
+    "text": "I praise you, because I am wonderfully made; wonderful are your works!…",
+    "url": "https://bible.usccb.org/bible/psalms/139"
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "morning",
+   "kind": "church",
+   "theme": "faith",
+   "voice": "verse",
+   "push": {
+    "title": "Help knows where to find you.",
+    "body": "“My help comes from the LORD, the maker of heaven and earth.” — Psalm 121:2"
+   },
+   "line": "A quiet Sunday after Christmas: there’s a seat for you at Mass, if you’d like one.",
+   "words": "The crib is still up and the church is usually calmer today. Go for the songs, the candles or simply the sitting down.",
+   "verse": {
+    "ref": "Psalm 121:2",
+    "text": "My help comes from the LORD, the maker of heaven and earth.",
+    "url": "https://bible.usccb.org/bible/psalms/121"
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "night",
+   "kind": "rest",
+   "theme": "peace",
+   "voice": "blessing",
+   "push": {
+    "title": "May the new week come kindly.",
+    "body": "It can wait outside for now. Tonight is only for resting."
+   },
+   "line": "The week is done, and you came through it with your heart still warm.",
+   "words": "Leave the planning for daylight. Picture one small nice thing you’d like this week, and fall asleep somewhere in the middle of it.",
+   "verse": {
+    "ref": "Luke 1:79",
+    "text": "…to guide our feet into the path of peace.",
+    "url": "https://bible.usccb.org/bible/luke/1"
    }
   }
  ]
