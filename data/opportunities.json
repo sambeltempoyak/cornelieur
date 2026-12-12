@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11T23:24:03+00:00",
- "count": 7,
+ "updated": "2026-12-12T22:03:52+00:00",
+ "count": 6,
  "sources": [
   {
    "name": "Univ. of Nottingham — studentships",
@@ -9,10 +9,6 @@
   {
    "name": "Univ. of Bath",
    "count": 1
-  },
-  {
-   "name": "Univ. of Bath",
-   "count": 2
   },
   {
    "name": "Univ. of Bath",
@@ -80,7 +76,7 @@
   },
   {
    "name": "Univ. of Bath · Education & Research",
-   "count": 1,
+   "count": 0,
    "ok": true
   },
   {
@@ -90,7 +86,7 @@
   },
   {
    "name": "Univ. of Bath · Department for Health",
-   "count": 2,
+   "count": 1,
    "ok": true
   },
   {
@@ -469,21 +465,6 @@
    "location": "",
    "first_seen": "2026-12-09",
    "salary": "£31,861 to £38,448"
-  },
-  {
-   "id": "r08c63f2378c2",
-   "title": "Research Associate (ED14082)",
-   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=ED14082",
-   "org": "University of Bath",
-   "source": "Univ. of Bath · Department for Health",
-   "type": "job",
-   "summary": "About the role We are seeking a Post-Doctoral Researcher to join our Centre for Nutrition, Exercise & Metabolism (CNEM), specifically to work on the Bath MyoRhythms Project - a BBSRC-funded experiment into the effects of exercise timing on metabolic rhythms in human skeletal muscle. The individual appointed to this role will be responsible for co-ordinating tissue analysis across multiple international sites with our project collaborators, leading on biochemical analysis of tissue samples at Bath, collating and analysing all resultant data and contributing to the writing of manuscripts for publication. This individual would be working within our centre of around 35-40 individuals, with opportunity to mentor PhD students and contribute to the overall organisation of CNEM. About you Analytical skills in the biochemistry laboratory will be essential. This will include processing human tissu",
-   "published": "2026-11-10",
-   "deadline": "2026-12-11",
-   "intl": null,
-   "location": "",
-   "first_seen": "2026-12-05",
-   "salary": "£39,560 to £46,970"
   },
   {
    "id": "r3d8dfd0fb11e",
