@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-13 · "You, in 3D" on Today (v2.19)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak: put the phone-size 3D model of Ocha (made in Pawon's wardrobe workshop: Meshy model, baked face, face rig, ray-traced texture, about 30k triangles) into Cornelieur now; the full dress-up game comes later.
+- **What changed:** a new card under the stall on Today shows her in 3D (white dress, long hair, sandals): she idles, blinks by herself and smiles when tapped. The model is personal (her face), so it is **not in this repo**: it is read once from her Drive (`99 System/ocha-lite.glb`, through the Drive server) and kept in the browser cache. Without Drive the card stays hidden. Version v2.19.
+- **Files:** js/me3d.js (new), js/app.js (card + lazy import + version)
+- **Revert to:** 35b8c6b
+- **If it breaks:** the card hides itself if the file can't be read. To remove it, revert this commit. To update the model, replace `99 System/ocha-lite.glb` in Drive and change `CACHE` in js/me3d.js (e.g. `cornelieur-me-v2`) so phones fetch the new one.
+- **Needs Ejak:** nothing. Tell Ocha about the card in plain words, since she hasn't asked for it (CLAUDE.md: one feature at a time).
+
 ### 2026-12-06 · Graces that land: the notification is the message itself (v2.18)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak: review the grace notifications. They must comfort and affirm her, never stress her. She mostly reads only the few words on the lock screen, and a "Good morning" every day will teach her to skip them. Rotate the kinds (a Bible verse, reaffirming, motivating, soothing words…), since the first line decides whether it works. And anything else he'd missed.
