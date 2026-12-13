@@ -31,7 +31,7 @@ js/library.js     Library (#/library): documents, upload & read, voice, experien
 js/progress.js    Progress (#/progress): application infographic, per-application pack + to-do list, in-app reader for Claude drafts; merges Claude's Drive snapshot into S().tracker
 js/autodraft.js   "Draft with my Claude": builds the prompt (rules + advert + her Library), opens claude.ai, files the pasted pack to Drive + tracker
 js/stall.js       the 3D flower stall on Today (three.js) with painting fallback
-js/me3d.js        "You, in 3D" card on Today: her phone-size model, read from her Drive (99 System/ocha-lite.glb), never in the repo
+js/coach.js       Ocha the coach: 3D bubble on every page (greeting, Hello/Dance/Joke/Tour), model read from her Drive (99 System/ocha-coach.glb), never in the repo; prefs in localStorage cornelieur.coach
 js/jokes.js       jokes on Today
 js/grace.js       "a little grace": morning/night card on Today (led by the notification's headline), small archive in Learn, notification sign-up (seals the push subscription to the robot's key)
 assets/           stall model and pictures, logo, favicons

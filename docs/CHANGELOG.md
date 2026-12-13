@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-13 · Ocha the coach replaces "You, in 3D" (v2.20)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak wanted her as a coach, like the Little Ocha assistant idea, not a card; and the look of the ray-traced render (with shadows)
+- **What changed:** the Today card is gone. A small 3D Ocha now sits in a bubble at the side of every page. She greets once per visit, offers a short tour the first time, and a tap opens Hello / Dance / Joke / Tour. Drag her up or down, or to the other side. The model's textures now carry the light and shadows of a Cycles render and are drawn unlit, so the app matches the render. She hides behind the sign-in screen and the reader, and pauses when the tab is hidden. Version v2.20.
+- **Files:** js/coach.js (new), js/me3d.js (removed), js/app.js, css/style.css, CLAUDE.md, docs/CHANGELOG.md
+- **Revert to:** 3a235fe
+- **If it breaks:** the model is read from Drive `99 System/ocha-coach.glb` and cached as `cornelieur-coach-v1`; with no Drive she simply doesn't appear. Settings are in localStorage `cornelieur.coach` (compass.v1 untouched). Undo with `git revert` of this commit. The old `99 System/ocha-lite.glb` can stay or be deleted.
+- **Needs Ejak:** nothing. Ocha hasn't been asked about this yet: introduce her gently.
+
 ### 2026-12-13 · "You, in 3D" on Today (v2.19)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak: put the phone-size 3D model of Ocha (made in Pawon's wardrobe workshop: Meshy model, baked face, face rig, ray-traced texture, about 30k triangles) into Cornelieur now; the full dress-up game comes later.

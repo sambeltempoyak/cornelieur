@@ -808,3 +808,26 @@ html[data-theme=dark] .grace.grace-night{background:linear-gradient(135deg,#232A
 /* v2.18: the notification's headline on top, the longer line under it */
 .grace .grace-sub,.grace-item .grace-sub{font-size:15.5px;line-height:1.45;color:var(--ink);margin:0 0 8px}
 html[data-theme=dark] :is(.grace .grace-sub,.grace-item .grace-sub){color:#D3DDDA}
+
+/* Ocha, the coach (js/coach.js): a bubble at the side, a small menu, a speech card */
+.coach{position:fixed;right:10px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none}
+.coach.in{opacity:1;transform:none}
+.coach [hidden]{display:none!important}
+.coach.left{right:auto;left:10px;align-items:flex-start}
+.coach.away{opacity:0;visibility:hidden}
+.coach-bub{order:3;pointer-events:auto;width:104px;height:144px;padding:0;border:0;border-radius:52px 52px 40px 40px;background:radial-gradient(circle at 50% 35%,#fff 0%,var(--cream) 70%);box-shadow:var(--shadow);cursor:grab;touch-action:none}
+.coach-bub canvas{width:100%;height:100%;display:block;border-radius:inherit}
+.coach-menu{order:2;pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:200px}
+.coach.left .coach-menu{justify-content:flex-start}
+.coach-menu button{border:0;border-radius:999px;padding:7px 14px;font:600 13px var(--sans);color:var(--ink);background:var(--mint);box-shadow:var(--shadow);cursor:pointer;animation:coachPop .25s calc(var(--i) * 50ms) both}
+.coach-menu button:nth-child(2){background:var(--blush)}.coach-menu button:nth-child(3){background:var(--cream)}.coach-menu button:nth-child(4){background:var(--sky)}
+@keyframes coachPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.coach-say{order:1;pointer-events:auto;max-width:240px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 12px;font-size:14px;line-height:1.45}
+.coach-say p{margin:0}
+.coach-acts{display:flex;gap:6px;margin-top:8px}.coach-acts:empty{display:none}
+.coach-spot{outline:3px solid var(--blush);outline-offset:2px;border-radius:10px}
+html[data-theme=dark] .coach-say{background:#1D2829;color:#DCE6E3;border-color:#2A3638}
+html[data-theme=dark] .coach-bub{background:radial-gradient(circle at 50% 35%,#3a4547 0%,#1D2829 75%)}
+@media (min-width:761px){.coach{bottom:24px!important}}
+@media (max-width:760px){.coach-bub{width:88px;height:122px}}
+@media (prefers-reduced-motion:reduce){.coach,.coach-menu button{transition:none;animation:none}}

@@ -233,7 +233,6 @@ async function renderHome(el) {
     </div>
     <div class="stall-card" id="stallCard" aria-live="polite"></div>
   </section>
-  <section class="card me3d" id="me3d" hidden aria-label="You, in 3D"></section>
   ${low ? `<p class="muted lieur-enough" style="text-align:center;margin:14px 0 4px">That’s all for today. The rest of the stall will wait for you. 🌙</p>` : `
   <section class="card joke" id="card-relief" style="margin-bottom:16px">
     <div class="joke-ico">💊</div>
@@ -270,7 +269,6 @@ async function renderHome(el) {
     <div class="eyebrow">${pot('paper', 'xs')}Paper of the day</div>
     <div id="homePaper"><p class="muted">Finding one open-access review in your interests…</p></div>
   </section>`}`;
-  import('./me3d.js').then(m => m.mountMe(document.getElementById('me3d'))).catch(() => {});
   fromClaude(el);
   mountTodayGrace($('#graceToday', el));
 
@@ -368,7 +366,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.19 · 13 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v2.20 · 13 Dec 2026</small></h3>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
@@ -566,5 +564,6 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('cornelieur:signedout', () => { sessionStorage.removeItem(GATE_SKIP); gate(); });
 
 route();
+import('./coach.js').then(m => m.startCoach()).catch(() => {});
 if (localStorage.getItem(PAIR_KEY) && !signedInGh()) waitForHandOver();
 loadPublicUrl().then(() => (document.querySelector('.gate') ? true : gate())).then(shown => { if (!shown) initSync(); }).catch(() => initSync());
