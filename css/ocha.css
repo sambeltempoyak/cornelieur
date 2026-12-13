@@ -1,0 +1,116 @@
+/* little-ocha/assistant.css — Little Ocha, Cornelieur's little assistant. Uses the app's own palette tokens. */
+.lo-root{--lo-ink:var(--ink,#2B3A3C);--lo-forest:var(--forest,#34474A);--lo-blush:var(--blush,#F2A2A2);--lo-paper:var(--paper,#F8F4F1);
+  --lo-warm:var(--g-warm,linear-gradient(135deg,#F2A2A2,#F7CBC3 48%,#C5E3DE));--lo-deep:var(--g-deep,linear-gradient(160deg,#5E7F69,#52809A));
+  --lo-card:rgba(255,255,255,.97);--lo-sans:var(--sans,Inter,system-ui,sans-serif);--lo-serif:var(--serif,Georgia,serif)}
+
+/* ---- the bubble (like the iPhone's floating circle) ---- */
+#lo-bubble{position:fixed;z-index:45;left:0;top:0;width:62px;height:62px;border-radius:50%;padding:0;border:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle at 50% 30%,#FFF9F5 0,#F9E1DA 62%,#F2C9C2 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 0 4.5px rgba(242,162,162,.55),0 10px 24px rgba(52,71,74,.26);
+  transition:opacity .45s,transform .3s cubic-bezier(.3,1.5,.5,1),left .38s cubic-bezier(.3,1.35,.5,1),top .25s ease-out;opacity:0}
+#lo-bubble.ready{opacity:1}
+#lo-bubble.rest{opacity:.64;transform:scale(.9)}
+#lo-bubble.drag{transition:opacity .2s,transform .2s;cursor:grabbing;transform:scale(1.1);opacity:1}
+#lo-bubble.away{opacity:0;transform:scale(.4);pointer-events:none}
+#lo-bubble canvas,#lo-bubble img{width:100%;height:100%;display:block;pointer-events:none}
+#lo-bubble .lo-dot{position:absolute;top:5px;right:6px;width:13px;height:13px;border-radius:50%;background:#F28C8C;box-shadow:0 0 0 2px #fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#lo-bubble.has-tip .lo-dot{transform:scale(1);animation:lo-pulse 1.8s ease-in-out infinite}
+body.reading #lo-bubble,body.lo-hide #lo-bubble{display:none}
+
+/* ---- the stage ---- */
+#lo-stage{position:fixed;inset:0;z-index:190;display:none;font-family:var(--lo-sans);color:var(--lo-ink)}
+#lo-stage.on{display:block}
+.lo-backdrop{position:absolute;inset:0;opacity:0;transition:opacity .4s;
+  background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(252,236,232,.78),rgba(240,214,210,.55) 55%,rgba(43,58,60,.55));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#lo-stage.show .lo-backdrop{opacity:1}
+.lo-scene{position:absolute;left:0;right:0;margin:0 auto;bottom:calc(132px + env(safe-area-inset-bottom));width:min(100vw,440px);height:min(62vh,540px);
+  transition:transform .42s cubic-bezier(.3,1.25,.5,1),opacity .3s;pointer-events:none}
+.lo-scene canvas,.lo-scene img{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 93%,transparent);mask-image:linear-gradient(#000 93%,transparent)}
+.lo-scene img{object-fit:contain;object-position:50% 100%}
+.lo-shadow{position:absolute;left:50%;bottom:3%;width:34%;height:5%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(52,71,74,.30),transparent);pointer-events:none}
+.lo-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--lo-forest);font-size:19px;line-height:40px;box-shadow:0 4px 14px rgba(43,58,60,.18);cursor:pointer;opacity:0;transition:opacity .3s}
+#lo-stage.show .lo-close{opacity:1}
+
+/* halo and pie menu around her head (The Sims style) */
+.lo-halo{position:absolute;left:0;top:0;width:156px;height:156px;margin:-78px 0 0 -78px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.3);transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1);
+  background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.18) 58%,rgba(255,255,255,0) 70%);border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 36px rgba(242,162,162,.55),inset 0 0 18px rgba(255,255,255,.6)}
+.lo-pie.on~.lo-halo,.lo-halo.on{opacity:1;transform:scale(1)}
+.lo-pie{position:absolute;inset:0;pointer-events:none}
+.lo-opt{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer;
+  padding:8px 15px 8px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.95);color:var(--lo-forest);
+  font:650 14.5px/1 var(--lo-sans);box-shadow:0 6px 18px rgba(43,58,60,.2);opacity:0;transform:translate(-50%,-50%) scale(.2);
+  transition:opacity .25s,transform .42s cubic-bezier(.3,1.6,.5,1),background .2s}
+.lo-opt .ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:var(--lo-warm)}
+.lo-pie.on .lo-opt{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.lo-opt:hover,.lo-opt:focus-visible,.lo-opt.hot{background:#fff;transform:translate(-50%,-50%) scale(1.07)!important;outline:none;box-shadow:0 0 0 3px rgba(242,162,162,.6),0 8px 20px rgba(43,58,60,.22)}
+.lo-opt.picked{transform:translate(-50%,-50%) scale(1.15)!important}
+.lo-pie.leaving .lo-opt:not(.picked){opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.lo-pie.leaving .lo-opt.picked{opacity:0;transition-delay:.18s}
+
+/* dialogue card */
+.lo-talk{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:22px 18px 14px;border-radius:20px;
+  background:var(--lo-card);border:1px solid #fff;box-shadow:0 14px 34px rgba(43,58,60,.22);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .35s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+.lo-talk.on{opacity:1;transform:none}
+.lo-name{position:absolute;top:-13px;left:16px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--lo-warm);color:#5A3436;font:700 12.5px/1.2 var(--lo-sans);letter-spacing:.02em;box-shadow:0 3px 10px rgba(242,162,162,.45)}
+.lo-count{position:absolute;top:-11px;right:16px;padding:3px 9px;border-radius:999px;background:var(--lo-forest);color:#fff;font:600 11.5px/1.3 var(--lo-sans)}
+.lo-text{margin:0;min-height:2.9em;font:500 17.5px/1.45 var(--lo-serif);color:var(--lo-ink)}
+.lo-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lo-choices:empty{display:none}
+.lo-choices button{border:0;border-radius:999px;padding:10px 16px;font:650 14px/1 var(--lo-sans);background:var(--lo-paper);color:var(--lo-forest);box-shadow:inset 0 0 0 1px rgba(52,71,74,.14);cursor:pointer}
+.lo-choices button.main{background:var(--lo-deep);color:#fff;box-shadow:none}
+.lo-next{position:absolute;right:16px;bottom:9px;color:#E58B8B;font-size:13px;opacity:0;animation:lo-bob 1s ease-in-out infinite}
+.lo-talk.wait .lo-next{opacity:1}
+
+/* hug, hearts, notes */
+.lo-glow{position:fixed;inset:0;z-index:189;pointer-events:none;opacity:0;transition:opacity .5s;
+  box-shadow:inset 0 0 90px 36px rgba(242,162,162,.55),inset 0 0 220px 60px rgba(247,203,195,.45)}
+.lo-glow.on{opacity:1}
+.lo-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lo-fx i{position:absolute;font-style:normal;font-size:24px;animation:lo-float 1.9s ease-out forwards;opacity:0}
+.lo-hugword{position:absolute;left:50%;top:16%;transform:translate(-50%,0) scale(.6);font:650 30px/1 var(--lo-serif);color:#fff;text-shadow:0 2px 14px rgba(229,120,120,.75);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.lo-hugword.on{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* ---- tutorial coach: spotlight + small Little Ocha beside her card ---- */
+#lo-spot{position:fixed;z-index:185;left:0;top:0;width:0;height:0;border-radius:16px;pointer-events:none;display:none;
+  box-shadow:0 0 0 9999px rgba(43,58,60,.5);transition:left .35s cubic-bezier(.3,1.2,.5,1),top .35s cubic-bezier(.3,1.2,.5,1),width .35s,height .35s}
+#lo-spot.on{display:block}
+#lo-spot::after{content:'';position:absolute;inset:-6px;border-radius:20px;border:2.5px solid rgba(242,162,162,.95);animation:lo-ring 1.6s ease-in-out infinite}
+#lo-stage.coach{pointer-events:none}
+#lo-stage.coach .lo-backdrop,#lo-stage.coach .lo-close{display:none}
+#lo-stage.coach .lo-talk{pointer-events:auto;margin:0;max-width:none;left:12px;right:138px;bottom:calc(14px + env(safe-area-inset-bottom));top:auto}
+#lo-stage.coach .lo-scene{width:140px;height:190px;left:auto;right:0;margin:0;bottom:calc(4px + env(safe-area-inset-bottom));top:auto}
+#lo-stage.coach.flip .lo-talk{left:138px;right:12px}
+#lo-stage.coach.flip .lo-scene{right:auto;left:0}
+#lo-stage.coach.top .lo-talk{top:calc(14px + env(safe-area-inset-top));bottom:auto}
+#lo-stage.coach.top .lo-scene{top:calc(4px + env(safe-area-inset-top));bottom:auto}
+#lo-stage.coach .lo-text{font-size:16px;min-height:0}
+@media (min-width:900px){#lo-stage.coach .lo-talk{left:auto;right:150px;width:380px}#lo-stage.coach.flip .lo-talk{left:150px;right:auto}}
+
+/* wardrobe */
+.lo-ward{display:flex;flex-direction:column;gap:10px;width:100%}
+.lo-seg{display:inline-flex;align-self:flex-start;background:var(--lo-paper);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px rgba(52,71,74,.12)}
+.lo-seg button{box-shadow:none!important;background:transparent!important;padding:8px 16px!important}
+.lo-seg button.on{background:var(--lo-deep)!important;color:#fff!important}
+.lo-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lo-chips button{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 7px!important}
+.lo-chips button i{width:22px;height:22px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.lo-chips button.on{box-shadow:0 0 0 2px #E58B8B!important;background:#fff!important}
+.lo-wfoot{display:flex;justify-content:flex-end}
+#lo-stage.ward .lo-scene{bottom:calc(236px + env(safe-area-inset-bottom));height:min(52vh,470px)}
+html[data-theme=dark] .lo-chips button.on{background:#223033!important}
+
+html[data-theme=dark] .lo-root{--lo-card:rgba(29,40,41,.97);--lo-ink:#DCE6E3;--lo-paper:#223033}
+html[data-theme=dark] .lo-talk{border-color:#2E4547}
+html[data-theme=dark] .lo-opt{background:rgba(29,40,41,.95);border-color:#2E4547;color:#DCE6E3}
+html[data-theme=dark] .lo-choices button{color:#DCE6E3;box-shadow:inset 0 0 0 1px #2E4547}
+html[data-theme=dark] .lo-close{background:rgba(29,40,41,.9);color:#DCE6E3}
+html[data-theme=dark] .lo-backdrop{background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(64,52,56,.7),rgba(20,27,29,.78))}
+
+@keyframes lo-pulse{0%,100%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(242,140,140,.6)}50%{box-shadow:0 0 0 2px #fff,0 0 0 8px rgba(242,140,140,0)}}
+@keyframes lo-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes lo-ring{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.35;transform:scale(1.025)}}
+@keyframes lo-float{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-170px) scale(1.15) rotate(var(--r,0deg))}}
+@keyframes lo-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-12%)}}
+@keyframes lo-spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.lo-scene img.hop{animation:lo-hop .5s ease-in-out 3}.lo-scene img.spin{animation:lo-spin 1.2s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.lo-fx i{animation-duration:1.2s}#lo-spot::after{animation:none}.lo-next{animation:none}}

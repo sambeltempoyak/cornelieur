@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-13 · Little Ocha assistant, as in the draft (v2.21)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak: v2.20 had no wardrobe, no tutorial, and she didn't come out big like the Little Ocha draft. Follow the draft.
+- **What changed:** v2.20's small coach is replaced by the Little Ocha draft 4 assistant, now on the Meshy model of Ocha. A small bubble with her face; a greeting and hug when the app opens; tap and she comes out big on a stage with a menu around her head: Tutorial (this page, step by step with a spotlight, or the full tour), Greeting, Wardrobe (white dress, tank top, gym set; long hair or soft waves; saved), Dance, Joke. Version v2.21.
+- **Files:** js/ocha/ (assistant.js, coach.js, lines.js, view3.js; new), css/ocha.css (new), index.html, js/app.js, css/style.css (v2.20 coach styles removed), js/coach.js (removed), CLAUDE.md, docs/CHANGELOG.md
+- **Revert to:** ae11552
+- **If it breaks:** she only appears once the Drive model loads (99 System/ocha-coach.glb, cached as cornelieur-coach-v1). Settings in localStorage cornelieur.littleOcha (compass.v1 untouched). Undo with git revert of this commit.
+- **Needs Ejak:** nothing. Ocha still hasn't been told: introduce her gently.
+
 ### 2026-12-13 · Ocha the coach replaces "You, in 3D" (v2.20)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak wanted her as a coach, like the Little Ocha assistant idea, not a card; and the look of the ray-traced render (with shadows)
