@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-13T21:27:46+00:00",
- "count": 4,
+ "updated": "2026-12-15T01:32:00+00:00",
+ "count": 6,
  "sources": [
   {
-   "name": "Univ. of Nottingham — studentships",
+   "name": "Univ. of Bath",
    "count": 2
   },
   {
    "name": "Univ. of Bath",
-   "count": 1
+   "count": 2
   },
   {
    "name": "Univ. of Bath",
@@ -51,8 +51,9 @@
   },
   {
    "name": "Univ. of Nottingham — studentships",
-   "count": 2,
-   "ok": true
+   "count": 0,
+   "ok": false,
+   "error": "<urlopen error timed out>"
   },
   {
    "name": "Aston University — Pharmacy",
@@ -76,7 +77,7 @@
   },
   {
    "name": "Univ. of Bath · Education & Research",
-   "count": 0,
+   "count": 2,
    "ok": true
   },
   {
@@ -86,7 +87,7 @@
   },
   {
    "name": "Univ. of Bath · Department for Health",
-   "count": 1,
+   "count": 2,
    "ok": true
   },
   {
@@ -451,6 +452,36 @@
   }
  ],
  "items": [
+  {
+   "id": "rd13976b425cf",
+   "title": "Research Associate in Global Health (ED14131)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=ED14131",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Department for Health",
+   "type": "job",
+   "summary": "About the role The Department of Health is seeking to recruit a Postdoctoral Research Associate in Global Health to work collaboratively on research on medical oxygen and paediatric critical care systems in low-resource health systems. The successful candidate will work across a portfolio of projects that explore technological, data system and business model innovations in this field. We are seeking a motivated individual, that is committed to working in equitable and high-impact partnerships. The position will give you opportunities to: Lead on developing research questions, analyse and synthesize qualitative and quantitative data Develop different types of academic writing skills, including publications, policy briefs and open access toolkits Work with different types of partners, across geographical regions Broaden your global professional network The successful candidate will be supp",
+   "published": "2026-12-14",
+   "deadline": "2027-01-10",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-15",
+   "salary": "£39,560 to £46,970"
+  },
+  {
+   "id": "r3b3e42d0f4f6",
+   "title": "Research Associate (SB14134)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=SB14134",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Education & Research",
+   "type": "job",
+   "summary": "About the role You will join an exciting EPSRC-funded research project that aims to accelerate electricity grid connections, addressing real-world challenges associated with network capacity constraints and the transition towards net zero. Working closely with the Principal Investigator, academic researchers and industry partners, you will have the opportunity to: • Investigate flexible grid connection strategies and quantify their techno-economic benefits. • Contribute to high-quality journal publications, present research findings at national and international conferences, and develop evidence-based policy recommendations. • Collaborate with industry and academic partners, engage with wider stakeholders through workshops and knowledge exchange activities, and explore opportunities for follow-on research funding. As a member of Research Staff at the University of Bath, you will be encou",
+   "published": "2026-12-14",
+   "deadline": "2027-01-03",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-15",
+   "salary": "£39,560 to £46,970"
+  },
   {
    "id": "re76904985c98",
    "title": "Operations Officer (Centre for 21st Century Public Health) (ED14019R)",
