@@ -203,7 +203,7 @@
      "name": "Beth S. Woods",
      "openalex": "https://openalex.org/A5029103949",
      "orcid": "https://orcid.org/0000-0002-7669-9415",
-     "score": 10.5,
+     "score": 10.4,
      "n": 10,
      "papers": [
       {
@@ -1992,8 +1992,8 @@
      "name": "Diane A.I. Ashiru-Oredope",
      "openalex": "https://openalex.org/A5050622865",
      "orcid": "https://orcid.org/0000-0001-9579-2028",
-     "score": 10.3,
-     "n": 8,
+     "score": 9.0,
+     "n": 7,
      "papers": [
       {
        "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
@@ -2140,8 +2140,8 @@
      "name": "Anthony P. Davenport",
      "openalex": "https://openalex.org/A5060689377",
      "orcid": "https://orcid.org/0000-0002-2096-3117",
-     "score": 12.2,
-     "n": 12,
+     "score": 11.0,
+     "n": 11,
      "papers": [
       {
        "title": "The IUPHAR/BPS Guide to PHARMACOLOGY in 2026",
@@ -2195,35 +2195,6 @@
      "institution": "University of Cambridge"
     },
     {
-     "name": "Janet J. Maguire",
-     "openalex": "https://openalex.org/A5019791662",
-     "orcid": "https://orcid.org/0000-0002-9254-7040",
-     "score": 4.3,
-     "n": 4,
-     "papers": [
-      {
-       "title": "International Union of Basic and Clinical Pharmacology. CXXIII. Update on endothelin pharmacology and therapeutics",
-       "year": 2026,
-       "venue": "Pharmacological Reviews",
-       "link": "https://doi.org/10.1016/j.pharmr.2026.100170"
-      },
-      {
-       "title": "International Union of Basic and Clinical Pharmacology. CXXI. Apelin receptor pharmacology in the human cardiovascular system and emerging clinical applications",
-       "year": 2026,
-       "venue": "Pharmacological Reviews",
-       "link": "https://doi.org/10.1016/j.pharmr.2026.100130"
-      },
-      {
-       "title": "Expanding the apelin receptor pharmacological toolbox using novel fluorescent ligands",
-       "year": 2023,
-       "venue": "Frontiers in Endocrinology",
-       "link": "https://doi.org/10.3389/fendo.2023.1139121"
-      }
-     ],
-     "senior_hint": true,
-     "institution": "University of Cambridge"
-    },
-    {
      "name": "Andrea I. Luppi",
      "openalex": "https://openalex.org/A5065968159",
      "orcid": "https://orcid.org/0000-0002-3461-6431",
@@ -2250,6 +2221,35 @@
       }
      ],
      "senior_hint": false,
+     "institution": "University of Cambridge"
+    },
+    {
+     "name": "Janet J. Maguire",
+     "openalex": "https://openalex.org/A5019791662",
+     "orcid": "https://orcid.org/0000-0002-9254-7040",
+     "score": 3.2,
+     "n": 3,
+     "papers": [
+      {
+       "title": "International Union of Basic and Clinical Pharmacology. CXXI. Apelin receptor pharmacology in the human cardiovascular system and emerging clinical applications",
+       "year": 2026,
+       "venue": "Pharmacological Reviews",
+       "link": "https://doi.org/10.1016/j.pharmr.2026.100130"
+      },
+      {
+       "title": "Expanding the apelin receptor pharmacological toolbox using novel fluorescent ligands",
+       "year": 2023,
+       "venue": "Frontiers in Endocrinology",
+       "link": "https://doi.org/10.3389/fendo.2023.1139121"
+      },
+      {
+       "title": "THE CONCISE GUIDE TO PHARMACOLOGY 2021/22: G protein‐coupled receptors",
+       "year": 2021,
+       "venue": "British Journal of Pharmacology",
+       "link": "https://doi.org/10.1111/bph.15538"
+      }
+     ],
+     "senior_hint": true,
      "institution": "University of Cambridge"
     },
     {
@@ -4638,7 +4638,7 @@
  },
  "report": {
   "phds": 13,
-  "calls": 60,
+  "calls": 59,
   "failed": 0
  }
 }
