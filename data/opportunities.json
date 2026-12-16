@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-15T01:32:00+00:00",
+ "updated": "2026-12-16T02:17:09+00:00",
  "count": 6,
  "sources": [
+  {
+   "name": "Univ. of Nottingham — studentships",
+   "count": 2
+  },
   {
    "name": "Univ. of Bath",
    "count": 2
@@ -51,9 +55,8 @@
   },
   {
    "name": "Univ. of Nottingham — studentships",
-   "count": 0,
-   "ok": false,
-   "error": "<urlopen error timed out>"
+   "count": 2,
+   "ok": true
   },
   {
    "name": "Aston University — Pharmacy",
