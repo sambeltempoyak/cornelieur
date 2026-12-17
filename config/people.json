@@ -44,11 +44,13 @@
     "QMUL": "Queen Mary University of London",
     "Queen Mary": "Queen Mary University of London",
     "LSE": "London School of Economics and Political Science",
-    "City St George's": "City St George's, University of London"
+    "City St George's": "City St George's, University of London",
+    "White Rose": "University of York"
   },
   "_auto": {
     "alias LSE": "2026-12-10",
-    "alias City St George's": "2026-12-10"
+    "alias City St George's": "2026-12-10",
+    "alias White Rose": "2026-12-17"
   },
   "since_years": 5,
   "people_per_place": 5,
