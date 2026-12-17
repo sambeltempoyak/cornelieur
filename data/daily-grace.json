@@ -1,6 +1,6 @@
 {
  "_help": "Daily 'little grace' for Cornelieur: TWO items per date (Europe/London), slot 'morning' (~08:00; on days off ~09:30-10:00) and slot 'night' (~23:00-23:45, after her shift). 'push' {title, body} is exactly what her lock screen shows: the title (<=32 chars, max 40) is the message itself, the body (<=110, max 150) the verse, quote or saying with its source, or one more warm sentence. 'voice' rotates (verse, writer, saint, saying, affirm, soothe, encourage, blessing, smile; never the same twice running). 'line', 'words', 'verse' and 'quote' make the card on Today. 'kind' follows her week (rhythm below); a morning with kind 'dayoff' is sent late. HOW TO WRITE THEM: docs/grace-guide.md. CHECK: python3 scripts/check_grace.py (0 errors). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json). Quotes: real, exact, attributed (by + origin culture for sayings).",
- "updated": "2026-12-10",
+ "updated": "2026-12-17",
  "rhythm": {
   "tz": "Europe/London",
   "morning": "08:00 (days off ~09:30-10:00, so it never wakes her)",
@@ -957,6 +957,295 @@
     "ref": "Luke 1:79",
     "text": "…to guide our feet into the path of peace.",
     "url": "https://bible.usccb.org/bible/luke/1"
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "strength",
+   "voice": "verse",
+   "push": {
+    "title": "Joy can be a kind of strength.",
+    "body": "“…rejoicing in the LORD is your strength!” — Nehemiah 8:10"
+   },
+   "line": "A fresh week, and a little movement to wake up the good mood.",
+   "words": "If the gym fits this morning, go for the lift it gives your mood, not for any number. A brisk walk counts too. Let your body feel how strong it already is.",
+   "verse": {
+    "ref": "Nehemiah 8:10",
+    "text": "…rejoicing in the LORD is your strength!",
+    "url": "https://bible.usccb.org/bible/nehemiah/8"
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "slot": "night",
+   "kind": "work",
+   "theme": "shelter",
+   "voice": "soothe",
+   "push": {
+    "title": "Rest under a wide, soft wing.",
+    "body": "Whatever today asked of you, it can stop asking now."
+   },
+   "line": "Thank you for everything you carried today; you can put it all down now.",
+   "words": "Loosen your shoulders on the way home. Tonight nothing needs fixing or planning. Let yourself be looked after for a while.",
+   "verse": {
+    "ref": "Psalm 91:4",
+    "text": "He will shelter you with his pinions, and under his wings you may take refuge…",
+    "url": "https://bible.usccb.org/bible/psalms/91"
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "joy",
+   "voice": "smile",
+   "push": {
+    "title": "Plans for today: slow and sweet.",
+    "body": "A warm drink, a window seat, and nowhere to rush to."
+   },
+   "line": "It’s your day off: you deserve rest, and a little treat too.",
+   "words": "Sleep in if you can. Then pick one small pleasure, a pastry, a film, a long call with someone who makes you laugh, and enjoy it without counting anything.",
+   "verse": {
+    "ref": "Psalm 16:11",
+    "text": "You will show me the path to life, abounding joy in your presence…",
+    "url": "https://bible.usccb.org/bible/psalms/16"
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "peace",
+   "voice": "writer",
+   "push": {
+    "title": "This quiet now is enough.",
+    "body": "“Forever – is composed of Nows –” — Emily Dickinson"
+   },
+   "line": "A soft day can end softly; nothing about it needs measuring.",
+   "words": "Whatever you did or didn’t do today, it was a day of rest, and rest is never wasted. Let tonight be warm blankets and a slow breath.",
+   "verse": {
+    "ref": "Isaiah 30:15",
+    "text": "…in quiet and in trust shall be your strength.",
+    "url": "https://bible.usccb.org/bible/isaiah/30"
+   },
+   "quote": {
+    "text": "Forever – is composed of Nows –",
+    "by": "Emily Dickinson",
+    "origin": "American poet",
+    "source": "“Forever – is composed of Nows –” (poem 690)"
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "trust",
+   "voice": "encourage",
+   "push": {
+    "title": "One step, then the next one.",
+    "body": "The whole road doesn’t need to be visible; the next bit is enough."
+   },
+   "line": "Your search for good work and a good love is moving, even on the quiet days.",
+   "words": "You don’t have to solve the year this morning. Do the next kind, brave little thing, and trust that the rest is being prepared too.",
+   "verse": {
+    "ref": "Psalm 37:5",
+    "text": "Commit your way to the LORD; trust in him and he will act",
+    "url": "https://bible.usccb.org/bible/psalms/37"
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "night",
+   "kind": "work",
+   "theme": "sleep",
+   "voice": "verse",
+   "push": {
+    "title": "Sleep, then a fresh morning.",
+    "body": "“I lie down and I fall asleep… for the LORD sustains me.” — Psalm 3:6"
+   },
+   "line": "Your feet worked hard tonight; let them rest while you are kept.",
+   "words": "Thank you for every plate, every smile, every bit of patience you gave today. You’re allowed to stop now. Morning will come and find you rested.",
+   "verse": {
+    "ref": "Psalm 3:6",
+    "text": "I lie down and I fall asleep, [and] I will wake up, for the LORD sustains me.",
+    "url": "https://bible.usccb.org/bible/psalms/3"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "renewal",
+   "voice": "writer",
+   "push": {
+    "title": "“What’s past is prologue.”",
+    "body": "— William Shakespeare, The Tempest. The best part of the story is still ahead."
+   },
+   "line": "The last day of the year is yours to enjoy, slowly and kindly.",
+   "words": "No year-end reviews needed. Treat yourself today, and if you look back at all, look for the moments you were brave or kind. There were many.",
+   "verse": {
+    "ref": "Isaiah 43:18",
+    "text": "Remember not the events of the past, the things of long ago consider not…",
+    "url": "https://bible.usccb.org/bible/isaiah/43"
+   },
+   "quote": {
+    "text": "what’s past is prologue",
+    "by": "William Shakespeare",
+    "origin": "English playwright",
+    "source": "The Tempest, Act 2, Scene 1 (Antonio)"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "hope",
+   "voice": "blessing",
+   "push": {
+    "title": "A gentle new year is waiting.",
+    "body": "However tonight is spent, may the year’s first morning be kind to you."
+   },
+   "line": "Whatever this year held, you carried it with a warm heart, and that comes with you.",
+   "words": "Fireworks or early sleep, both are a lovely way to meet a new year. Let the old one go gently; you don’t owe it anything more.",
+   "verse": {
+    "ref": "Psalm 62:2",
+    "text": "My soul rests in God alone, from whom comes my salvation.",
+    "url": "https://bible.usccb.org/bible/psalms/62"
+   },
+   "quote": {
+    "text": "Ring out the old, ring in the new,",
+    "by": "Alfred, Lord Tennyson",
+    "origin": "English poet",
+    "source": "In Memoriam A.H.H., CVI (“Ring out, wild bells”)"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "blessing",
+   "voice": "verse",
+   "push": {
+    "title": "A blessing to start the year.",
+    "body": "“The LORD bless you and keep you!…” — Numbers 6:24-26"
+   },
+   "line": "Happy New Year, Ocha. Selamat Tahun Baru!",
+   "words": "It’s the feast of Mary, Mother of God, and the first reading at Mass is this blessing. If you feel like moving later, a gentle walk in the new-year air is plenty.",
+   "verse": {
+    "ref": "Numbers 6:24-26",
+    "text": "The LORD bless you and keep you! The LORD let his face shine upon you, and be gracious to you! The LORD look upon you kindly and give you peace!",
+    "url": "https://bible.usccb.org/bible/numbers/6"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "night",
+   "kind": "work",
+   "theme": "peace",
+   "voice": "saint",
+   "push": {
+    "title": "All shall be well.",
+    "body": "“…all shall be well, and all manner of thing shall be well.” — Julian of Norwich"
+   },
+   "line": "The first day of the year is done, and it held you gently.",
+   "words": "Keep one small good thing from today in your heart, the way Mary did. Let everything else wait for tomorrow.",
+   "verse": {
+    "ref": "Luke 2:51",
+    "text": "…and his mother kept all these things in her heart.",
+    "url": "https://bible.usccb.org/bible/luke/2"
+   },
+   "quote": {
+    "text": "all shall be well, and all shall be well, and all manner of thing shall be well.",
+    "by": "Julian of Norwich",
+    "origin": "English mystic",
+    "source": "Revelations of Divine Love, ch. 27"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "growth",
+   "voice": "affirm",
+   "push": {
+    "title": "Good work is already underway.",
+    "body": "Every shift, every kind word, every honest try adds up."
+   },
+   "line": "The good things you hope for, work and love, are worth the walking.",
+   "words": "You are further along than it feels. What was begun in you is still growing, quietly, even on ordinary Saturdays like this one.",
+   "verse": {
+    "ref": "Philippians 1:6",
+    "text": "I am confident of this, that the one who began a good work in you will continue to complete it…",
+    "url": "https://bible.usccb.org/bible/philippians/1"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "slot": "night",
+   "kind": "work",
+   "theme": "kindness",
+   "voice": "saying",
+   "push": {
+    "title": "Done well, and kindly too.",
+    "body": "Herang caina, beunang laukna: a Sundanese saying. Clear water, fish caught."
+   },
+   "line": "You got through today without making anyone feel small, and that is a real success.",
+   "words": "The Sundanese say a good catch leaves the water clear: success that hurts no one. That is how you work. Rest well on it.",
+   "verse": {
+    "ref": "Psalm 131:2",
+    "text": "Rather, I have stilled my soul, Like a weaned child to its mother…",
+    "url": "https://bible.usccb.org/bible/psalms/131"
+   },
+   "quote": {
+    "text": "Herang caina, beunang laukna.",
+    "by": "Sundanese saying",
+    "origin": "Sunda, West Java",
+    "source": "Sundanese proverb (paribasa)",
+    "note": "‘The water stays clear, the fish is caught’: reaching your goal without harming anyone."
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "slot": "morning",
+   "kind": "church",
+   "theme": "light",
+   "voice": "verse",
+   "push": {
+    "title": "Your light has come.",
+    "body": "“Arise! Shine, for your light has come…” — Isaiah 60:1"
+   },
+   "line": "Epiphany Sunday: the Magi followed their star, and there’s a seat at Mass for you.",
+   "words": "If you can go, let the story of the star and the gifts wash over you. If not, step outside for a minute of winter light. It came for you too.",
+   "verse": {
+    "ref": "Isaiah 60:1",
+    "text": "Arise! Shine, for your light has come, the glory of the LORD has dawned upon you.",
+    "url": "https://bible.usccb.org/bible/isaiah/60"
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "slot": "night",
+   "kind": "rest",
+   "theme": "peace",
+   "voice": "saint",
+   "push": {
+    "title": "All things pass; sleep now.",
+    "body": "“Let nothing disturb you; Let nothing frighten you.” — St Teresa of Ávila"
+   },
+   "line": "The first week of the year is behind you, and it was gentle enough.",
+   "words": "Close the week like closing a good book. Whatever comes next can wait for daylight; tonight is only for sleep.",
+   "verse": {
+    "ref": "Matthew 2:10",
+    "text": "They were overjoyed at seeing the star…",
+    "url": "https://bible.usccb.org/bible/matthew/2"
+   },
+   "quote": {
+    "text": "Let nothing disturb you; Let nothing frighten you. All things are passing. God never changes.",
+    "by": "St Teresa of Ávila",
+    "origin": "Spanish saint and Doctor of the Church",
+    "source": "her ‘bookmark’ prayer, found in her breviary"
    }
   }
  ]
