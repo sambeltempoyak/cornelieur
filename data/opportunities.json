@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T17:10:40+00:00",
- "count": 6,
+ "updated": "2026-12-17T12:57:40+00:00",
+ "count": 7,
  "sources": [
   {
    "name": "Univ. of Nottingham — studentships",
@@ -16,7 +16,7 @@
   },
   {
    "name": "Univ. of Bath",
-   "count": 2
+   "count": 3
   }
  ],
  "report": [
@@ -120,7 +120,7 @@
   },
   {
    "name": "Univ. of Bath · Management, Specialist and Administration",
-   "count": 2,
+   "count": 3,
    "ok": true
   },
   {
@@ -456,6 +456,21 @@
  ],
  "items": [
   {
+   "id": "r312da1d7fd19",
+   "title": "Data Protection Officer (CC14144)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=CC14144",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Management, Specialist and Administration",
+   "type": "job",
+   "summary": "We wish to appoint a Data Protection Officer who will play a pivotal role in safeguarding the University’s information and ensuring we meet our legal and regulatory obligations. About the role You will work within the Information Governance team, and alongside colleagues across Information Security, Research Policy, Governance & Integrity, and Records Management to embed a strong culture of privacy and compliance. Acting as the University’s expert adviser on all matters related to data protection, you’ll guide senior staff, academic departments and professional services through complex risks, decisions and regulatory requirements. You will also lead the organisation’s response to data protection incidents and data breaches, acting as the key contact with the Information Commission and ensuring that our practices protect our community and uphold the University’s reputation. This is a role",
+   "published": "2026-12-17",
+   "deadline": "2027-01-21",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-17",
+   "salary": "£48,337 to £57,666"
+  },
+  {
    "id": "rd13976b425cf",
    "title": "Research Associate in Global Health (ED14131)",
    "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=ED14131",
@@ -479,7 +494,7 @@
    "type": "job",
    "summary": "About the role You will join an exciting EPSRC-funded research project that aims to accelerate electricity grid connections, addressing real-world challenges associated with network capacity constraints and the transition towards net zero. Working closely with the Principal Investigator, academic researchers and industry partners, you will have the opportunity to: • Investigate flexible grid connection strategies and quantify their techno-economic benefits. • Contribute to high-quality journal publications, present research findings at national and international conferences, and develop evidence-based policy recommendations. • Collaborate with industry and academic partners, engage with wider stakeholders through workshops and knowledge exchange activities, and explore opportunities for follow-on research funding. As a member of Research Staff at the University of Bath, you will be encou",
    "published": "2026-12-14",
-   "deadline": "2027-01-03",
+   "deadline": "2027-01-04",
    "intl": null,
    "location": "",
    "first_seen": "2026-12-15",
