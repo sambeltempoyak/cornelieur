@@ -1,7 +1,99 @@
 {
  "_help": "Written by the weekly Claude scout (docs/weekly-scout-prompt.md). Same item format as opportunities.json, plus optional 'why', 'steps' and, for PhDs, 'research' (supervisors, publications, reading, angle). Top-level 'enrich' maps robot item ids to a research object.",
- "updated": "2026-12-10",
+ "updated": "2026-12-17",
  "items": [
+  {
+   "id": "scout-brunel-esrc-health-wellbeing-2027",
+   "title": "PhD Studentship: ESRC Funded Studentships in Health & Wellbeing at Brunel University London (Grand Union DTP)",
+   "org": "Brunel University of London, via the Grand Union ESRC Doctoral Training Partnership",
+   "link": "https://www.jobs.ac.uk/job/DTP384/phd-studentship-esrc-funded-studentships-in-health-and-wellbeing-at-brunel",
+   "type": "phd",
+   "summary": "ESRC-funded PhD places in Health & Wellbeing at Brunel in west London, with health economics named as one of the topic areas. Open to UK and international applicants; the award pays fees at the UKRI rate plus a stipend of about £23,800 a year for 3 to 4 years. You propose your own project, so finding a willing supervisor early matters.",
+   "deadline": "2027-01-15",
+   "location": "Uxbridge, London",
+   "source": "found by weekly scout",
+   "intl": true,
+   "published": "2026-12-17",
+   "why": "Health economics in London, open to international students, and Brunel's Health Economics Research Group works on cost-effectiveness and value for money, right next to her pharmacoeconomics modules.",
+   "steps": [
+    "Read Prof Subhash Pokhrel's and Prof Nana Anokye's Brunel pages and pick one question you would enjoy, e.g. the value for money of a medicine or a public-health programme",
+    "Email one of them this week with a 5-line idea and your CV, asking if they would support a Grand Union application",
+    "Ask what the fee award covers for international students (the stipend is set at the UKRI rate)",
+    "Draft the research proposal and ask two referees before Christmas",
+    "Send the completed application to Brunel's studentships team by 15 January 2027"
+   ],
+   "fit": "bet",
+   "fit_why": "No lab work and health economics is named; the competition is open-topic, so a strong proposal and a supervisor's backing carry it.",
+   "research": {
+    "checked": "2026-12-17",
+    "angle": "My UCL MSc covered pharmacoeconomics, market access and clinical trial design, and I build cost models in Excel at work. I would like to study whether health programmes and medicines give good value for money for the NHS.",
+    "supervisors": [
+     {
+      "name": "Prof Subhash Pokhrel",
+      "role": "Professor of Public Health Economics; Lead, Health Economics Research Group",
+      "dept": "Department of Health Sciences, Brunel University of London",
+      "profile": "https://brunel.ac.uk/people/subhash-pokhrel",
+      "focus": "Return on investment and cost-effectiveness of public-health and health-system programmes; has supervised PhDs to completion and invites enquiries."
+     },
+     {
+      "name": "Prof Nana Anokye",
+      "role": "Professor of Health Economics",
+      "dept": "Department of Health Sciences, Brunel University of London",
+      "profile": "https://www.brunel.ac.uk/people/nana-anokye/phd-topics",
+      "focus": "Lists PhD topics in effectiveness and cost-effectiveness analysis and the economics of lifestyle behaviours."
+     },
+     {
+      "name": "Dr Sayem Ahmed",
+      "role": "Lecturer in Health Economics",
+      "dept": "Department of Health Sciences, Brunel University of London",
+      "profile": "https://www.brunel.ac.uk/people/sayem-ahmed",
+      "focus": "Health technology assessment, economic evaluation and quality-of-life measurement (EQ-5D)."
+     }
+    ],
+    "publications": [
+     {
+      "title": "Cost-Effectiveness of Community-Based Interventions for Hypertension Prevention and Management: A Protocol",
+      "by": "Agrawal Sagtani, Banstola, Crankson, Ahmed … Pokhrel",
+      "venue": "Journal of Nepal Medical Association",
+      "year": 2025,
+      "link": "https://bura.brunel.ac.uk/handle/2438/32485"
+     },
+     {
+      "title": "Multimorbidity clusters and their associations with health-related quality of life in two UK cohorts",
+      "by": "Steell, Krauth, Ahmed et al.",
+      "venue": "BMC Medicine",
+      "year": 2025,
+      "link": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11708164/"
+     }
+    ],
+    "reading": [
+     {
+      "title": "Cost-Effectiveness of Community-Based Interventions for Hypertension Prevention and Management: A Protocol",
+      "authors": "Agrawal Sagtani et al.",
+      "year": 2025,
+      "link": "https://bura.brunel.ac.uk/handle/2438/32485",
+      "level": "start",
+      "why": "short and open; shows step by step how this group plans a cost-effectiveness review, good for the first email"
+     },
+     {
+      "title": "Multimorbidity clusters and their associations with health-related quality of life in two UK cohorts",
+      "authors": "Steell et al.",
+      "year": 2025,
+      "link": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11708164/",
+      "level": "deeper",
+      "why": "open access; how quality of life (the 'Q' in QALY) is measured in UK data"
+     },
+     {
+      "title": "Incorporating Resource Constraints in Health Economic Evaluations: Overview and Methodological Considerations",
+      "authors": "Thokala et al.",
+      "year": 2025,
+      "link": "https://doi.org/10.1007/s41669-024-00537-z",
+      "level": "deeper",
+      "why": "open access; a clear tour of what standard cost-effectiveness analysis leaves out, good for finding a topic"
+     }
+    ]
+   }
+  },
   {
    "id": "scout-lse-health-policy-phd-2027",
    "title": "MPhil/PhD Health Policy and Health Economics (2027/28 entry, with LSE PhD Studentships)",
@@ -79,6 +171,30 @@
      }
     ]
    }
+  },
+  {
+   "id": "scout-lumanity-ac-value-access",
+   "title": "Associate Consultant (HEOR Research, Value & Access)",
+   "org": "Lumanity",
+   "link": "https://emeacareers-lumanity.icims.com/jobs/2211/associate-consultant/job",
+   "type": "job",
+   "summary": "An entry-level role in Lumanity's HEOR Research team in London, focused on clinical evidence reviews and market access work for pharma clients. It is aimed at new graduates with an MSc or PhD in a health-related field, strong scientific writing and good Word and PowerPoint. Posted in August 2026 with no closing date, so check it is still taking applications.",
+   "deadline": null,
+   "location": "London",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-12-17",
+   "why": "Market access and evidence review are her MSc's heart; Lumanity is an A-rated sponsor, but pay isn't stated, so the visa salary needs checking.",
+   "steps": [
+    "Open the advert and check it is still open",
+    "Tailor the CV: MSc modules (market access, pharmacoeconomics), the 2025 review, Excel cost modelling",
+    "Write a short cover letter on why market access",
+    "Ask in the application or a recruiter call whether they sponsor Skilled Worker visas and what the starting salary is"
+   ],
+   "fit": "bet",
+   "fit_why": "Asks for exactly her profile: a health-related MSc, scientific writing and evidence review; no lab work.",
+   "salary": null,
+   "visa_pay": "check"
   },
   {
    "id": "scout-costello-analyst-2027",
@@ -188,6 +304,114 @@
      }
     ]
    }
+  },
+  {
+   "id": "scout-whiterose-esrc-dtp-2027",
+   "title": "ESRC White Rose DTP Studentships 2027/28",
+   "org": "White Rose Doctoral Training Partnership (Leeds, Sheffield, York and partners)",
+   "link": "https://phd.leeds.ac.uk/funding/470-esrc-white-rose-dtp-studentships-2027-28",
+   "type": "phd",
+   "summary": "ESRC-funded social-science PhDs across seven Yorkshire universities, including York and Sheffield, both strong in health economics. Open to UK and international applicants: fees at the UKRI rate, a £21,805 stipend (2026/27) and a training grant, but not visa or health-surcharge costs. Closes 20 January 2027; the university PhD application should go in by 6 January.",
+   "deadline": "2027-01-20",
+   "location": "Yorkshire (York, Sheffield, Leeds…)",
+   "source": "found by weekly scout",
+   "intl": true,
+   "published": "2026-12-17",
+   "why": "A second door into York and Sheffield health economics; a reach because the award pays fees at the UKRI rate, so the international fee gap needs checking.",
+   "steps": [
+    "Check which White Rose pathway covers health economics and whether York or Sheffield waives the international fee gap",
+    "Email one York health economist (e.g. Dr James Lomas) with a 5-line idea and CV",
+    "Submit the university PhD application by 6 January 2027",
+    "Complete the White Rose studentship form by 5pm on 20 January 2027"
+   ],
+   "fit": "reach",
+   "fit_why": "Right topic, no lab work, but social-science DTPs favour applicants with economics or social-science methods, and fee cover for internationals is not guaranteed.",
+   "research": {
+    "checked": "2026-12-17",
+    "angle": "My MSc at UCL included pharmacoeconomics and clinical trial design, and I build cost models in Excel at work. I am interested in what happens when a cost-effective medicine meets a health system short of staff and beds.",
+    "supervisors": [
+     {
+      "name": "Praveen Thokala",
+      "role": "Named supervisor, health systems modelling topic",
+      "dept": "listed by the Centre for Health Economics, University of York",
+      "profile": "https://www.york.ac.uk/che/news/news-2026/phd-studentship-advert-2027/",
+      "focus": "Bringing capacity limits into HTA. Named in the 2027 advert with Dina Jankovic and Simon Walker. York is a White Rose partner, so check the pathway."
+     },
+     {
+      "name": "Dr James Lomas",
+      "role": "Senior Lecturer",
+      "dept": "Economics, University of York",
+      "profile": "https://www.york.ac.uk/economics/people/james-lomas/",
+      "focus": "What health and care spending really buys. Named in the 2027 advert with Francesco Longo. York is a White Rose partner, so check the pathway."
+     }
+    ],
+    "publications": [
+     {
+      "title": "Incorporating Resource Constraints in Health Economic Evaluations: Overview and Methodological Considerations",
+      "by": "Thokala, Duarte, Wright et al.",
+      "venue": "PharmacoEconomics Open",
+      "year": 2025,
+      "link": "https://doi.org/10.1007/s41669-024-00537-z"
+     },
+     {
+      "title": "Population-health impact of new drugs recommended by the National Institute for Health and Care Excellence in England during 2000–20: a retrospective analysis",
+      "by": "Naci, Murphy, Woods, Lomas, Wei & Papanicolas",
+      "venue": "The Lancet",
+      "year": 2025,
+      "link": "https://doi.org/10.1016/S0140-6736(24)02352-3"
+     }
+    ],
+    "reading": [
+     {
+      "title": "More health lost than gained from NHS new medicine spending",
+      "authors": "LSE News",
+      "year": 2024,
+      "link": "https://www.lse.ac.uk/news/latest-news-from-lse/l-december-2024/more-health-lost-than-gained-from-nhs-new-medicine-spending",
+      "level": "start",
+      "why": "a short news summary of work co-written by York's James Lomas"
+     },
+     {
+      "title": "Incorporating Resource Constraints in Health Economic Evaluations: Overview and Methodological Considerations",
+      "authors": "Thokala et al.",
+      "year": 2025,
+      "link": "https://doi.org/10.1007/s41669-024-00537-z",
+      "level": "deeper",
+      "why": "open access; practically the background reading for the capacity-in-HTA topic"
+     },
+     {
+      "title": "Population-health impact of new drugs recommended by the National Institute for Health and Care Excellence in England during 2000–20: a retrospective analysis",
+      "authors": "Naci et al.",
+      "year": 2025,
+      "link": "https://doi.org/10.1016/S0140-6736(24)02352-3",
+      "level": "deeper",
+      "why": "open access; shows how York's work on health spending is used on real NICE decisions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "scout-lumanity-ac-he-modelling",
+   "title": "Associate Consultant (HEOR Research, Health Economic Modelling)",
+   "org": "Lumanity",
+   "link": "https://emeacareers-lumanity.icims.com/jobs/2209/associate-consultant/job",
+   "type": "job",
+   "summary": "An entry-level health economic modelling role in Lumanity's HEOR Research team in London for new graduates with an MSc or PhD in health economics or a closely related field. It needs strong quantitative skills, Excel and scientific writing. Posted in August 2026 with no closing date.",
+   "deadline": null,
+   "location": "London",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-12-17",
+   "why": "Uses her Excel cost modelling and pharmacoeconomics; a reach because it wants a health economics MSc. Pay isn't stated, so check the visa salary.",
+   "steps": [
+    "Open the advert and check it is still open",
+    "Put the Excel cost models from her job and her pharmacoeconomics module at the top of the CV",
+    "Explain in the cover letter how a pharma-management MSc relates to health economics",
+    "Ask whether they sponsor Skilled Worker visas and the starting salary"
+   ],
+   "fit": "reach",
+   "fit_why": "She has modelling practice in Excel, but the advert asks for a health economics MSc and strong quantitative skills.",
+   "salary": null,
+   "visa_pay": "check"
   },
   {
    "id": "scout-senss-esrc-2027",
@@ -577,371 +801,6 @@
    "fit_why": "Molecular biology lab work from day one, and very few places cover international fees."
   },
   {
-   "id": "scout-manchester-nanomip-brca2",
-   "title": "FSE PhD President's Doctoral Scholarship: Sensing BRCA2 Loss: Synthetic Antibodies for Precision Prostate Cancer Treatment",
-   "org": "University of Manchester, Faculty of Science and Engineering (Chemical Engineering)",
-   "link": "https://www.jobs.ac.uk/job/DTP664/fse-phd-president-s-doctoral-scholarship-sensing-brca2-loss-synthetic",
-   "type": "phd",
-   "summary": "A 4-year funded PhD making molecularly imprinted polymer nanoparticles (nanoMIPs) that act like antibodies to detect BRCA2 loss in prostate cancer tissue, to help pick patients for PARP inhibitors. Open to home and international applicants; UKRI stipend plus £1,000/yr and a research budget, with fees covered by the President's scheme.",
-   "deadline": "2026-12-18",
-   "location": "Manchester",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-12-03",
-   "why": "Polymer nanoparticles link to her published nanocarrier review (she would need lab training), and the scholarship is open to international students.",
-   "steps": [
-    "Read the Peeters lab papers in the research card this week",
-    "Email Prof Marloes Peeters with CV and a short note on her nanoparticle work, as the advert recommends",
-    "Prepare transcripts, English test and two referees",
-    "Submit the Manchester application before 18 Dec 2026"
-   ],
-   "research": {
-    "checked": "2026-12-03",
-    "angle": "I co-authored a published review on nanocarriers for topical antioxidant delivery, so polymer nanoparticles are familiar to me from the literature; I would need hands-on synthesis training, and my UCL MSc in Biotech and Pharmaceutical Management gives me a sense of how a diagnostic like this reaches patients.",
-    "supervisors": [
-     {
-      "name": "Prof Marloes Peeters",
-      "role": "Chair in Engineering Biology (main supervisor)",
-      "dept": "Chemical Engineering, University of Manchester",
-      "profile": "https://research.manchester.ac.uk/en/persons/marloes-peeters/",
-      "focus": "Molecularly imprinted polymer nanoparticles as synthetic antibodies for biosensing, diagnostics and targeted drug delivery"
-     }
-    ],
-    "publications": [
-     {
-      "title": "Double Imprinted Nanoparticles for Sequential Membrane-to-Nuclear Drug Delivery",
-      "by": "Singla, Broughton, Sullivan et al. & Peeters",
-      "venue": "Advanced Science",
-      "year": 2024,
-      "link": "https://doi.org/10.1002/advs.202309976"
-     },
-     {
-      "title": "Future Perspectives on the Automation and Biocompatibility of Molecularly Imprinted Polymers for Healthcare Applications",
-      "by": "Garg, Singla, Kaur et al. & Peeters",
-      "venue": "Macromolecules",
-      "year": 2025,
-      "link": "https://doi.org/10.1021/acs.macromol.4c01621"
-     },
-     {
-      "title": "Engineering molecularly imprinted polymers for receptor-specific cancer therapeutics",
-      "by": "Tiwari, Hutchinson, Singla et al. & Peeters",
-      "venue": "Nanoscale",
-      "year": 2026,
-      "link": "https://pubs.rsc.org/en/content/articlehtml/2026/nr/d6nr00511j"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Molecularly imprinted polymers (MIPs): emerging biomaterials for cancer theragnostic applications",
-      "authors": "Kang et al.",
-      "year": 2023,
-      "link": "https://doi.org/10.1186/s40824-023-00388-5",
-      "level": "start",
-      "why": "Open-access introduction to MIPs in cancer diagnosis and treatment"
-     },
-     {
-      "title": "Homologous Recombination Repair Deficiency in Metastatic Prostate Cancer: New Therapeutic Opportunities",
-      "authors": "Piombino et al.",
-      "year": 2024,
-      "link": "https://doi.org/10.3390/ijms25094624",
-      "level": "start",
-      "why": "Open-access review of BRCA2 loss and PARP inhibitors, the clinical side of the project"
-     },
-     {
-      "title": "Double Imprinted Nanoparticles for Sequential Membrane-to-Nuclear Drug Delivery",
-      "authors": "Singla et al.",
-      "year": 2024,
-      "link": "https://eprints.whiterose.ac.uk/id/eprint/214782/",
-      "level": "deeper",
-      "why": "The Peeters lab's nanoMIP synthesis and cell-targeting methods in detail, free on White Rose"
-     },
-     {
-      "title": "Modulation of EGFR Activity by Molecularly Imprinted Polymer Nanoparticles Targeting Intracellular Epitopes",
-      "authors": "Piletsky et al.",
-      "year": 2023,
-      "link": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10636853/",
-      "level": "deeper",
-      "why": "Shows nanoMIPs aimed at intracellular protein targets, close to sensing BRCA2"
-     }
-    ]
-   },
-   "fit": "long",
-   "fit_why": "Hands-on polymer and antibody-style lab work, which she has not done since 2021."
-  },
-  {
-   "id": "scout-ucl-amr-cdt-2027",
-   "title": "PhD Studentships in Engineering Solutions for Antimicrobial Resistance (EPSRC/BBSRC CDT, 2027 entry)",
-   "org": "UCL – EPSRC & BBSRC Centre for Doctoral Training in Engineering Solutions for AMR",
-   "link": "https://www.jobs.ac.uk/job/DTO944/",
-   "type": "phd",
-   "summary": "A four-year, fully funded UKRI PhD programme at UCL with nine 2027 projects; the 'Novel Therapies' ones (antibiotic-sensitising enzyme inhibitors, antibacterial peptide pseudo-capsids, a mycobacterial drug target) suit her best. International applicants are welcome, but places are limited and offers depend on the host university agreeing a fee waiver.",
-   "deadline": "2026-12-13",
-   "location": "London (UCL)",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-11-10",
-   "why": "Antimicrobial therapeutics in London, with a lead supervisor whose group also works on liposomal antibiotic delivery.",
-   "steps": [
-    "Read the 'Available Projects' page and rank 2-3 Novel Therapies projects",
-    "Email Dr Castagnolo before applying, linking her MSc formulation work to the group's liposome antibiotic delivery paper",
-    "Ask the CDT team how many international places there are and how the fee waiver works",
-    "Draft the application form answers now",
-    "Submit by 23:59 on 13 Dec 2026 (interviews in Feb 2027)"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "I co-authored a published review on nanocarriers for topical antioxidant delivery, and the Castagnolo group's liposome-based delivery of moxifloxacin is a carrier question I would like to study at the bench; my UCL MSc in Biotech and Pharmaceutical Management adds the view of how new antibiotics get funded.",
-    "supervisors": [
-     {
-      "name": "Dr Daniele Castagnolo",
-      "role": "Academic staff, Organic Chemistry & Chemical Biology",
-      "dept": "Department of Chemistry, UCL",
-      "profile": "https://www.ucl.ac.uk/chemistry/people/academic-staff",
-      "focus": "Antibacterial and antitubercular medicinal chemistry and antibiotic adjuvants; lead on a 2027 CDT project (cyclopropane fatty acid synthases)."
-     },
-     {
-      "name": "Dr Dimitrios Evangelopoulos",
-      "role": "Lecturer in Microbiology",
-      "dept": "UCL Eastman Dental Institute (UCL-TB network)",
-      "profile": "https://www.ucl.ac.uk/medical-sciences/divisions/infection-and-immunity/research/tuberculosis-research/about-us/people",
-      "focus": "Mycobacterial microbiology; co-supervisor on the same 2027 project."
-     },
-     {
-      "name": "Dr Rachael Dickman",
-      "role": "Academic staff",
-      "dept": "Pharmaceutical & Biological Chemistry, UCL School of Pharmacy",
-      "profile": "https://www.ucl.ac.uk/pharmacy/research/pharmaceutical-biological-chemistry",
-      "focus": "Peptide assemblies; co-supervisor on the 2027 antibacterial peptide pseudo-capsid project."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Liposome-siderophore conjugates loaded with moxifloxacin serve as a model for drug delivery against Mycobacterium tuberculosis",
-      "by": "Maringolo Ribeiro et al., Castagnolo, Chorilli & Pavan",
-      "venue": "International Journal of Pharmaceutics",
-      "year": 2024,
-      "link": "https://doi.org/10.1016/j.ijpharm.2024.124050"
-     },
-     {
-      "title": "Development of Novel Membrane Disrupting Lipoguanidine Compounds Sensitizing Gram-Negative Bacteria to Antibiotics",
-      "by": "Kim, Hind, Fernandes et al. & Castagnolo",
-      "venue": "ACS Medicinal Chemistry Letters",
-      "year": 2024,
-      "link": "https://doi.org/10.1021/acsmedchemlett.3c00460"
-     },
-     {
-      "title": "Oxazolidinones as versatile scaffolds in medicinal chemistry",
-      "by": "Fernandes, Scarim, Kim, Wu & Castagnolo",
-      "venue": "RSC Medicinal Chemistry",
-      "year": 2023,
-      "link": "https://doi.org/10.1039/d2md00415a"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Oxazolidinones as versatile scaffolds in medicinal chemistry",
-      "authors": "Fernandes et al.",
-      "year": 2023,
-      "link": "https://discovery.ucl.ac.uk/id/eprint/10168012/1/d2md00415a.pdf",
-      "level": "start",
-      "why": "Open-access review from the lead supervisor's group on a key antibiotic class."
-     },
-     {
-      "title": "Tuberculosis Drug Discovery: Challenges and New Horizons",
-      "authors": "Fernandes et al.",
-      "year": 2022,
-      "link": "https://doi.org/10.1021/acs.jmedchem.2c00227",
-      "level": "start",
-      "why": "Broad overview of TB drug discovery co-written by Castagnolo (paywalled)"
-     },
-     {
-      "title": "Liposome-siderophore conjugates loaded with moxifloxacin serve as a model for drug delivery against Mycobacterium tuberculosis",
-      "authors": "Maringolo Ribeiro et al.",
-      "year": 2024,
-      "link": "https://doi.org/10.1016/j.ijpharm.2024.124050",
-      "level": "deeper",
-      "why": "Formulation meets antimicrobials: the most direct bridge to her MSc, good for the first email (paywalled)"
-     }
-    ]
-   },
-   "fit": "long",
-   "fit_why": "Microbiology and chemistry lab projects, and the deadline is days away."
-  },
-  {
-   "id": "scout-bham-oral-biologics-microdevice",
-   "title": "PhD Studentship: Actuated Microdevices for Oral Delivery of Biologics",
-   "org": "University of Birmingham – Department of Mechanical Engineering (EPSRC)",
-   "link": "https://www.jobs.ac.uk/job/DTB407/phd-studentship-actuated-microdevices-for-oral-delivery-of-biologics",
-   "type": "phd",
-   "summary": "A 3.5-year EPSRC studentship building a vibrating microdevice to help biologic drugs cross the gut wall, combining microfabrication and modelling with ex vivo tissue and cell work. International applicants are eligible within the EPSRC cap, but the advert lists UK-rate fees plus a £21,805 stipend, so the fee gap must be confirmed.",
-   "deadline": "2027-01-08",
-   "location": "Birmingham",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-09-25",
-   "why": "A pharmacy degree gives her the pharmaceutical side this engineering lab needs; a stretch, as it is lab-heavy and her MSc was in pharma management.",
-   "steps": [
-    "Email Dr Cummins with her CV and ask whether an international fee waiver comes with the award",
-    "Read his 2021 'Smart pills' review and say how her formulation experience fits",
-    "Apply through the Birmingham portal by 8 Jan 2027"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "As a pharmacy graduate I understand why biologics struggle to cross the gut wall, and my UCL MSc in Biotech and Pharmaceutical Management looked at how such products are developed and funded; I would bring the pharmaceutical and translational view this engineering lab needs, and learn the lab methods.",
-    "supervisors": [
-     {
-      "name": "Dr Gerard Cummins",
-      "role": "Associate Professor",
-      "dept": "Department of Mechanical Engineering, University of Birmingham",
-      "profile": "https://www.birmingham.ac.uk/staff/profiles/mechanical/cummins-gerard.aspx",
-      "focus": "Ingestible and miniaturised devices for gut diagnosis and drug delivery; named contact on the advert."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Smart pills for gastrointestinal diagnostics and therapy",
-      "by": "Cummins",
-      "venue": "Advanced Drug Delivery Reviews",
-      "year": 2021,
-      "link": "https://doi.org/10.1016/j.addr.2021.113931"
-     },
-     {
-      "title": "Ultrasound mediated delivery of quantum dots from a proof of concept capsule endoscope to the gastrointestinal wall",
-      "by": "Cummins et al.",
-      "venue": "Scientific Reports",
-      "year": 2021,
-      "link": "https://doi.org/10.1038/s41598-021-82240-1"
-     },
-     {
-      "title": "PressureCap: An endoscopic sensor capsule for real-time gastrointestinal pressure monitoring",
-      "by": "Cummins et al.",
-      "venue": "Device",
-      "year": 2024,
-      "link": "https://doi.org/10.1016/j.device.2024.100325"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Smart pills for gastrointestinal diagnostics and therapy",
-      "authors": "Cummins",
-      "year": 2021,
-      "link": "https://birmingham.elsevierpure.com/files/147134103/Drug_Delivery_Review_Final_01_09_21.pdf",
-      "level": "start",
-      "why": "The supervisor's own review, free accepted manuscript: read before emailing him."
-     },
-     {
-      "title": "Materials for oral delivery of proteins and peptides",
-      "authors": "Brown et al.",
-      "year": 2020,
-      "link": "https://www.nature.com/articles/s41578-019-0156-6",
-      "level": "deeper",
-      "why": "Standard overview of oral biologic delivery barriers (paywalled)"
-     },
-     {
-      "title": "Ultrasound mediated delivery of quantum dots from a proof of concept capsule endoscope to the gastrointestinal wall",
-      "authors": "Cummins et al.",
-      "year": 2021,
-      "link": "https://doi.org/10.1038/s41598-021-82240-1",
-      "level": "deeper",
-      "why": "A device-driven delivery precedent from the lab; open access."
-     }
-    ]
-   },
-   "fit": "long",
-   "fit_why": "Microfabrication, modelling and tissue work, with an international fee gap to solve."
-  },
-  {
-   "id": "scout-portsmouth-islet-signalling",
-   "title": "Decoding cellular signalling networks in pancreatic endocrine function",
-   "org": "University of Portsmouth, School of Medicine, Pharmacy and Biomedical Sciences",
-   "link": "https://www.port.ac.uk/study/postgraduate-research/research-degrees/phd/explore-our-projects/decoding-cellular-signalling-networks-in-pancreatic-endocrine-function",
-   "type": "phd",
-   "summary": "A competition-funded 3-year PhD on how receptor signalling in pancreatic islet cells controls hormone release, and why drugs such as antipsychotics cause metabolic side effects. Open to UK and international students; the bursary covers fees and stipend but not visa or IHS, and only a few bursaries are awarded.",
-   "deadline": "2027-01-15",
-   "location": "Portsmouth",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-12-03",
-   "why": "A pharmacology project in a pharmacy school that values her pharmacy degree; less formulation-heavy, so she should lead with her pharmacology training.",
-   "steps": [
-    "Read the Aslanoglou papers on dopamine and islet secretion in the research card",
-    "Email Dr Despoina Aslanoglou with CV and a short note on her pharmacology background",
-    "Apply online quoting project code MPB51020127 before 15 Jan 2027",
-    "Budget separately for visa and IHS, which the bursary does not cover"
-   ],
-   "research": {
-    "checked": "2026-12-03",
-    "angle": "As a pharmacy graduate I studied pharmacology and pharmacotherapy, and I am interested in why drugs such as antipsychotics cause metabolic side effects; I would need laboratory training in receptor signalling, which this project offers.",
-    "supervisors": [
-     {
-      "name": "Dr Despoina Aslanoglou",
-      "role": "Lecturer in Pharmacology (lead supervisor)",
-      "dept": "School of Medicine, Pharmacy and Biomedical Sciences, University of Portsmouth",
-      "profile": "https://researchportal.port.ac.uk/en/persons/despoina-aslanoglou/",
-      "focus": "Dopamine and adrenergic receptor signalling in human pancreatic islets, studied with BRET assays, to explain drug-induced metabolic side effects"
-     },
-     {
-      "name": "Prof Darek Gorecki",
-      "role": "Professor of Molecular Medicine (co-supervisor)",
-      "dept": "School of Medicine, Pharmacy and Biomedical Sciences, University of Portsmouth",
-      "profile": "https://www.port.ac.uk/about-us/structure-and-governance/our-people/our-staff/darek-gorecki",
-      "focus": "Purinergic (P2X7) receptor signalling, muscular dystrophy and non-viral gene therapy"
-     }
-    ],
-    "publications": [
-     {
-      "title": "Dopamine regulates pancreatic glucagon and insulin secretion via adrenergic and dopaminergic receptors",
-      "by": "Aslanoglou, Bertera et al. & Freyberg",
-      "venue": "Translational Psychiatry",
-      "year": 2021,
-      "link": "https://doi.org/10.1038/s41398-020-01171-z"
-     },
-     {
-      "title": "Dual pancreatic adrenergic and dopaminergic signaling as a therapeutic target of bromocriptine",
-      "by": "Aslanoglou, Bertera et al. & Freyberg",
-      "venue": "iScience",
-      "year": 2022,
-      "link": "https://doi.org/10.1016/j.isci.2022.104771"
-     },
-     {
-      "title": "Development of Novel Tools for Dissection of Central Versus Peripheral Dopamine D2-Like Receptor Signaling in Dysglycemia",
-      "by": "Bonifazi, Ellenberger, Farino, Aslanoglou et al.",
-      "venue": "Diabetes",
-      "year": 2024,
-      "link": "https://doi.org/10.2337/db24-0175"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Biological mechanisms of dopamine D2-like receptor agonist therapy in diabetes",
-      "authors": "Freyberg & Codario",
-      "year": 2025,
-      "link": "https://doi.org/10.3389/fendo.2025.1532414",
-      "level": "start",
-      "why": "Short open-access review that frames the project's biology"
-     },
-     {
-      "title": "Second-Generation Antipsychotics and Dysregulation of Glucose Metabolism: Beyond Weight Gain",
-      "authors": "Grajales et al.",
-      "year": 2019,
-      "link": "https://doi.org/10.3390/cells8111336",
-      "level": "start",
-      "why": "Open-access review of why antipsychotics disturb glucose control, the clinical problem behind the project"
-     },
-     {
-      "title": "Dopamine signalling in pancreatic islet cells and role in adaptations to metabolic stress",
-      "authors": "Sridhar et al.",
-      "year": 2024,
-      "link": "https://doi.org/10.1093/jpp/rgae049",
-      "level": "deeper",
-      "why": "Recent islet dopamine work from another UK group, good for interview depth; free accepted version on Ulster's repository"
-     }
-    ]
-   },
-   "fit": "long",
-   "fit_why": "Cell signalling lab work throughout, which she has not done since 2021."
-  },
-  {
    "id": "scout-wessex-one-health-2027",
    "title": "Wessex One Health BBSRC Doctoral Landscape Award scholarships (infection biosciences, 2027)",
    "org": "University of Surrey, University of Sussex, University of Exeter and partner institutes",
@@ -1016,32 +875,21 @@
    },
    "fit": "long",
    "fit_why": "Infection biology at the bench, outside her strongest training."
-  },
-  {
-   "id": "scout-imperial-vlp-yeast-ra",
-   "title": "Research Associate in Low-Cost Vaccine Manufacturing in Yeast (Research Assistant grade if no PhD)",
-   "org": "Imperial College London, Department of Chemical Engineering",
-   "link": "https://www.jobs.ac.uk/job/DTS526/research-associate-in-low-cost-vaccine-manufacturing-in-yeast",
-   "type": "job",
-   "summary": "A fixed-term post to Feb 2028 in the Future Vaccine Manufacturing Research Hub, engineering yeast to make virus-like particle vaccines and developing small-scale production and purification with a Bangladeshi manufacturer. Applicants without a PhD are appointed at Research Assistant grade (£45,399-£48,876), above the usual Skilled Worker threshold.",
-   "deadline": "2027-01-03",
-   "location": "South Kensington, London (hybrid)",
-   "source": "found by weekly scout",
-   "intl": null,
-   "published": "2026-11-20",
-   "why": "Biotech/bioprocess role at a big sponsor with no PhD needed at RA grade; a stretch because it assumes yeast strain engineering.",
-   "steps": [
-    "Read the job description and check each essential criterion against her MSc lab work",
-    "Email the hiring lead to ask whether an MSc graduate without yeast experience would be considered and whether the post can be sponsored",
-    "Tailor her CV to protein expression, purification and analytical characterisation",
-    "Write a supporting statement answering each criterion",
-    "Apply before 3 Jan 2027"
-   ],
-   "fit": "long",
-   "fit_why": "Assumes hands-on yeast engineering and protein purification experience.",
-   "salary": "£45,399-£48,876 (Research Assistant grade)",
-   "visa_pay": "ok"
   }
  ],
- "enrich": {}
+ "enrich": {
+  "r580fc454e725": {
+   "checked": "2026-12-17",
+   "angle": "I co-authored a 2025 review on nanocarriers for topical delivery, and I'm keen to learn the cell-biology lab skills a PhD on new ways to degrade disease proteins would teach me.",
+   "supervisors": [
+    {
+     "name": "Dr Catherine Lindon",
+     "role": "Group leader, Proteolysis & TPD lab",
+     "dept": "Department of Pharmacology, University of Cambridge",
+     "profile": "https://www.phar.cam.ac.uk/research/lindon",
+     "focus": "Ubiquitin-mediated protein breakdown and targeted protein degradation (PROTACs); the lab has AstraZeneca funding. Named on the advert."
+    }
+   ]
+  }
+ }
 }
