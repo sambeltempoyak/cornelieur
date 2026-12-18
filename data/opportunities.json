@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-17T12:57:40+00:00",
- "count": 7,
+ "updated": "2026-12-18T12:38:25+00:00",
+ "count": 10,
  "sources": [
   {
    "name": "Univ. of Nottingham — studentships",
-   "count": 2
+   "count": 3
   },
   {
    "name": "Univ. of Bath",
-   "count": 2
+   "count": 3
   },
   {
    "name": "Univ. of Bath",
@@ -17,6 +17,14 @@
   {
    "name": "Univ. of Bath",
    "count": 3
+  },
+  {
+   "name": "Univ. of Bath",
+   "count": 1
+  },
+  {
+   "name": "Univ. of Bath",
+   "count": 1
   }
  ],
  "report": [
@@ -55,7 +63,7 @@
   },
   {
    "name": "Univ. of Nottingham — studentships",
-   "count": 2,
+   "count": 3,
    "ok": true
   },
   {
@@ -80,7 +88,7 @@
   },
   {
    "name": "Univ. of Bath · Education & Research",
-   "count": 2,
+   "count": 3,
    "ok": true
   },
   {
@@ -135,7 +143,7 @@
   },
   {
    "name": "Univ. of Bath · Technical & Experimental",
-   "count": 0,
+   "count": 1,
    "ok": true
   },
   {
@@ -185,7 +193,7 @@
   },
   {
    "name": "Univ. of Bath · Chemistry",
-   "count": 0,
+   "count": 1,
    "ok": true
   },
   {
@@ -455,6 +463,50 @@
   }
  ],
  "items": [
+  {
+   "id": "r622d6c308a55",
+   "title": "PhD Studentship: A systems-approach for diagnosis of Dementia with Lewy bodies (DLB) using multimodal MRI to detect brain pathology and predict clinical manifestations (MED2057)",
+   "link": "https://jobs.nottingham.ac.uk/rss/click.aspx?ref=MED2057",
+   "org": "University of Nottingham",
+   "source": "Univ. of Nottingham — studentships",
+   "type": "phd",
+   "summary": "A systems-approach for diagnosis of Dementia with Lewy bodies (DLB) using multimodal MRI to detect brain pathology and predict clinical manifestations Lewy body dementia (LBD) is the second most common cause of neurodegenerative dementia. This PhD opportunity is part of the Alzheimer’s Society DTN for improving clinical diagnosis and management of LBD ( https://www.alzheimers.org.uk/ research/our-research/alzheimers-society-doctoral-training-centres/lewy-body-dementia). The DTN aims to develop a thriving UK LBD research community, united and actively connected, whose core mission is to improve the lives of people living with LBD. Hypothesis & Project plan : We hypothesise that selected MRI features detect abnormalities of the nigrostriatal, noradrenergic, central cholinergic and vagal system in DLB with clinical diagnostic utility; multi-domain models of MRI and clinical symptoms reveal ",
+   "published": "2026-12-18",
+   "deadline": "2027-01-29",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "rc6e37991a2ff",
+   "title": "Research Associate (SB14151)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=SB14151",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Education & Research",
+   "type": "job",
+   "summary": "About the role Join the Department of Mechanical Engineering at the University of Bath as a Grade 7 Research Associate on GlucoBrain , an EPSRC-funded project led by Dr Despina Moschou in collaboration with biomedical and clinical researchers at the University of Oxford and Johns Hopkins University. Why is type 2 diabetes associated with cognitive decline, and how might interactions between the gut, pancreas and brain help explain that link? GlucoBrain brings together engineering, metabolic disease research and neuroscience to investigate these questions. The team will develop individual human organ-on-chip models and connect them to study how the organs communicate and respond to potential treatments. In this role, you will: Design, fabricate and experimentally validate microfluidic devices for gut, pancreatic and brain organ-on-chip models. Work with engineering and biomedical colleagu",
+   "published": "2026-12-17",
+   "deadline": "2027-01-04",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-18",
+   "salary": "£39,560 to £46,970"
+  },
+  {
+   "id": "r416ba88f72e8",
+   "title": "Data Engineer (SS14146)",
+   "link": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=SS14146",
+   "org": "University of Bath",
+   "source": "Univ. of Bath · Chemistry",
+   "type": "job",
+   "summary": "About the role The Centre of Excellence in Water-Based Early-Warning Systems for Health Protection (CWBE) is working to transform public and environmental health management, establishing the first Urban Living Lab facility; a state-of-the-art digital water sensing platform, training base and ideas hub. The Centre combines sensing, mathematical modelling, data analytics and informatics with epidemiology and public engagement tools to provide low-cost and real-time community-wide testing of population health and the environment. This role has responsibility for delivering data/software support in the Centre. The Data Engineer will be in charge of architecting, building, testing, and maintaining both the front-end and back-end of the platforms used in the Centre. This will require working closely with the Centre researchers and students, as well with academic and industrial partners. Operat",
+   "published": "2026-12-18",
+   "deadline": "2027-01-08",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-18",
+   "salary": "£39,560 to £46,970"
+  },
   {
    "id": "r312da1d7fd19",
    "title": "Data Protection Officer (CC14144)",
