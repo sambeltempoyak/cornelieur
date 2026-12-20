@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -184,7 +184,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-lse-health-policy-phd-2027": {
    "institutions": [
@@ -290,8 +290,8 @@
      "name": "Anthony C. Atkinson",
      "openalex": "https://openalex.org/A5015154091",
      "orcid": "https://orcid.org/0000-0001-7937-9225",
-     "score": 5.4,
-     "n": 4,
+     "score": 4.9,
+     "n": 3,
      "papers": [
       {
        "title": "Compound optimal design of experiments – Semidefinite Programming formulations",
@@ -366,7 +366,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-york-che-phd-2027": {
    "institutions": [
@@ -548,7 +548,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-whiterose-esrc-dtp-2027": {
    "institutions": [
@@ -730,7 +730,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-senss-esrc-2027": {
    "institutions": [
@@ -779,7 +779,7 @@
      "name": "Mike Sharland",
      "openalex": "https://openalex.org/A5053224561",
      "orcid": "https://orcid.org/0000-0001-8626-8291",
-     "score": 19.4,
+     "score": 19.5,
      "n": 15,
      "papers": [
       {
@@ -913,7 +913,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-ljmu-vc-phd-2027": {
    "institutions": [
@@ -957,7 +957,7 @@
      "name": "Imran Y. Saleem",
      "openalex": "https://openalex.org/A5058060165",
      "orcid": "https://orcid.org/0000-0003-2382-6668",
-     "score": 16.6,
+     "score": 16.5,
      "n": 7,
      "papers": [
       {
@@ -1091,7 +1091,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -1255,7 +1255,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -1427,7 +1427,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -1604,7 +1604,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1783,7 +1783,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "r622d6c308a55": {
    "institutions": [
@@ -1965,7 +1965,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2147,7 +2147,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2318,7 +2318,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-19"
+   "checked": "2026-12-20"
   }
  },
  "universities": {
