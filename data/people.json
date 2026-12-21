@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -184,7 +184,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-lse-health-policy-phd-2027": {
    "institutions": [
@@ -203,7 +203,7 @@
      "name": "Elias A. Mossialos",
      "openalex": "https://openalex.org/A5010563779",
      "orcid": "https://orcid.org/0000-0001-8664-9297",
-     "score": 22.3,
+     "score": 22.2,
      "n": 18,
      "papers": [
       {
@@ -290,7 +290,7 @@
      "name": "Anthony C. Atkinson",
      "openalex": "https://openalex.org/A5015154091",
      "orcid": "https://orcid.org/0000-0001-7937-9225",
-     "score": 4.9,
+     "score": 4.8,
      "n": 3,
      "papers": [
       {
@@ -366,7 +366,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-york-che-phd-2027": {
    "institutions": [
@@ -548,7 +548,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-whiterose-esrc-dtp-2027": {
    "institutions": [
@@ -730,7 +730,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-senss-esrc-2027": {
    "institutions": [
@@ -750,8 +750,8 @@
      "name": "Brian Godman",
      "openalex": "https://openalex.org/A5100656935",
      "orcid": "https://orcid.org/0000-0001-6539-6972",
-     "score": 41.2,
-     "n": 38,
+     "score": 44.2,
+     "n": 41,
      "papers": [
       {
        "title": "Knowledge and attitudes towards antibiotics and antimicrobial resistance among patients in rural South Africa and the implications for future policies",
@@ -779,7 +779,7 @@
      "name": "Mike Sharland",
      "openalex": "https://openalex.org/A5053224561",
      "orcid": "https://orcid.org/0000-0001-8626-8291",
-     "score": 19.5,
+     "score": 19.4,
      "n": 15,
      "papers": [
       {
@@ -913,7 +913,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-ljmu-vc-phd-2027": {
    "institutions": [
@@ -1091,7 +1091,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -1255,7 +1255,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -1427,7 +1427,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-yorkshire-bioscience-dtp-2027": {
    "institutions": [
@@ -1604,7 +1604,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "scout-wessex-one-health-2027": {
    "institutions": [
@@ -1783,7 +1783,553 @@
     }
    ],
    "scanned": 300,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
+  },
+  "re6af8be65a7d": {
+   "institutions": [
+    "University of Nottingham"
+   ],
+   "topics": [
+    "drug delivery",
+    "pharmaceutics",
+    "formulation",
+    "nanoparticles",
+    "biopharmaceutics",
+    "pharmacokinetics"
+   ],
+   "people": [
+    {
+     "name": "Vincenzo Taresco",
+     "openalex": "https://openalex.org/A5056060581",
+     "orcid": "https://orcid.org/0000-0003-4476-8233",
+     "score": 14.6,
+     "n": 6,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Diane A.I. Ashiru-Oredope",
+     "openalex": "https://openalex.org/A5050622865",
+     "orcid": "https://orcid.org/0000-0001-9579-2028",
+     "score": 10.4,
+     "n": 8,
+     "papers": [
+      {
+       "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
+       "year": 2025,
+       "venue": "Clinical Microbiology and Infection",
+       "link": "https://doi.org/10.1016/j.cmi.2025.02.024"
+      },
+      {
+       "title": "Leveraging local public health to advance antimicrobial stewardship (AMS) implementation and mitigate antimicrobial resistance (AMR): a scoping review",
+       "year": 2024,
+       "venue": "JAC-Antimicrobial Resistance",
+       "link": "https://doi.org/10.1093/jacamr/dlae187"
+      },
+      {
+       "title": "Improving healthcare professionals’ interactions with patients to tackle antimicrobial resistance: a systematic review of interventions, barriers, and facilitators",
+       "year": 2024,
+       "venue": "Frontiers in Public Health",
+       "link": "https://doi.org/10.3389/fpubh.2024.1359790"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Robert J. Cavanagh",
+     "openalex": "https://openalex.org/A5075104148",
+     "orcid": "https://orcid.org/0000-0002-5639-3056",
+     "score": 8.8,
+     "n": 4,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
+      }
+     ],
+     "senior_hint": false,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Dov J. Stekel",
+     "openalex": "https://openalex.org/A5069506221",
+     "orcid": "https://orcid.org/0000-0002-2492-8079",
+     "score": 8.4,
+     "n": 8,
+     "papers": [
+      {
+       "title": "Rethinking the words hotspot reservoir and pristine in the environmental dimensions of antimicrobial resistance",
+       "year": 2025,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-025-00080-9"
+      },
+      {
+       "title": "Modelling the impact of wastewater flows and management practices on antimicrobial resistance in dairy farms",
+       "year": 2024,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-024-00029-4"
+      },
+      {
+       "title": "The need for One Health systems-thinking approaches to understand multiscale dissemination of antimicrobial resistance",
+       "year": 2024,
+       "venue": "The Lancet Planetary Health",
+       "link": "https://doi.org/10.1016/s2542-5196(23)00278-4"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Eleni Axioti",
+     "openalex": "https://openalex.org/A5093864321",
+     "orcid": "https://orcid.org/0009-0006-6751-557X",
+     "score": 6.6,
+     "n": 3,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Multiple drug-delivery strategies to enhance the pharmacological and toxicological properties of Mefenamic acid",
+       "year": 2024,
+       "venue": "Biomedicine & Pharmacotherapy",
+       "link": "https://doi.org/10.1016/j.biopha.2024.116647"
+      }
+     ],
+     "senior_hint": false,
+     "institution": "University of Nottingham"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Investigating the Application of Liposomes as Drug Delivery Systems for the Diagnosis and Treatment of Cancer",
+     "authors": "Latifa W. Allahou et al.",
+     "year": 2021,
+     "link": "https://doi.org/10.1155/2021/3041969",
+     "venue": "International Journal of Biomaterials",
+     "level": "start",
+     "why": "Open-access review written at this university: shows how people here think about the field."
+    },
+    {
+     "title": "Technologies and Formulation Design of Polysaccharide-Based Hydrogels for Drug Delivery",
+     "authors": "Giulia Auriemma et al.",
+     "year": 2020,
+     "link": "https://doi.org/10.3390/molecules25143156",
+     "venue": "Molecules",
+     "level": "start",
+     "why": "Well-cited open-access review: a readable overview of the topic before you write to anyone."
+    }
+   ],
+   "scanned": 100,
+   "checked": "2026-12-21"
+  },
+  "r6afefa605075": {
+   "institutions": [
+    "University of Nottingham"
+   ],
+   "topics": [
+    "drug delivery",
+    "pharmaceutics",
+    "formulation",
+    "nanoparticles",
+    "biopharmaceutics",
+    "pharmacokinetics"
+   ],
+   "people": [
+    {
+     "name": "Vincenzo Taresco",
+     "openalex": "https://openalex.org/A5056060581",
+     "orcid": "https://orcid.org/0000-0003-4476-8233",
+     "score": 14.6,
+     "n": 6,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Diane A.I. Ashiru-Oredope",
+     "openalex": "https://openalex.org/A5050622865",
+     "orcid": "https://orcid.org/0000-0001-9579-2028",
+     "score": 10.4,
+     "n": 8,
+     "papers": [
+      {
+       "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
+       "year": 2025,
+       "venue": "Clinical Microbiology and Infection",
+       "link": "https://doi.org/10.1016/j.cmi.2025.02.024"
+      },
+      {
+       "title": "Leveraging local public health to advance antimicrobial stewardship (AMS) implementation and mitigate antimicrobial resistance (AMR): a scoping review",
+       "year": 2024,
+       "venue": "JAC-Antimicrobial Resistance",
+       "link": "https://doi.org/10.1093/jacamr/dlae187"
+      },
+      {
+       "title": "Improving healthcare professionals’ interactions with patients to tackle antimicrobial resistance: a systematic review of interventions, barriers, and facilitators",
+       "year": 2024,
+       "venue": "Frontiers in Public Health",
+       "link": "https://doi.org/10.3389/fpubh.2024.1359790"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Robert J. Cavanagh",
+     "openalex": "https://openalex.org/A5075104148",
+     "orcid": "https://orcid.org/0000-0002-5639-3056",
+     "score": 8.8,
+     "n": 4,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
+      }
+     ],
+     "senior_hint": false,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Dov J. Stekel",
+     "openalex": "https://openalex.org/A5069506221",
+     "orcid": "https://orcid.org/0000-0002-2492-8079",
+     "score": 8.4,
+     "n": 8,
+     "papers": [
+      {
+       "title": "Rethinking the words hotspot reservoir and pristine in the environmental dimensions of antimicrobial resistance",
+       "year": 2025,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-025-00080-9"
+      },
+      {
+       "title": "Modelling the impact of wastewater flows and management practices on antimicrobial resistance in dairy farms",
+       "year": 2024,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-024-00029-4"
+      },
+      {
+       "title": "The need for One Health systems-thinking approaches to understand multiscale dissemination of antimicrobial resistance",
+       "year": 2024,
+       "venue": "The Lancet Planetary Health",
+       "link": "https://doi.org/10.1016/s2542-5196(23)00278-4"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Eleni Axioti",
+     "openalex": "https://openalex.org/A5093864321",
+     "orcid": "https://orcid.org/0009-0006-6751-557X",
+     "score": 6.6,
+     "n": 3,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Multiple drug-delivery strategies to enhance the pharmacological and toxicological properties of Mefenamic acid",
+       "year": 2024,
+       "venue": "Biomedicine & Pharmacotherapy",
+       "link": "https://doi.org/10.1016/j.biopha.2024.116647"
+      }
+     ],
+     "senior_hint": false,
+     "institution": "University of Nottingham"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Investigating the Application of Liposomes as Drug Delivery Systems for the Diagnosis and Treatment of Cancer",
+     "authors": "Latifa W. Allahou et al.",
+     "year": 2021,
+     "link": "https://doi.org/10.1155/2021/3041969",
+     "venue": "International Journal of Biomaterials",
+     "level": "start",
+     "why": "Open-access review written at this university: shows how people here think about the field."
+    },
+    {
+     "title": "Technologies and Formulation Design of Polysaccharide-Based Hydrogels for Drug Delivery",
+     "authors": "Giulia Auriemma et al.",
+     "year": 2020,
+     "link": "https://doi.org/10.3390/molecules25143156",
+     "venue": "Molecules",
+     "level": "start",
+     "why": "Well-cited open-access review: a readable overview of the topic before you write to anyone."
+    }
+   ],
+   "scanned": 100,
+   "checked": "2026-12-21"
+  },
+  "ra04c94cc32ff": {
+   "institutions": [
+    "University of Nottingham"
+   ],
+   "topics": [
+    "drug delivery",
+    "pharmaceutics",
+    "formulation",
+    "nanoparticles",
+    "biopharmaceutics",
+    "pharmacokinetics"
+   ],
+   "people": [
+    {
+     "name": "Vincenzo Taresco",
+     "openalex": "https://openalex.org/A5056060581",
+     "orcid": "https://orcid.org/0000-0003-4476-8233",
+     "score": 14.6,
+     "n": 6,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Diane A.I. Ashiru-Oredope",
+     "openalex": "https://openalex.org/A5050622865",
+     "orcid": "https://orcid.org/0000-0001-9579-2028",
+     "score": 10.4,
+     "n": 8,
+     "papers": [
+      {
+       "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
+       "year": 2025,
+       "venue": "Clinical Microbiology and Infection",
+       "link": "https://doi.org/10.1016/j.cmi.2025.02.024"
+      },
+      {
+       "title": "Leveraging local public health to advance antimicrobial stewardship (AMS) implementation and mitigate antimicrobial resistance (AMR): a scoping review",
+       "year": 2024,
+       "venue": "JAC-Antimicrobial Resistance",
+       "link": "https://doi.org/10.1093/jacamr/dlae187"
+      },
+      {
+       "title": "Improving healthcare professionals’ interactions with patients to tackle antimicrobial resistance: a systematic review of interventions, barriers, and facilitators",
+       "year": 2024,
+       "venue": "Frontiers in Public Health",
+       "link": "https://doi.org/10.3389/fpubh.2024.1359790"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Robert J. Cavanagh",
+     "openalex": "https://openalex.org/A5075104148",
+     "orcid": "https://orcid.org/0000-0002-5639-3056",
+     "score": 8.8,
+     "n": 4,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Poly (diglycerol adipate) variants as enhanced nanocarrier replacements in drug delivery applications",
+       "year": 2023,
+       "venue": "Journal of Colloid and Interface Science",
+       "link": "https://doi.org/10.1016/j.jcis.2023.03.124"
+      }
+     ],
+     "senior_hint": false,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Dov J. Stekel",
+     "openalex": "https://openalex.org/A5069506221",
+     "orcid": "https://orcid.org/0000-0002-2492-8079",
+     "score": 8.4,
+     "n": 8,
+     "papers": [
+      {
+       "title": "Rethinking the words hotspot reservoir and pristine in the environmental dimensions of antimicrobial resistance",
+       "year": 2025,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-025-00080-9"
+      },
+      {
+       "title": "Modelling the impact of wastewater flows and management practices on antimicrobial resistance in dairy farms",
+       "year": 2024,
+       "venue": "npj Antimicrobials and Resistance",
+       "link": "https://doi.org/10.1038/s44259-024-00029-4"
+      },
+      {
+       "title": "The need for One Health systems-thinking approaches to understand multiscale dissemination of antimicrobial resistance",
+       "year": 2024,
+       "venue": "The Lancet Planetary Health",
+       "link": "https://doi.org/10.1016/s2542-5196(23)00278-4"
+      }
+     ],
+     "senior_hint": true,
+     "institution": "University of Nottingham"
+    },
+    {
+     "name": "Eleni Axioti",
+     "openalex": "https://openalex.org/A5093864321",
+     "orcid": "https://orcid.org/0009-0006-6751-557X",
+     "score": 6.6,
+     "n": 3,
+     "papers": [
+      {
+       "title": "Nanoprecipitation and Drug Delivery with PMTC: Toward Biomedical Application of Polyesters from Radical Ring‐Opening Polymerization",
+       "year": 2025,
+       "venue": "Macromolecular Bioscience",
+       "link": "https://doi.org/10.1002/mabi.202500432"
+      },
+      {
+       "title": "Glycerol‐Based Copolyesters as Polymeric Nanocarriers for Drug Delivery",
+       "year": 2024,
+       "venue": "Journal of Polymer Science",
+       "link": "https://doi.org/10.1002/pol.20240762"
+      },
+      {
+       "title": "Multiple drug-delivery strategies to enhance the pharmacological and toxicological properties of Mefenamic acid",
+       "year": 2024,
+       "venue": "Biomedicine & Pharmacotherapy",
+       "link": "https://doi.org/10.1016/j.biopha.2024.116647"
+      }
+     ],
+     "senior_hint": false,
+     "institution": "University of Nottingham"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Investigating the Application of Liposomes as Drug Delivery Systems for the Diagnosis and Treatment of Cancer",
+     "authors": "Latifa W. Allahou et al.",
+     "year": 2021,
+     "link": "https://doi.org/10.1155/2021/3041969",
+     "venue": "International Journal of Biomaterials",
+     "level": "start",
+     "why": "Open-access review written at this university: shows how people here think about the field."
+    },
+    {
+     "title": "Technologies and Formulation Design of Polysaccharide-Based Hydrogels for Drug Delivery",
+     "authors": "Giulia Auriemma et al.",
+     "year": 2020,
+     "link": "https://doi.org/10.3390/molecules25143156",
+     "venue": "Molecules",
+     "level": "start",
+     "why": "Well-cited open-access review: a readable overview of the topic before you write to anyone."
+    }
+   ],
+   "scanned": 100,
+   "checked": "2026-12-21"
   },
   "r622d6c308a55": {
    "institutions": [
@@ -1965,7 +2511,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2147,7 +2693,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2318,7 +2864,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   }
  },
  "universities": {
@@ -4658,8 +5204,8 @@
   }
  },
  "report": {
-  "phds": 13,
-  "calls": 57,
+  "phds": 16,
+  "calls": 63,
   "failed": 0
  }
 }
