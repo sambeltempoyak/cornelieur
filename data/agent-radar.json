@@ -1,6 +1,6 @@
 {
  "_help": "Written by the weekly Claude scout (docs/weekly-scout-prompt.md). Same item format as opportunities.json, plus optional 'why', 'steps' and, for PhDs, 'research' (supervisors, publications, reading, angle). Top-level 'enrich' maps robot item ids to a research object.",
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "items": [
   {
    "id": "scout-brunel-esrc-health-wellbeing-2027",
@@ -173,6 +173,54 @@
    }
   },
   {
+   "id": "scout-costello-analyst-2027",
+   "title": "Analyst",
+   "org": "Costello Medical",
+   "link": "https://apply.workable.com/j/BFE0B47AD5",
+   "type": "job",
+   "summary": "An entry-level scientific role at a healthcare consultancy, writing and reviewing evidence for pharma clients. It asks for a 2:1 in a science subject, careful writing and good Word, Excel and PowerPoint. No closing date; start dates are open for early 2027 and may fill up.",
+   "deadline": null,
+   "location": "Cambridge (hybrid)",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-12-10",
+   "why": "A science degree, a published review and a business MSc suit it well. Pay is £39,000, below the usual £41,700 visa minimum, so it only works at the new-entrant rate, and the advert limits sponsorship to new entrants such as recent UK graduates.",
+   "steps": [
+    "Email their recruitment team first: do you count as a 'recent UK graduate' for sponsorship?",
+    "Write a one-page cover letter around the published nanocarrier review and the UCL MSc",
+    "Practise proofreading: the process has a proofreading and writing test",
+    "Apply soon for an early 2027 start, to one Costello role at a time"
+   ],
+   "fit": "bet",
+   "fit_why": "Meets the essential criteria on paper with no lab work; the open question is whether she counts as a new entrant for sponsorship.",
+   "salary": "£39,000 a year plus discretionary profit share",
+   "visa_pay": "check"
+  },
+  {
+   "id": "scout-costello-analyst-probono",
+   "title": "Analyst - Pro Bono",
+   "org": "Costello Medical",
+   "link": "https://apply.workable.com/costello-medical/jobs/view/CDC4A86FF7.md",
+   "type": "job",
+   "summary": "An entry-level analyst role supporting Costello's free healthcare work for charities and not-for-profits, alongside commercial projects: literature reviews, health economics support, medical writing and patient and clinician materials. It asks for a 2:1 science degree, strong scientific writing and an understanding of the UK healthcare system; no experience or PhD needed. Rolling, with offices in Cambridge, London, Manchester and Bristol.",
+   "deadline": null,
+   "location": "Cambridge, London, Manchester or Bristol (hybrid)",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-12-24",
+   "why": "Health economics, evidence reviews and writing for patients use her MSc and her published review; pay is £39,000, so sponsorship works only at the new-entrant rate, which the advert also requires.",
+   "steps": [
+    "Check the advert is still open (it closes once filled)",
+    "Ask Costello's recruitment team whether she counts as a 'New Entrant' for sponsorship",
+    "Write a short cover letter: why charity health work, the UCL MSc (pharmacoeconomics, market access) and the 2025 review",
+    "Apply to one Costello role at a time; the process includes a writing and proofreading task"
+   ],
+   "fit": "bet",
+   "fit_why": "Meets every essential criterion on paper with no lab work; the open question is new-entrant sponsorship.",
+   "salary": "£39,000 a year plus discretionary profit share",
+   "visa_pay": "check"
+  },
+  {
    "id": "scout-lumanity-ac-value-access",
    "title": "Associate Consultant (HEOR Research, Value & Access)",
    "org": "Lumanity",
@@ -197,28 +245,51 @@
    "visa_pay": "check"
   },
   {
-   "id": "scout-costello-analyst-2027",
-   "title": "Analyst",
-   "org": "Costello Medical",
-   "link": "https://apply.workable.com/j/BFE0B47AD5",
+   "id": "scout-lumanity-research-associate-pco",
+   "title": "Research Associate (Patient-Centered Outcomes)",
+   "org": "Lumanity",
+   "link": "https://emeacareers-lumanity.icims.com/jobs/2179/research-associate/job",
    "type": "job",
-   "summary": "An entry-level scientific role at a healthcare consultancy, writing and reviewing evidence for pharma clients. It asks for a 2:1 in a science subject, careful writing and good Word, Excel and PowerPoint. No closing date; start dates are open for early 2027 and may fill up.",
+   "summary": "A junior hybrid role in Lumanity's Patient-Centered Outcomes team: literature reviews, drafting study documents, qualitative interviews and coding, surveys and client deliverables. It asks for a Bachelor's or Master's in a health-related field and good Office skills; no full-time experience required. Posted in May 2026 with no closing date.",
    "deadline": null,
-   "location": "Cambridge (hybrid)",
+   "location": "London (hybrid; London or Sheffield office)",
    "source": "found by weekly scout",
    "intl": null,
-   "published": "2026-12-10",
-   "why": "A science degree, a published review and a business MSc suit it well. Pay is £39,000, below the usual £41,700 visa minimum, so it only works at the new-entrant rate, and the advert limits sponsorship to new entrants such as recent UK graduates.",
+   "published": "2026-12-24",
+   "why": "Outcomes research is part of her strongest lane and the role needs no prior job; pay isn't stated, so the visa salary needs checking.",
    "steps": [
-    "Email their recruitment team first: do you count as a 'recent UK graduate' for sponsorship?",
-    "Write a one-page cover letter around the published nanocarrier review and the UCL MSc",
-    "Practise proofreading: the process has a proofreading and writing test",
-    "Apply soon for an early 2027 start, to one Costello role at a time"
+    "Check the advert is still open (posted May 2026)",
+    "Tailor the CV to literature review and the patient side of her MSc (trial design, outcomes)",
+    "Ask about Skilled Worker sponsorship and the starting salary",
+    "Prepare to travel for in-person interviews"
    ],
    "fit": "bet",
-   "fit_why": "Meets the essential criteria on paper with no lab work; the open question is whether she counts as a new entrant for sponsorship.",
-   "salary": "£39,000 a year plus discretionary profit share",
+   "fit_why": "A health-related Master's is the essential criterion; the qualitative interviewing is new to her but trainable.",
+   "salary": null,
    "visa_pay": "check"
+  },
+  {
+   "id": "scout-grb-healthcare-research-associate",
+   "title": "Graduate Healthcare Research Associate",
+   "org": "Pharma consultancy (unnamed), via Graduate Recruitment Bureau",
+   "link": "https://www.grb.uk.com/graduate-jobs/graduate-healthcare-research-associate-london-38323/",
+   "type": "job",
+   "summary": "A graduate entry role at a consultancy serving pharmaceutical companies: research, data analysis and turning scientific findings into client reports and presentations. It wants a life-science or pharmaceutical degree (2:1 preferred) and clear communication. Closes 8 January 2027; the employer is not named.",
+   "deadline": "2027-01-08",
+   "location": "London (hybrid; Oxfordshire office)",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-12-24",
+   "why": "Pharma consulting is a natural home for her degrees, but the £30,000 salary is below the Skilled Worker minimum, so sponsorship is unlikely unless pay rises.",
+   "steps": [
+    "Ask GRB who the employer is and whether it sponsors Skilled Worker visas",
+    "Check whether the salary can meet the new-entrant rate (£33,400)",
+    "If yes, apply before 8 Jan with a CV led by the MSc and the 2025 review"
+   ],
+   "fit": "bet",
+   "fit_why": "Matches her degrees with no lab work; the visa pay is the real obstacle.",
+   "salary": "£30,000 plus bonus",
+   "visa_pay": "low"
   },
   {
    "id": "scout-york-che-phd-2027",
@@ -306,90 +377,6 @@
    }
   },
   {
-   "id": "scout-whiterose-esrc-dtp-2027",
-   "title": "ESRC White Rose DTP Studentships 2027/28",
-   "org": "White Rose Doctoral Training Partnership (Leeds, Sheffield, York and partners)",
-   "link": "https://phd.leeds.ac.uk/funding/470-esrc-white-rose-dtp-studentships-2027-28",
-   "type": "phd",
-   "summary": "ESRC-funded social-science PhDs across seven Yorkshire universities, including York and Sheffield, both strong in health economics. Open to UK and international applicants: fees at the UKRI rate, a £21,805 stipend (2026/27) and a training grant, but not visa or health-surcharge costs. Closes 20 January 2027; the university PhD application should go in by 6 January.",
-   "deadline": "2027-01-20",
-   "location": "Yorkshire (York, Sheffield, Leeds…)",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-12-17",
-   "why": "A second door into York and Sheffield health economics; a reach because the award pays fees at the UKRI rate, so the international fee gap needs checking.",
-   "steps": [
-    "Check which White Rose pathway covers health economics and whether York or Sheffield waives the international fee gap",
-    "Email one York health economist (e.g. Dr James Lomas) with a 5-line idea and CV",
-    "Submit the university PhD application by 6 January 2027",
-    "Complete the White Rose studentship form by 5pm on 20 January 2027"
-   ],
-   "fit": "reach",
-   "fit_why": "Right topic, no lab work, but social-science DTPs favour applicants with economics or social-science methods, and fee cover for internationals is not guaranteed.",
-   "research": {
-    "checked": "2026-12-17",
-    "angle": "My MSc at UCL included pharmacoeconomics and clinical trial design, and I build cost models in Excel at work. I am interested in what happens when a cost-effective medicine meets a health system short of staff and beds.",
-    "supervisors": [
-     {
-      "name": "Praveen Thokala",
-      "role": "Named supervisor, health systems modelling topic",
-      "dept": "listed by the Centre for Health Economics, University of York",
-      "profile": "https://www.york.ac.uk/che/news/news-2026/phd-studentship-advert-2027/",
-      "focus": "Bringing capacity limits into HTA. Named in the 2027 advert with Dina Jankovic and Simon Walker. York is a White Rose partner, so check the pathway."
-     },
-     {
-      "name": "Dr James Lomas",
-      "role": "Senior Lecturer",
-      "dept": "Economics, University of York",
-      "profile": "https://www.york.ac.uk/economics/people/james-lomas/",
-      "focus": "What health and care spending really buys. Named in the 2027 advert with Francesco Longo. York is a White Rose partner, so check the pathway."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Incorporating Resource Constraints in Health Economic Evaluations: Overview and Methodological Considerations",
-      "by": "Thokala, Duarte, Wright et al.",
-      "venue": "PharmacoEconomics Open",
-      "year": 2025,
-      "link": "https://doi.org/10.1007/s41669-024-00537-z"
-     },
-     {
-      "title": "Population-health impact of new drugs recommended by the National Institute for Health and Care Excellence in England during 2000–20: a retrospective analysis",
-      "by": "Naci, Murphy, Woods, Lomas, Wei & Papanicolas",
-      "venue": "The Lancet",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/S0140-6736(24)02352-3"
-     }
-    ],
-    "reading": [
-     {
-      "title": "More health lost than gained from NHS new medicine spending",
-      "authors": "LSE News",
-      "year": 2024,
-      "link": "https://www.lse.ac.uk/news/latest-news-from-lse/l-december-2024/more-health-lost-than-gained-from-nhs-new-medicine-spending",
-      "level": "start",
-      "why": "a short news summary of work co-written by York's James Lomas"
-     },
-     {
-      "title": "Incorporating Resource Constraints in Health Economic Evaluations: Overview and Methodological Considerations",
-      "authors": "Thokala et al.",
-      "year": 2025,
-      "link": "https://doi.org/10.1007/s41669-024-00537-z",
-      "level": "deeper",
-      "why": "open access; practically the background reading for the capacity-in-HTA topic"
-     },
-     {
-      "title": "Population-health impact of new drugs recommended by the National Institute for Health and Care Excellence in England during 2000–20: a retrospective analysis",
-      "authors": "Naci et al.",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/S0140-6736(24)02352-3",
-      "level": "deeper",
-      "why": "open access; shows how York's work on health spending is used on real NICE decisions"
-     }
-    ]
-   }
-  },
-  {
    "id": "scout-lumanity-ac-he-modelling",
    "title": "Associate Consultant (HEOR Research, Health Economic Modelling)",
    "org": "Lumanity",
@@ -414,6 +401,29 @@
    "visa_pay": "check"
   },
   {
+   "id": "scout-optimax-junior-he-consultant",
+   "title": "Junior Health Economics Consultant",
+   "org": "Optimax Access",
+   "link": "https://optimaxaccess.com/careers/",
+   "type": "job",
+   "summary": "A small health economics and market access consultancy hiring a junior consultant (UK or Netherlands, remote considered) for cost-effectiveness and budget-impact modelling in Excel, VBA and literature reviews. It asks for a Master's in health economics or a quantitative field and some relevant experience. Apply by email with CV and cover letter; no closing date.",
+   "deadline": null,
+   "location": "UK or Netherlands (remote considered)",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-12-24",
+   "why": "Excel cost modelling and her pharmacoeconomics modules fit the work exactly; it is a stretch on 'proven experience' and sponsorship is not mentioned.",
+   "steps": [
+    "Check Optimax Access on the Home Office sponsor register",
+    "Send a short email with CV: Excel cost and sales modelling, pharmacoeconomics, the UCL MSc",
+    "Ask whether the junior role can sponsor a Skilled Worker visa and the salary"
+   ],
+   "fit": "reach",
+   "fit_why": "The modelling matches her Excel work, but the advert wants proven HEOR experience and some VBA.",
+   "salary": null,
+   "visa_pay": "check"
+  },
+  {
    "id": "scout-senss-esrc-2027",
    "title": "SENSS ESRC Studentships 2027/28 (student-led competition)",
    "org": "South and East Network for Social Sciences: City St George's, University of London and seven partner universities",
@@ -434,6 +444,68 @@
    ],
    "fit": "reach",
    "fit_why": "The subject fits and no lab work is needed, but it needs a supervisor, a proposal and a university application within a month, with few international places."
+  },
+  {
+   "id": "scout-uclbbk-mrc-dtp-2027",
+   "title": "UCL-Birkbeck MRC Doctoral Training Programme – 2027/28 entry",
+   "org": "UCL & Birkbeck, University of London (MRC DTP)",
+   "link": "https://www.uclbbk-mrcdtp.ac.uk/apply",
+   "type": "phd",
+   "summary": "A four-year MRC programme in London: three lab rotations in year one, then a chosen project, or a fixed collaborative project such as a systems pharmacology modelling project with UCB. Stipend and UK fees are paid; limited bursaries cover the international fee gap, so international applicants can apply.",
+   "deadline": "2027-01-08",
+   "location": "London (UCL / Birkbeck)",
+   "source": "found by weekly scout",
+   "intl": true,
+   "published": "2026-11-26",
+   "why": "London-based route into UCL pharmacology and pharmacometrics, with rotations to try labs first.",
+   "steps": [
+    "Join the next online information session (15 Dec 2026)",
+    "Pick a theme and look at the UCB-linked systems pharmacology project with Prof Standing",
+    "Ask admissions how many international fee bursaries there are",
+    "Submit by 5pm on Fri 8 Jan 2027 (late applications are not reviewed)"
+   ],
+   "research": {
+    "checked": "2026-11-26",
+    "angle": "My pharmaceutics background in how dose, formulation and route shape drug exposure is the starting point for PK/PD and systems pharmacology, which Standing's group uses to link exposure to response, including antibiotic dosing.",
+    "supervisors": [
+     {
+      "name": "Prof Joseph Standing",
+      "role": "Professor",
+      "dept": "UCL Great Ormond Street Institute of Child Health",
+      "profile": "https://profiles.ucl.ac.uk/32012-joseph-standing",
+      "focus": "Pharmacometrics and PK/PD modelling, including paediatric antimicrobial dosing; lead on the 2027 UCB collaborative systems pharmacology project."
+     }
+    ],
+    "publications": [
+     {
+      "title": "The Neonatal and Paediatric Pharmacokinetics of Antimicrobials study (NAPPA): investigating amoxicillin, benzylpenicillin, flucloxacillin and piperacillin pharmacokinetics from birth to adolescence",
+      "by": "Barker, Kipper, Lonsdale et al., Sharland & Standing",
+      "venue": "Journal of Antimicrobial Chemotherapy",
+      "year": 2023,
+      "link": "https://doi.org/10.1093/jac/dkad196"
+     }
+    ],
+    "reading": [
+     {
+      "title": "Development of and insights from systems pharmacology models of antibody-drug conjugates",
+      "authors": "Lam et al.",
+      "year": 2022,
+      "link": "https://doi.org/10.1002/psp4.12833",
+      "level": "start",
+      "why": "Open-access introduction to systems pharmacology through a drug-delivery-style modality."
+     },
+     {
+      "title": "The Neonatal and Paediatric Pharmacokinetics of Antimicrobials study (NAPPA): investigating amoxicillin, benzylpenicillin, flucloxacillin and piperacillin pharmacokinetics from birth to adolescence",
+      "authors": "Barker et al.",
+      "year": 2023,
+      "link": "https://discovery.ucl.ac.uk/10174792/1/dkad196.pdf",
+      "level": "deeper",
+      "why": "Open-access PK study from the Standing group."
+     }
+    ]
+   },
+   "fit": "reach",
+   "fit_why": "The modelling projects need little lab work but a lot of maths and coding; the rotations are lab-based."
   },
   {
    "id": "scout-reading-intl-phd-studentship-2027",
@@ -647,249 +719,7 @@
    },
    "fit": "reach",
    "fit_why": "Her nanocarrier review links to King's nanomedicine work, but most projects are lab-based and international places are few."
-  },
-  {
-   "id": "scout-uclbbk-mrc-dtp-2027",
-   "title": "UCL-Birkbeck MRC Doctoral Training Programme – 2027/28 entry",
-   "org": "UCL & Birkbeck, University of London (MRC DTP)",
-   "link": "https://www.uclbbk-mrcdtp.ac.uk/apply",
-   "type": "phd",
-   "summary": "A four-year MRC programme in London: three lab rotations in year one, then a chosen project, or a fixed collaborative project such as a systems pharmacology modelling project with UCB. Stipend and UK fees are paid; limited bursaries cover the international fee gap, so international applicants can apply.",
-   "deadline": "2027-01-08",
-   "location": "London (UCL / Birkbeck)",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-11-26",
-   "why": "London-based route into UCL pharmacology and pharmacometrics, with rotations to try labs first.",
-   "steps": [
-    "Join the next online information session (15 Dec 2026)",
-    "Pick a theme and look at the UCB-linked systems pharmacology project with Prof Standing",
-    "Ask admissions how many international fee bursaries there are",
-    "Submit by 5pm on Fri 8 Jan 2027 (late applications are not reviewed)"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "My pharmaceutics background in how dose, formulation and route shape drug exposure is the starting point for PK/PD and systems pharmacology, which Standing's group uses to link exposure to response, including antibiotic dosing.",
-    "supervisors": [
-     {
-      "name": "Prof Joseph Standing",
-      "role": "Professor",
-      "dept": "UCL Great Ormond Street Institute of Child Health",
-      "profile": "https://profiles.ucl.ac.uk/32012-joseph-standing",
-      "focus": "Pharmacometrics and PK/PD modelling, including paediatric antimicrobial dosing; lead on the 2027 UCB collaborative systems pharmacology project."
-     }
-    ],
-    "publications": [
-     {
-      "title": "The Neonatal and Paediatric Pharmacokinetics of Antimicrobials study (NAPPA): investigating amoxicillin, benzylpenicillin, flucloxacillin and piperacillin pharmacokinetics from birth to adolescence",
-      "by": "Barker, Kipper, Lonsdale et al., Sharland & Standing",
-      "venue": "Journal of Antimicrobial Chemotherapy",
-      "year": 2023,
-      "link": "https://doi.org/10.1093/jac/dkad196"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Development of and insights from systems pharmacology models of antibody-drug conjugates",
-      "authors": "Lam et al.",
-      "year": 2022,
-      "link": "https://doi.org/10.1002/psp4.12833",
-      "level": "start",
-      "why": "Open-access introduction to systems pharmacology through a drug-delivery-style modality."
-     },
-     {
-      "title": "The Neonatal and Paediatric Pharmacokinetics of Antimicrobials study (NAPPA): investigating amoxicillin, benzylpenicillin, flucloxacillin and piperacillin pharmacokinetics from birth to adolescence",
-      "authors": "Barker et al.",
-      "year": 2023,
-      "link": "https://discovery.ucl.ac.uk/10174792/1/dkad196.pdf",
-      "level": "deeper",
-      "why": "Open-access PK study from the Standing group."
-     }
-    ]
-   },
-   "fit": "reach",
-   "fit_why": "The modelling projects need little lab work but a lot of maths and coding; the rotations are lab-based."
-  },
-  {
-   "id": "scout-yorkshire-bioscience-dtp-2027",
-   "title": "Yorkshire Bioscience DTP 2027, incl. 'A modular adhiron-VLP platform for targeted molecular delivery' (Huddersfield)",
-   "org": "Yorkshire Bioscience DTP (University of Huddersfield project)",
-   "link": "https://www.yorkshirebiosciencedtp.ac.uk/apply/",
-   "type": "phd",
-   "summary": "BBSRC DTP open for 2027 entry; one listed project at Huddersfield builds virus-like particles for targeted delivery. International applicants are accepted at Huddersfield, Bradford, Hull, Leeds, Sheffield and Teesside, but fees are paid at the UK rate unless she wins one of a few very competitive international bursaries; visa and IHS are not covered.",
-   "deadline": null,
-   "location": "Huddersfield (and other Yorkshire universities)",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-11-19",
-   "why": "The VLP project is squarely targeted drug delivery, her core subject, though international places are very scarce.",
-   "steps": [
-    "Confirm the expression of interest deadline on the DTP site (a secondary site says 6 Jan 2027; not verified)",
-    "Email the project supervisor at Huddersfield to ask about international eligibility",
-    "Submit the expression of interest naming this project"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "My biotech and pharmaceutics MSc maps onto the Huddersfield adhiron-VLP targeted delivery project: protein-engineered carriers on the biotech side and Huddersfield's Pharmaceutics and Drug Delivery Centre on the formulation side.",
-    "supervisors": [
-     {
-      "name": "Dr Nicholas McCaul",
-      "role": "Senior Lecturer in Biological Sciences",
-      "dept": "Department of Physical and Life Sciences, University of Huddersfield",
-      "profile": "https://pure.hud.ac.uk/en/persons/nicholas-mccaul/",
-      "focus": "Protein folding and single-domain antibodies; named as contact for the adhiron-VLP delivery project on a third-party listing (official project page not opened)."
-     },
-     {
-      "name": "Prof Barbara Conway",
-      "role": "Professor and Head of Pharmacy",
-      "dept": "Department of Pharmacy, University of Huddersfield",
-      "profile": "https://pure.hud.ac.uk/en/persons/barbara-conway/",
-      "focus": "Drug and antimicrobial delivery, solubility enhancement and nanoparticles; accepting PhD students. DTP partner staff."
-     },
-     {
-      "name": "Dr Kofi Asare-Addo",
-      "role": "Reader in Pharmaceutics",
-      "dept": "Department of Pharmacy, University of Huddersfield",
-      "profile": "https://pure.hud.ac.uk/en/persons/kofi-asare-addo/",
-      "focus": "Dissolution imaging, matrix tablets, solid dispersions and inhaler particles. DTP partner staff."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Chitosan nanoparticles for nasal drug delivery",
-      "by": "Alghareeb, Ekenna, Asare-Addo, Conway & Adebisi",
-      "venue": "Journal of Drug Delivery Science and Technology",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/j.jddst.2025.106623"
-     },
-     {
-      "title": "Drug delivery and formulation development of hesperidin: a systematic review",
-      "by": "Hoang, Timmins, Smith, Conway & Ghori",
-      "venue": "Expert Opinion on Drug Delivery",
-      "year": 2026,
-      "link": "https://doi.org/10.1080/17425247.2025.2581839"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Virus-like particles: preparation, immunogenicity and their roles as nanovaccines and drug nanocarriers",
-      "authors": "Nooraei et al.",
-      "year": 2021,
-      "link": "https://pubmed.ncbi.nlm.nih.gov/33632278/",
-      "level": "start",
-      "why": "Open-access primer on VLPs as drug carriers, the core of the adhiron-VLP project."
-     },
-     {
-      "title": "Chitosan nanoparticles for nasal drug delivery",
-      "authors": "Alghareeb et al.",
-      "year": 2025,
-      "link": "https://doi.org/10.1016/j.jddst.2025.106623",
-      "level": "start",
-      "why": "Review by the Huddersfield pharmaceutics group (paywalled)"
-     },
-     {
-      "title": "Affimer reagents enable targeted delivery of therapeutic agents and RNA via Virus-Like Particles",
-      "authors": "Roberts et al.",
-      "year": 2024,
-      "link": "https://doi.org/10.1016/j.isci.2024.110461",
-      "level": "deeper",
-      "why": "Closest precedent for adhiron/Affimer-targeted VLP delivery; open access."
-     }
-    ]
-   },
-   "fit": "long",
-   "fit_why": "Molecular biology lab work from day one, and very few places cover international fees."
-  },
-  {
-   "id": "scout-wessex-one-health-2027",
-   "title": "Wessex One Health BBSRC Doctoral Landscape Award scholarships (infection biosciences, 2027)",
-   "org": "University of Surrey, University of Sussex, University of Exeter and partner institutes",
-   "link": "https://www.sussex.ac.uk/study/fees-funding/phd-funding/view/1995-Wessex-One-Health-BBSRC-Doctoral-Landscape-Award-scholarships",
-   "type": "phd",
-   "summary": "Four-year scholarships in infection biosciences, including microbial evolution and drug resistance. Open to UK and international applicants (up to 30% international, with fees covered). Projects hosted at Dstl, UKHSA, APHA or Pirbright have UK residency rules, so pick university-hosted projects.",
-   "deadline": "2027-01-11",
-   "location": "Guildford / Brighton / Exeter",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-11-19",
-   "why": "Antimicrobial/drug-resistance theme fits her pharmacy background, and international fees are covered.",
-   "steps": [
-    "Filter the project list to university-hosted projects (avoid Dstl/UKHSA/APHA/Pirbright residency rules)",
-    "Shortlist projects on drug resistance or antimicrobials",
-    "Apply on the Wessex One Health form (not the Sussex form) by midday 11 Jan 2027"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "This is infection biology rather than formulation; her best route is antimicrobial work such as La Ragione's research on alternatives to antibiotics, including antimicrobial nanostructures, where formulation skills add something.",
-    "supervisors": [
-     {
-      "name": "Prof Roberto La Ragione",
-      "role": "Professor of Veterinary Microbiology and Pathology",
-      "dept": "School of Veterinary Medicine and School of Biosciences, University of Surrey",
-      "profile": "https://www.surrey.ac.uk/vet/people/academic/roberto_la_ragione/",
-      "focus": "AMR between animal and human pathogens and alternatives to antibiotics; programme supervisor at the lead partner, not confirmed on a named 2027 project."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Antimicrobial Proteinoid Nanostructures via Thermal Condensation of L-Glutamic Acid and L-Tyrosine",
-      "by": "Cadeddu et al., La Ragione & Innocenzi",
-      "venue": "Nanomaterials",
-      "year": 2025,
-      "link": "https://doi.org/10.3390/nano15241846"
-     },
-     {
-      "title": "Vaccines and antimicrobial resistance: from science to policy—summary and outcomes",
-      "by": "MacLennan et al., La Ragione, Qamar",
-      "venue": "Philosophical Transactions of the Royal Society B",
-      "year": 2026,
-      "link": "https://doi.org/10.1098/rstb.2025.0012"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Vaccines and antimicrobial resistance: from science to policy—summary and outcomes",
-      "authors": "MacLennan et al.",
-      "year": 2026,
-      "link": "https://doi.org/10.1098/rstb.2025.0012",
-      "level": "start",
-      "why": "Short open-access summary of the AMR policy landscape."
-     },
-     {
-      "title": "Alternatives to antibiotics for sustainable livestock production in the context of the One Health approach: tackling a common foe",
-      "authors": "Ibeagha-Awemu et al.",
-      "year": 2025,
-      "link": "https://doi.org/10.3389/fvets.2025.1605215",
-      "level": "start",
-      "why": "Open-access One Health overview of non-antibiotic interventions."
-     },
-     {
-      "title": "Antimicrobial Proteinoid Nanostructures via Thermal Condensation of L-Glutamic Acid and L-Tyrosine",
-      "authors": "Cadeddu et al.",
-      "year": 2025,
-      "link": "https://doi.org/10.3390/nano15241846",
-      "level": "deeper",
-      "why": "Where nanomaterials meet antimicrobials in La Ragione's collaborations; open access."
-     }
-    ]
-   },
-   "fit": "long",
-   "fit_why": "Infection biology at the bench, outside her strongest training."
   }
  ],
- "enrich": {
-  "r580fc454e725": {
-   "checked": "2026-12-17",
-   "angle": "I co-authored a 2025 review on nanocarriers for topical delivery, and I'm keen to learn the cell-biology lab skills a PhD on new ways to degrade disease proteins would teach me.",
-   "supervisors": [
-    {
-     "name": "Dr Catherine Lindon",
-     "role": "Group leader, Proteolysis & TPD lab",
-     "dept": "Department of Pharmacology, University of Cambridge",
-     "profile": "https://www.phar.cam.ac.uk/research/lindon",
-     "focus": "Ubiquitin-mediated protein breakdown and targeted protein degradation (PROTACs); the lab has AstraZeneca funding. Named on the advert."
-    }
-   ]
-  }
- }
+ "enrich": {}
 }
