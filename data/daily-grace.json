@@ -1,6 +1,6 @@
 {
  "_help": "Daily 'little grace' for Cornelieur: TWO items per date (Europe/London), slot 'morning' (~08:00; on days off ~09:30-10:00) and slot 'night' (~23:00-23:45, after her shift). 'push' {title, body} is exactly what her lock screen shows: the title (<=32 chars, max 40) is the message itself, the body (<=110, max 150) the verse, quote or saying with its source, or one more warm sentence. 'voice' rotates (verse, writer, saint, saying, affirm, soothe, encourage, blessing, smile; never the same twice running). 'line', 'words', 'verse' and 'quote' make the card on Today. 'kind' follows her week (rhythm below); a morning with kind 'dayoff' is sent late. HOW TO WRITE THEM: docs/grace-guide.md. CHECK: python3 scripts/check_grace.py (0 errors). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json). Quotes: real, exact, attributed (by + origin culture for sayings).",
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "rhythm": {
   "tz": "Europe/London",
   "morning": "08:00 (days off ~09:30-10:00, so it never wakes her)",
@@ -1246,6 +1246,295 @@
     "by": "St Teresa of Ávila",
     "origin": "Spanish saint and Doctor of the Church",
     "source": "her ‘bookmark’ prayer, found in her breviary"
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "strength",
+   "voice": "encourage",
+   "push": {
+    "title": "Strength for whatever comes.",
+    "body": "A new week, and a little more steadiness than you think you have."
+   },
+   "line": "A fresh week begins, and the good you’re hoping for, work and love, is still on its way.",
+   "words": "If you feel like moving today, even a short session or a brisk walk, do it for the mood and the energy, nothing else. Then meet the day one small piece at a time.",
+   "verse": {
+    "ref": "Psalm 18:33",
+    "text": "This God who girded me with might, kept my way unerring,",
+    "url": "https://bible.usccb.org/bible/psalms/18"
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "slot": "night",
+   "kind": "work",
+   "theme": "rest",
+   "voice": "verse",
+   "push": {
+    "title": "Your soul can come home to rest.",
+    "body": "“Return, my soul, to your rest; the LORD has been very good to you.” — Psalm 116:7"
+   },
+   "line": "The first workday of the week is done, and you gave it your warm, steady best.",
+   "words": "Whether you’re still on the train or already under the covers, let your shoulders drop. Today counted, and so did you.",
+   "verse": {
+    "ref": "Psalm 116:7",
+    "text": "Return, my soul, to your rest; the LORD has been very good to you.",
+    "url": "https://bible.usccb.org/bible/psalms/116"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "delight",
+   "voice": "smile",
+   "push": {
+    "title": "A slow morning, all yours.",
+    "body": "Warm tea, a window, nowhere to be. That’s the whole plan."
+   },
+   "line": "It’s your day off: you deserve rest, and a small treat that makes you smile.",
+   "words": "Sleep in, go out for something sweet, wander somewhere pretty. Let today be about what you enjoy, not what you finish.",
+   "verse": {
+    "ref": "Psalm 37:4",
+    "text": "Find your delight in the LORD who will give you your heart’s desire.",
+    "url": "https://bible.usccb.org/bible/psalms/37"
+   },
+   "quote": {
+    "text": "Dear old world, you are very lovely, and I am glad to be alive in you.",
+    "by": "L. M. Montgomery",
+    "origin": "Canadian novelist",
+    "source": "Anne of Green Gables (Anne)"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "peace",
+   "voice": "soothe",
+   "push": {
+    "title": "Nothing to measure tonight.",
+    "body": "However the day went, it was yours, and that was enough."
+   },
+   "line": "A day off doesn’t need a score. It only needed to be a little kinder to you.",
+   "words": "Let your mind wander back to one nice moment from today, then let it go. Sleep comes easier when nothing is being counted.",
+   "verse": {
+    "ref": "Psalm 63:7",
+    "text": "I think of you upon my bed, I remember you through the watches of the night",
+    "url": "https://bible.usccb.org/bible/psalms/63"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "purpose",
+   "voice": "writer",
+   "push": {
+    "title": "“Joy’s soul lies in the doing.”",
+    "body": "— William Shakespeare, Troilus and Cressida. The joy is in today, not only the finish line."
+   },
+   "line": "Every honest step you take toward good work and real love is already worth something.",
+   "words": "You don’t have to wait for the big news to feel some joy. It lives in today’s small things too: a kind word to a guest, a good idea, a careful try.",
+   "verse": {
+    "ref": "Psalm 90:14",
+    "text": "Fill us at daybreak with your mercy, that all our days we may sing for joy.",
+    "url": "https://bible.usccb.org/bible/psalms/90"
+   },
+   "quote": {
+    "text": "Things won are done; joy’s soul lies in the doing.",
+    "by": "William Shakespeare",
+    "origin": "English playwright",
+    "source": "Troilus and Cressida, Act 1, Scene 2 (Cressida)"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "slot": "night",
+   "kind": "work",
+   "theme": "hope",
+   "voice": "verse",
+   "push": {
+    "title": "Morning brings joy again.",
+    "body": "“…at dawn there is rejoicing.” — Psalm 30:6"
+   },
+   "line": "Thank you for everything you carried today; let the night hold the rest.",
+   "words": "Whatever today felt like, tomorrow arrives fresh. Rest your feet, breathe slowly, and let tonight be soft.",
+   "verse": {
+    "ref": "Psalm 30:6",
+    "text": "…At dusk weeping comes for the night; but at dawn there is rejoicing.",
+    "url": "https://bible.usccb.org/bible/psalms/30"
+   }
+  },
+  {
+   "date": "2027-01-07",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "grace",
+   "voice": "saint",
+   "push": {
+    "title": "“Everything is a grace.”",
+    "body": "— St Thérèse of Lisieux. Even a quiet day off."
+   },
+   "line": "Another free day: you deserve rest, and a little treat that tastes like a reward.",
+   "words": "Try somewhere new for lunch, or the café you keep meaning to visit. Notice the small good things today; they count as gifts too.",
+   "verse": {
+    "ref": "Psalm 34:9",
+    "text": "Taste and see that the LORD is good; blessed is the stalwart one who takes refuge in him.",
+    "url": "https://bible.usccb.org/bible/psalms/34"
+   },
+   "quote": {
+    "text": "Everything is a grace.",
+    "by": "St Thérèse of Lisieux",
+    "origin": "French saint and Doctor of the Church",
+    "source": "Last Conversations (Yellow Notebook), 5 June 1897"
+   }
+  },
+  {
+   "date": "2027-01-07",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "home",
+   "voice": "blessing",
+   "push": {
+    "title": "May your home feel like rest.",
+    "body": "“…in secure dwellings and quiet resting places.” — Isaiah 32:18"
+   },
+   "line": "A gentle day, closing gently. There’s nothing left to do but rest.",
+   "words": "Dim the lights, get cosy, and let the evening be quiet. You are safe, held and allowed to simply sleep.",
+   "verse": {
+    "ref": "Isaiah 32:18",
+    "text": "My people will live in peaceful country, in secure dwellings and quiet resting places.",
+    "url": "https://bible.usccb.org/bible/isaiah/32"
+   }
+  },
+  {
+   "date": "2027-01-08",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "energy",
+   "voice": "affirm",
+   "push": {
+    "title": "Steady feet, steady heart.",
+    "body": "You keep showing up for your own life, quietly and bravely."
+   },
+   "line": "Friday: your search for good work and for love keeps moving, even when it feels slow.",
+   "words": "A little movement this morning can lift the whole day: a few stretches, a walk in the cold air, a session if you fancy it. Do it for the energy, and be proud of yourself either way.",
+   "verse": {
+    "ref": "Habakkuk 3:19",
+    "text": "GOD, my Lord, is my strength; he makes my feet swift as those of deer and enables me to tread upon the heights.",
+    "url": "https://bible.usccb.org/bible/habakkuk/3"
+   }
+  },
+  {
+   "date": "2027-01-08",
+   "slot": "night",
+   "kind": "work",
+   "theme": "care",
+   "voice": "writer",
+   "push": {
+    "title": "Tend roses; thistles can’t grow.",
+    "body": "“Where you tend a rose, my lad, a thistle cannot grow.” — Frances Hodgson Burnett"
+   },
+   "line": "You tended people kindly all evening; tend yourself kindly now.",
+   "words": "Put one kind thought about yourself in your mind before sleep, like planting a rose. The worries have less room to grow there.",
+   "verse": {
+    "ref": "2 Thessalonians 3:16",
+    "text": "May the Lord of peace himself give you peace at all times and in every way.",
+    "url": "https://bible.usccb.org/bible/2thessalonians/3"
+   },
+   "quote": {
+    "text": "Where you tend a rose, my lad, / A thistle cannot grow.",
+    "by": "Frances Hodgson Burnett",
+    "origin": "English-American novelist",
+    "source": "The Secret Garden, ch. 27"
+   }
+  },
+  {
+   "date": "2027-01-09",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "courage",
+   "voice": "verse",
+   "push": {
+    "title": "Not alone, wherever today goes.",
+    "body": "“…the LORD, your God, is with you wherever you go.” — Joshua 1:9"
+   },
+   "line": "Good things, good work and people who love you, are still finding their way to you.",
+   "words": "A busy Saturday may be ahead. Take it one guest, one task at a time; you don’t walk into any of it on your own.",
+   "verse": {
+    "ref": "Joshua 1:9",
+    "text": "…be strong and steadfast! Do not fear nor be dismayed, for the LORD, your God, is with you wherever you go.",
+    "url": "https://bible.usccb.org/bible/joshua/1"
+   },
+   "quote": {
+    "text": "Kindred spirits are not so scarce as I used to think. It’s splendid to find out there are so many of them in the world.",
+    "by": "L. M. Montgomery",
+    "origin": "Canadian novelist",
+    "source": "Anne of Green Gables (Anne)"
+   }
+  },
+  {
+   "date": "2027-01-09",
+   "slot": "night",
+   "kind": "work",
+   "theme": "togetherness",
+   "voice": "saying",
+   "push": {
+    "title": "Side by side, even on hard days.",
+    "body": "Bengkung ngariung, bongkok ngaronyok: a Sundanese saying. Staying close through every season."
+   },
+   "line": "A full Saturday shift is behind you; thank you for the care you gave all evening.",
+   "words": "The Sundanese say we stay together, bent or bowed, whatever comes. You are not carrying anything alone. Rest now.",
+   "verse": {
+    "ref": "Matthew 11:29",
+    "text": "…for I am meek and humble of heart; and you will find rest for yourselves.",
+    "url": "https://bible.usccb.org/bible/matthew/11"
+   },
+   "quote": {
+    "text": "Bengkung ngariung, bongkok ngaronyok.",
+    "by": "Sundanese saying",
+    "origin": "Sunda, West Java",
+    "source": "Sundanese proverb (paribasa)",
+    "note": "Roughly ‘bent, we gather; bowed, we huddle’: living in harmony and staying together through trouble and distress."
+   }
+  },
+  {
+   "date": "2027-01-10",
+   "slot": "morning",
+   "kind": "church",
+   "theme": "belonging",
+   "voice": "verse",
+   "push": {
+    "title": "Called by name, and dearly held.",
+    "body": "“Do not fear, for I have redeemed you; I have called you by name: you are mine.” — Isaiah 43:1"
+   },
+   "line": "It’s the Baptism of the Lord, and there’s a warm seat at Mass for you if you’d like it.",
+   "words": "Today’s Gospel is about a voice from heaven calling Jesus beloved. If you go, let that word be for you too. If not, a quiet minute with this verse is a lovely prayer.",
+   "verse": {
+    "ref": "Isaiah 43:1",
+    "text": "…Do not fear, for I have redeemed you; I have called you by name: you are mine.",
+    "url": "https://bible.usccb.org/bible/isaiah/43"
+   }
+  },
+  {
+   "date": "2027-01-10",
+   "slot": "night",
+   "kind": "rest",
+   "theme": "peace",
+   "voice": "blessing",
+   "push": {
+    "title": "Peace for the week ahead.",
+    "body": "“…may the LORD bless his people with peace!” — Psalm 29:11"
+   },
+   "line": "The week is folded away now; tomorrow can wait for daylight.",
+   "words": "Close the week softly, like closing a good book. Whatever Monday holds, tonight is only for rest.",
+   "verse": {
+    "ref": "Psalm 29:11",
+    "text": "May the LORD give might to his people; may the LORD bless his people with peace!",
+    "url": "https://bible.usccb.org/bible/psalms/29"
    }
   }
  ]
