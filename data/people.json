@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -184,7 +184,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "scout-lse-health-policy-phd-2027": {
    "institutions": [
@@ -232,7 +232,7 @@
      "name": "Michael Anderson",
      "openalex": "https://openalex.org/A5072921389",
      "orcid": "https://orcid.org/0000-0002-8454-4640",
-     "score": 14.4,
+     "score": 14.3,
      "n": 12,
      "papers": [
       {
@@ -366,7 +366,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "scout-york-che-phd-2027": {
    "institutions": [
@@ -548,7 +548,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "scout-senss-esrc-2027": {
    "institutions": [
@@ -731,7 +731,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -791,10 +791,10 @@
        "link": "https://doi.org/10.1016/j.tips.2026.08.008"
       },
       {
-       "title": "Pharmacokinetic–Pharmacodynamic Cutoff Values for Doxycycline in Pigs to Support the Establishment of Clinical Breakpoints for Antimicrobial Susceptibility Testing",
-       "year": 2025,
+       "title": "Pharmacology, safety, efficacy and clinical uses of the COX‐2 inhibitor robenacoxib",
+       "year": 2022,
        "venue": "Journal of Veterinary Pharmacology and Therapeutics",
-       "link": "https://doi.org/10.1111/jvp.13511"
+       "link": "https://doi.org/10.1111/jvp.13052"
       }
      ],
      "senior_hint": true,
@@ -833,7 +833,7 @@
      "name": "Jingyi Gu",
      "openalex": "https://openalex.org/A5058362192",
      "orcid": "https://orcid.org/0000-0002-1055-4299",
-     "score": 5.1,
+     "score": 5.0,
      "n": 2,
      "papers": [
       {
@@ -903,7 +903,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "scout-ljmu-vc-phd-2027": {
    "institutions": [
@@ -1081,7 +1081,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -1245,7 +1245,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "re6af8be65a7d": {
    "institutions": [
@@ -1293,8 +1293,8 @@
      "name": "Diane A.I. Ashiru-Oredope",
      "openalex": "https://openalex.org/A5050622865",
      "orcid": "https://orcid.org/0000-0001-9579-2028",
-     "score": 9.1,
-     "n": 7,
+     "score": 10.4,
+     "n": 8,
      "papers": [
       {
        "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
@@ -1427,7 +1427,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "r6afefa605075": {
    "institutions": [
@@ -1475,8 +1475,8 @@
      "name": "Diane A.I. Ashiru-Oredope",
      "openalex": "https://openalex.org/A5050622865",
      "orcid": "https://orcid.org/0000-0001-9579-2028",
-     "score": 9.1,
-     "n": 7,
+     "score": 10.4,
+     "n": 8,
      "papers": [
       {
        "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
@@ -1609,7 +1609,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "ra04c94cc32ff": {
    "institutions": [
@@ -1657,8 +1657,8 @@
      "name": "Diane A.I. Ashiru-Oredope",
      "openalex": "https://openalex.org/A5050622865",
      "orcid": "https://orcid.org/0000-0001-9579-2028",
-     "score": 9.1,
-     "n": 7,
+     "score": 10.4,
+     "n": 8,
      "papers": [
       {
        "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
@@ -1791,7 +1791,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "r622d6c308a55": {
    "institutions": [
@@ -1839,8 +1839,8 @@
      "name": "Diane A.I. Ashiru-Oredope",
      "openalex": "https://openalex.org/A5050622865",
      "orcid": "https://orcid.org/0000-0001-9579-2028",
-     "score": 9.1,
-     "n": 7,
+     "score": 10.4,
+     "n": 8,
      "papers": [
       {
        "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
@@ -1973,7 +1973,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2021,8 +2021,8 @@
      "name": "Diane A.I. Ashiru-Oredope",
      "openalex": "https://openalex.org/A5050622865",
      "orcid": "https://orcid.org/0000-0001-9579-2028",
-     "score": 9.1,
-     "n": 7,
+     "score": 10.4,
+     "n": 8,
      "papers": [
       {
        "title": "Enhancing antimicrobial stewardship: recommendations to support implementation of the 2024 UN General Assembly political declaration on antimicrobial resistance",
@@ -2155,7 +2155,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2227,7 +2227,7 @@
      "name": "Janet J. Maguire",
      "openalex": "https://openalex.org/A5019791662",
      "orcid": "https://orcid.org/0000-0002-9254-7040",
-     "score": 4.4,
+     "score": 4.3,
      "n": 4,
      "papers": [
       {
@@ -2326,7 +2326,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   }
  },
  "universities": {
@@ -4661,7 +4661,7 @@
  },
  "report": {
   "phds": 13,
-  "calls": 49,
+  "calls": 62,
   "failed": 0
  }
 }
