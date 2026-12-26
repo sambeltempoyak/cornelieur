@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:41:00+00:00",
+ "updated": "2026-12-26T12:57:17+00:00",
  "count": 13,
  "sources": [
   {
@@ -79,12 +79,14 @@
   {
    "name": "Cambridge — Pharmacology",
    "count": 0,
-   "ok": true
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Cambridge — MRC Toxicology Unit",
    "count": 0,
-   "ok": true
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable"
   },
   {
    "name": "Univ. of Bath · Education & Research",

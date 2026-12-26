@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -184,7 +184,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "scout-lse-health-policy-phd-2027": {
    "institutions": [
@@ -319,7 +319,7 @@
      "name": "Maximilian Salcher‐Konrad",
      "openalex": "https://openalex.org/A5008135668",
      "orcid": "https://orcid.org/0000-0002-5628-5266",
-     "score": 4.3,
+     "score": 4.2,
      "n": 5,
      "papers": [
       {
@@ -366,7 +366,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "scout-york-che-phd-2027": {
    "institutions": [
@@ -548,7 +548,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "scout-senss-esrc-2027": {
    "institutions": [
@@ -731,7 +731,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -903,7 +903,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "scout-ljmu-vc-phd-2027": {
    "institutions": [
@@ -1081,7 +1081,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -1245,7 +1245,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "re6af8be65a7d": {
    "institutions": [
@@ -1427,7 +1427,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "r6afefa605075": {
    "institutions": [
@@ -1609,7 +1609,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "ra04c94cc32ff": {
    "institutions": [
@@ -1791,7 +1791,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "r622d6c308a55": {
    "institutions": [
@@ -1973,7 +1973,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2155,7 +2155,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   "r580fc454e725": {
    "institutions": [
@@ -2227,7 +2227,7 @@
      "name": "Janet J. Maguire",
      "openalex": "https://openalex.org/A5019791662",
      "orcid": "https://orcid.org/0000-0002-9254-7040",
-     "score": 4.3,
+     "score": 4.4,
      "n": 4,
      "papers": [
       {
@@ -2326,7 +2326,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   }
  },
  "universities": {
@@ -4661,7 +4661,7 @@
  },
  "report": {
   "phds": 13,
-  "calls": 62,
+  "calls": 49,
   "failed": 0
  }
 }
