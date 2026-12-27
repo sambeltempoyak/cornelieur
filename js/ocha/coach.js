@@ -1,4 +1,4 @@
-// js/ocha/coach.js — Little Ocha's tutorials for Cornelieur. One feature per step, in plain words.
+// js/ocha/coach.js: Ocha's tutorials for Cornelieur. One feature per step, in plain words.
 // Each step: { sel: CSS selector(s) to spotlight (first match that is visible wins), say: text }.
 // A step whose element isn't on the page is skipped, so the tour survives small layout changes.
 
@@ -9,7 +9,7 @@ export const PAGES = {
     { sel: '#graceToday', say: 'A little grace for today, with a verse. Tap “Read a little more” when you want it.' },
     { sel: '#stallView, .stall', say: 'Your flower stall! Each pot is one part of the app. Tap a pot, or drag to walk round.' },
     { sel: '#stallCard .sc-moves, #stallCard', say: 'Your three small moves. Doing just one is already lovely. 🌷' },
-    { sel: '#card-relief', say: 'Need a giggle? Tap “Another dose”. I have jokes too, just ask me!' },
+    { sel: '#card-relief', say: 'Need a giggle? Tap “Another dose”.' },
     { sel: '#tabbar, #sidebar nav', say: 'This is how you get around: Radar, Progress, Learn, Read, Library and More.' },
   ] },
   radar: { title: 'Radar', steps: [
@@ -43,7 +43,7 @@ export const PAGES = {
   ] },
   settings: { title: 'More', steps: [
     { sel: '#themeSeg', say: 'Light, dark or follow your phone: choose how Cornelieur looks. 🌗' },
-    { sel: '#driveCard', say: 'Connect Google Drive here so your files and progress are kept safe.' },
+    { sel: '#driveCard', say: 'Your sign-in lives here. It keeps your files and progress the same on every device.' },
     { sel: '#pushCard', say: 'Turn on a little grace each morning and night, as a gentle notification. 🌸' },
   ] },
 };

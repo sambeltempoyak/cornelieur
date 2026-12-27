@@ -16,10 +16,12 @@ Read this whole file before you change anything in this repo. It applies to ever
 A static web app with no build step. It is plain HTML, CSS and ES modules, published by GitHub Pages from `main`. Live: https://sambeltempoyak.github.io/cornelieur/
 ```
 index.html        page shell, menu, import map (three.js 0.160 from jsDelivr)
-manifest.webmanifest, sw.js   installable app (PWA): name/icons; service worker = network first for app files, cache first for pinned CDN libs
+manifest.webmanifest, sw.js   installable app (PWA): name/icons; service worker = app files from the phone by fingerprint, data/ and config/ from the site first. Its FILES list is filled in at publishing: never by hand
 css/style.css     all styling. Macaron palette as CSS variables at the top; night mode and the stall block at the end
 js/app.js         router, pages (Today, Settings, About + version number ~line 334)
-js/app.js also holds the start-up sign-in screen (gate): shown when this device isn't signed in with GitHub
+js/app.js also holds the start-up sign-in screen (gate): shown when this device isn't signed in with Google
+js/crx.js         the bridge to the game Cornelieur Rx: its Google sign-in and Ocha's private figure files. Only READS what the game keeps on the device
+js/newer.js       opens a newer version by itself at a quiet moment (the game's own way; quiet() is in js/app.js)
 js/util.js        state in localStorage (key 'compass.v1'), helpers, toast
 js/radar.js       Opportunity radar (reads data/*.json)
 js/analyze.js     rule-based advert reader
@@ -31,19 +33,20 @@ js/library.js     Library (#/library): documents, upload & read, voice, experien
 js/progress.js    Progress (#/progress): application infographic, per-application pack + to-do list, in-app reader for Claude drafts; merges Claude's Drive snapshot into S().tracker
 js/autodraft.js   "Draft with my Claude": builds the prompt (rules + advert + her Library), opens claude.ai, files the pasted pack to Drive + tracker
 js/stall.js       the 3D flower stall on Today (three.js) with painting fallback
-js/ocha/          Little Ocha, the assistant (from the Little Ocha draft 4, on the Meshy model): assistant.js (bubble, stage, pie menu, hug, dance, joke, wardrobe),
-                  coach.js (tutorial steps per page + tour), lines.js (what she says), view3.js (three.js model from her Drive 99 System/ocha-coach.glb, never in the repo);
-                  styles css/ocha.css; prefs in localStorage cornelieur.littleOcha
+js/ocha/          Ocha the coach: the same figure, clothes and movements as in the game, with Cornelieur's own words. assistant.js (her place on Today, bubble,
+                  stage, menu, wardrobe), figure.js (draws her with the game's LIVE code: CornelieurRx/src/ui/ocha3d.js openKit, src/content/outfits.js),
+                  coach.js (steps per page + tour), lines.js (what she says: facts only from config/ocha-profile.md, never rejection, visas, money, family or her body);
+                  styles css/ocha.css; prefs in localStorage cornelieur.littleOcha. Her model files are never in the repo
 js/jokes.js       jokes on Today
 js/grace.js       "a little grace": morning/night card on Today (led by the notification's headline), small archive in Learn, notification sign-up (seals the push subscription to the robot's key)
 assets/           stall model and pictures, logo, favicons
 config/           sources.json (robot feeds + keywords), people.json, ocha-profile.md (read by the scout), push-subscriptions.json (sealed phones for the morning grace),
-                  drive.json (the Drive script's public /exec URL, for the start-up GitHub sign-in)
+                  drive.json (the Drive script's public /exec URL, for the start-up sign-in)
 data/             written by the robot and the scout (hand edits get overwritten)
-scripts/          the robot's Python; send_grace.py = the morning (~08:00, days off ~09:30) and night (~23:00) notifications (workflow job "grace", six crons, needs secret VAPID_PRIVATE_KEY); check_grace.py = checks the grace queue (run it after editing data/daily-grace.json)
-apps-script/Code.gs   Drive server, runs in Ejak's Google account (not from this repo)
+scripts/          the robot's Python; send_grace.py = the morning (~08:00, days off ~09:30) and night (~23:00) notifications (workflow job "grace", six crons, needs secret VAPID_PRIVATE_KEY); check_grace.py = checks the grace queue (run it after editing data/daily-grace.json); stamp_site.py = fingerprints for sw.js + version.json, run by the workflow
+apps-script/Code.gs   Drive server, runs in Ejak's Google account (not from this repo); sign-in and updating: docs/drive-server.md
 .github/workflows/    the one workflow: robot + deploy
-docs/             weekly scout prompt, grace-guide.md (how every grace and its notification are written: the scout follows it), feed strategy, auto-draft-rules.md (what any Claude follows when drafting a pack; the app pastes it into the prompt), CHANGELOG.md (the shared change log), drive-server-v3/ (GitHub sign-in server code + setup steps for Ejak)
+docs/             weekly scout prompt, grace-guide.md (how every grace and its notification are written: the scout follows it), feed strategy, auto-draft-rules.md (what any Claude follows when drafting a pack; the app pastes it into the prompt), CHANGELOG.md (the shared change log), drive-server.md (who gets into the Drive server, updating it, trouble)
 ```
 Every push to `main` triggers "Update radar and publish". The site updates about 3 minutes later.
 
@@ -71,7 +74,7 @@ Every push to `main` triggers "Update radar and publish". The site updates about
 - Saved state (`compass.v1`, Drive `99 System/progress.json`): you may add fields freely (with defaults). If you must restructure, keep a migration that reads the old shape, and test with her existing progress loaded.
 
 **Three hard limits (these protect her, not Ejak's control, so they stay):**
-1. **No secrets in the repo.** The repo is public: no passcode, API keys, tokens, client secrets, Drive folder id, and none of her personal details (surname, phone, email, address, passport, visa or ID numbers). A secret pushed to a public repo can't be taken back by reverting. One exception: the Drive script's `/exec` URL may sit in `config/drive.json` (Ejak decided, 4 Dec 2026), because with server v3 it only lets in the GitHub accounts in `GITHUB_ALLOWED`. It must stay empty while the live script has `ALLOW_PASSCODE = true`; never add the passcode or a connect link anywhere.
+1. **No secrets in the repo.** The repo is public: no passcode, API keys, tokens, client secrets, Drive folder id, and none of her personal details (surname, phone, email, address, passport, visa or ID numbers). A secret pushed to a public repo can't be taken back by reverting. One exception: the Drive script's `/exec` URL may sit in `config/drive.json` (Ejak decided, 4 Dec 2026), because the server only lets in the Google accounts in its script property `CRX_ALLOWED` and the GitHub accounts in `GITHUB_ALLOWED` (docs/drive-server.md). It must stay empty while the live script has `ALLOW_PASSCODE = true`; never add the passcode or a connect link anywhere.
 2. **No force-push or history rewriting**, and don't delete branches you didn't create. History is what makes every change undoable and readable for both accounts. Undo with `git revert`, never `reset`.
 3. **Never lose her progress.** Don't rename or drop the localStorage key `compass.v1` or existing saved fields without a migration that carries her data over.
 
@@ -87,7 +90,7 @@ Every push to `main` triggers "Update radar and publish". The site updates about
    - Author: `git -c user.name="Ocha (via Claude)" -c user.email="<her GitHub noreply email>" commit ...`. Ejak's sessions then find her changes with `git log --author=Ocha`.
    - Message: a short summary line, then a blank line, then what changed and why, in plain English. Example: `Learn: bigger lesson text on phones` followed by `Ocha found the lesson text too small on her iPhone; raised from 15px to 17px.`
 9. **Push safely:** `git pull --rebase origin main`, then `git push origin main`. If the push is rejected, pull with rebase again and retry. If a rebase conflict is in `data/`, keep the remote version (theirs). For any other conflict, keep both sides' intent: someone else's change must survive alongside hers. If you can't tell how to combine them, run `git rebase --abort`, don't push, tell Ocha it has to wait a moment, and open a GitHub issue for Ejak describing the clash.
-10. **Confirm it's live.** Check the latest "Update radar and publish" run in Actions, if you can see it, and wait until it's green (about 3 minutes). Then tell Ocha: "It's live. Close and reopen the tab (or press Ctrl+Shift+R on a laptop), and Settings → About should say v2.x."
+10. **Confirm it's live.** Check the latest "Update radar and publish" run in Actions, if you can see it, and wait until it's green (about 3 minutes). Then tell Ocha: "It's live. It comes by itself the next time you open Cornelieur, and Settings → About should say v3.x."
 11. **If the run is red,** or she says something broke, revert it: `git revert <sha>`, commit as above, push. Tell her it's undone, in one sentence.
 12. **Write it in the change log, every time.** Every push from any Claude (Ocha's or Ejak's; not the robot or the scout's data commits) adds an entry at the top of `docs/CHANGELOG.md`, **in the same commit as the change**, using the template in that file: date, who, what she asked for, what changed, files, the commit to revert to, and "If it breaks" notes (what to check, how to undo, anything that needs Ejak). This is how both accounts follow what happened. It's a heads-up, not a request for approval. For bigger changes you may also open a GitHub issue titled `FYI: <what changed>`, but the log entry is the one that's required. Reverts get their own log entry too.
 

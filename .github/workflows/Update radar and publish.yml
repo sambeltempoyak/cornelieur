@@ -69,6 +69,10 @@ jobs:
           for f in data/opportunities.json data/sponsors.json data/people.json; do [ -f "$f" ] && git add "$f"; done; true
           if git diff --cached --quiet; then echo "No data changes"; else git commit -m "Radar update $(date -u +%F)" && git push; fi
 
+      # After the commit above, so the filled-in copy goes to the site only.
+      - name: Tell phones which files are new
+        run: python scripts/stamp_site.py
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

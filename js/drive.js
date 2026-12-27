@@ -1,6 +1,7 @@
 // Google Drive "server" client. Talks to the Apps Script web app (apps-script/Code.gs).
 import { S, replaceState, toast, modal } from './util.js';
 import { DIR_MAP } from './folders.js';
+import { session, crxSignOut, sessionEnded } from './crx.js';
 
 const CFG_KEY = 'cornelieur.drive';
 
@@ -13,11 +14,11 @@ export const STATE_FILE = DIR.sys + '/progress.json';
 export const driveCfg = () => { try { return JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); } catch (_) { return null; } };
 export const setDriveCfg = c => { if (c) localStorage.setItem(CFG_KEY, JSON.stringify(c)); else localStorage.removeItem(CFG_KEY); };
 export const connected = () => { const c = driveCfg(); return !!(c && c.url && (c.token || c.key)); };
-export const signedInGh = () => { const c = driveCfg(); return !!(c && c.url && c.token); };
+export const signedIn = () => { const c = driveCfg(); return !!(c && c.url && c.token); };
 
 /* ---- the Drive script's public address (config/drive.json) ----
-   Published so a new device only needs "Sign in with GitHub". That is safe only because the server (v3)
-   lets in just the GitHub accounts it lists and the old passcode is switched off (ALLOW_PASSCODE = false). */
+   Published so a new device only needs to sign in. That is safe only because the server lets in just the
+   accounts it lists and the old passcode is switched off (ALLOW_PASSCODE = false). */
 let publicUrl = null;
 export async function loadPublicUrl() {
   if (publicUrl !== null) return publicUrl;
@@ -34,7 +35,22 @@ function lostAccess() {
   window.dispatchEvent(new Event('cornelieur:signedout'));
 }
 
-export async function call(action, payload = {}) {
+/** Her sign-in from the game (crx.js) in exchange for one the Drive server knows. Resolves when this device is in. */
+let entering = null;
+export const enter = () => entering ||= (async () => {
+  const url = await loadPublicUrl(), s = session();
+  if (!url || !s) throw new Error('Please sign in.');
+  if (!((await serverInfo(url)).auth || []).includes('crx')) throw Object.assign(new Error('The Drive server does not know this sign-in yet.'), { notYet: true });
+  let j;
+  try { j = await (await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'crx', crx: s.token }) })).json(); }
+  catch (_) { throw new Error('Could not reach your Drive. Check the connection and try again.'); }
+  if (j.badSession) sessionEnded(s.token);
+  if (!j.ok || !j.token) throw Object.assign(new Error(j.error || 'Please try again.'), { notAllowed: !!j.notAllowed });
+  const c = driveCfg() || {}; delete c.key;
+  setDriveCfg({ ...c, url, token: j.token, login: j.login || '', via: 'google', sync: c.sync !== false });
+})().finally(() => { entering = null; });
+
+export async function call(action, payload = {}, again = false) {
   const c = driveCfg();
   if (!c || !c.url) throw new Error('Google Drive is not connected yet (Settings → Google Drive).');
   let r;
@@ -44,8 +60,10 @@ export async function call(action, payload = {}) {
   } catch (e) { throw new Error('Could not reach your Drive script (offline, or the URL is wrong).'); }
   let j;
   try { j = await r.json(); } catch (_) { throw new Error('The Drive script answered with something unexpected. Check the Web app URL and that access is set to "Anyone".'); }
+  // This device's Drive session ended: with the game's sign-in still good, a new one is fetched without asking her.
+  if (!j.ok && j.signedOut && !again && action !== 'logout' && session()) { if (await enter().then(() => true, () => false)) return call(action, payload, true); }
   if (!j.ok && (j.signedOut || (j.error === 'Wrong passcode' && !c.token))) lostAccess();
-  if (!j.ok) { const err = new Error(j.signedOut || j.error === 'Wrong passcode' ? 'This device needs to sign in with GitHub again.' : (j.error || 'Drive error')); err.notFound = !!j.notFound; err.signedOut = !!j.signedOut; throw err; }
+  if (!j.ok) { const err = new Error(j.signedOut || j.error === 'Wrong passcode' ? 'Please sign in again on this device.' : (j.error || 'Drive error')); err.notFound = !!j.notFound; err.signedOut = !!j.signedOut; throw err; }
   return j;
 }
 
@@ -66,7 +84,7 @@ export async function serverInfo(url) {
     const j = await (await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'hello' }) })).json();
     if (j && j.ok) return (helloMem[url] = j);
   } catch (_) {}
-  return { ok: false, auth: ['passcode'] };
+  return { ok: false, auth: [] };       // no answer: nothing is offered now, the next look asks again
 }
 export const serverInfoNow = url => helloMem[url] || null;
 /** The installed app asks whether the browser has finished signing in for its pair code. */
@@ -76,7 +94,7 @@ export async function claimSession(url, pair) {
 }
 /** Start "Sign in with GitHub": the Drive server sends her to GitHub and back to #/signedin/… */
 export const githubLoginUrl = url => url + (url.includes('?') ? '&' : '?') + 'action=login';
-export async function signOut() { try { await call('logout'); } catch (_) {} const c = driveCfg(); if (c) { delete c.token; delete c.login; setDriveCfg(c); } }
+export async function signOut() { try { await call('logout'); } catch (_) {} await crxSignOut(); const c = driveCfg(); if (c) { delete c.token; delete c.login; setDriveCfg(c); } }
 export const list = path => call('list', { path: path || '' }).then(j => j.files);
 export const putText = (path, text, mime = 'text/plain') => call('put', { path, text, mime }).then(j => j.file);
 export const getText = async path => { try { return (await call('get', { path })).text; } catch (e) { if (e.notFound) return null; throw e; } };
@@ -111,15 +129,17 @@ export const putJSONFile = (path, obj) => putText(path, JSON.stringify(obj), 'ap
 
 /* ---- progress sync (so phone and laptop share the same progress) ---- */
 let pushTimer = null, syncing = false, lastPushed = 0;
+// `updatedAt` of this device's progress when it last was the same as Drive's
+const LEVEL = 'cornelieur.level', leveled = () => +localStorage.getItem(LEVEL) || 0, level = at => { try { localStorage.setItem(LEVEL, String(at || 0)); } catch (_) {} };
 export function autoSyncOn() { const c = driveCfg(); return !!(c && c.url && c.sync !== false); }
 
 export async function pushState(manual) {
   if (!connected()) return;
   syncing = true;
   try {
-    const st = S();
+    const st = S(), upTo = st.updatedAt;      // she may change something while this travels
     await putJSONFile(STATE_FILE, { app: 'cornelieur', updatedAt: st.updatedAt || Date.now(), state: st });
-    lastPushed = Date.now();
+    lastPushed = Date.now(); level(upTo);
     if (manual) toast('Progress saved to your Drive');
   } catch (e) { if (manual) toast(e.message); }
   finally { syncing = false; }
@@ -142,12 +162,15 @@ export async function initSync() {
     const mine = S().updatedAt || 0;
     if (!remote) { if (mine) pushState(false); return; }
     if (remote.updatedAt > mine + 2000) {
-      modal(`<h2>Newer progress found on Drive</h2>
-        <p class="muted">Your Drive has progress saved on ${new Date(remote.updatedAt).toLocaleString('en-GB')} (another device, maybe your phone).</p>
-        <div class="row"><button class="btn" id="dLoad">Load it on this device</button><button class="btn ghost" data-close>Keep this device's</button></div>`, (m, close) => {
-        m.querySelector('#dLoad').onclick = () => { replaceState(remote.state); close(); toast('Progress loaded from Drive'); location.reload(); };
+      // Nothing was changed on this device since it last matched Drive: take the newer progress without a question.
+      if (!mine || mine === leveled()) { replaceState(remote.state); level(S().updatedAt); toast('Up to date with your other device'); if (!/^#\/(lesson|setup)/.test(location.hash)) window.dispatchEvent(new Event('hashchange')); return; }
+      modal(`<h2>Which progress shall we keep?</h2>
+        <p class="muted">This device and your other one were both used without a connection in between. The other one was last saved on ${new Date(remote.updatedAt).toLocaleString('en-GB')}.</p>
+        <div class="row"><button class="btn" id="dLoad">Take the other one</button><button class="btn ghost" data-close>Keep this one</button></div>`, (m, close) => {
+        m.querySelector('#dLoad').onclick = () => { replaceState(remote.state); level(S().updatedAt); close(); toast('Progress loaded from Drive'); location.reload(); };
       });
     } else if (mine > remote.updatedAt + 2000) pushState(false);
+    else level(mine);
   } catch (e) { /* offline or not reachable: stay silent */ }
 }
 
