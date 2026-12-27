@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T12:57:17+00:00",
- "count": 13,
+ "updated": "2026-12-27T13:09:17+00:00",
+ "count": 17,
  "sources": [
   {
    "name": "Univ. of Nottingham — studentships",
@@ -466,9 +466,23 @@
  ],
  "items": [
   {
-   "id": "re6af8be65a7d",
+   "id": "r37f49feeb443",
+   "title": "PhD Studentship: A systems-approach for diagnosis of Dementia with Lewy bodies (DLB) using multimodal MRI to detect brain pathology and predict clinical manifestations (MED2057)",
+   "link": "https://jobs.nottingham.ac.uk//rss/click.aspx?ref=MED2057",
+   "org": "University of Nottingham",
+   "source": "Univ. of Nottingham — studentships",
+   "type": "phd",
+   "summary": "A systems-approach for diagnosis of Dementia with Lewy bodies (DLB) using multimodal MRI to detect brain pathology and predict clinical manifestations Lewy body dementia (LBD) is the second most common cause of neurodegenerative dementia. This PhD opportunity is part of the Alzheimer’s Society DTN for improving clinical diagnosis and management of LBD ( https://www.alzheimers.org.uk/ research/our-research/alzheimers-society-doctoral-training-centres/lewy-body-dementia). The DTN aims to develop a thriving UK LBD research community, united and actively connected, whose core mission is to improve the lives of people living with LBD. Hypothesis & Project plan : We hypothesise that selected MRI features detect abnormalities of the nigrostriatal, noradrenergic, central cholinergic and vagal system in DLB with clinical diagnostic utility; multi-domain models of MRI and clinical symptoms reveal ",
+   "published": "2026-12-18",
+   "deadline": "2027-01-29",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "id": "r3a06667be6f7",
    "title": "PhD Studentship: Epitranscriptomic regulation of the macrophage-dependent host response to influenza A virus and Streptococcus suis co-infection in porcine lung tissue (SCI3078)",
-   "link": "https://jobs.nottingham.ac.uk/rss/click.aspx?ref=SCI3078",
+   "link": "https://jobs.nottingham.ac.uk//rss/click.aspx?ref=SCI3078",
    "org": "University of Nottingham",
    "source": "Univ. of Nottingham — studentships",
    "type": "phd",
@@ -477,7 +491,50 @@
    "deadline": "2027-01-29",
    "intl": null,
    "location": "",
-   "first_seen": "2026-12-21"
+   "first_seen": "2026-12-27"
+  },
+  {
+   "id": "r929c561205a0",
+   "title": "PhD Studentship: The development of therapeutic antibodies to diverse equine viruses (SCI3079)",
+   "link": "https://jobs.nottingham.ac.uk//rss/click.aspx?ref=SCI3079",
+   "org": "University of Nottingham",
+   "source": "Univ. of Nottingham — studentships",
+   "type": "phd",
+   "summary": "Course: PhD studentship Project title: The development of therapeutic antibodies to diverse equine viruses Principal supervisor : Dr. George Carnell Other supervisors: Professor Kevin Gough, Professor Janet Daly, Dr. Kieran Pitchers Background: Research at the School of Veterinary Medicine and Science includes established world class research groups. 85% of our research is classed as \"world-leading\" (4*) or \"internationally excellent\" (3*) and our research collaborations and networks extend nationally and internationally. Project description: How can we rapidly develop new therapeutics against viruses that continually evolve to evade immunity? This PhD project will address this challenge by developing antibody-based therapies against three important equine pathogens: Equine Influenza Virus (EIV), Equine Infectious Anaemia Virus (EIAV) and African Horse Sickness Virus (AHSV). Bringing tog",
+   "published": "2026-12-16",
+   "deadline": "2027-01-29",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "id": "r6176ed79fd8b",
+   "title": "PhD Studentship: Primed for symbiosis - how nitrogen shapes root cell competence for nodulation in legumes (SCI3077)",
+   "link": "https://jobs.nottingham.ac.uk//rss/click.aspx?ref=SCI3077",
+   "org": "University of Nottingham",
+   "source": "Univ. of Nottingham — studentships",
+   "type": "phd",
+   "summary": "Applications are invited for a four-year PhD studentship within a Royal Society-funded research programme in the laboratory of Dr Manuel Frank based at the Sutton Bonington Campus, University of Nottingham, UK. The studentship forms part of Prime-Legume, which investigates how legume roots become competent to interact with nitrogen-fixing bacteria and how this competence is influenced by nitrogen availability. We recently found that small populations of root cells already express symbiosis-related genes before encountering rhizobia. The PhD student will identify the genes and cellular mechanisms underlying this primed state and their conservation across legume species. External nitrogen, particularly soil nitrate, suppresses infection and nodulation. The student will therefore also investigate how nitrogen availability regulates this primed state. The project will involve: • Single-cell ",
+   "published": "2026-12-15",
+   "deadline": "2027-01-31",
+   "intl": null,
+   "location": "",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "id": "r71be5823f6c6",
+   "title": "PhD Studentship: Residency (Senior Clinical Training Scholarship) in Veterinary Anatomic Pathology (MED2056)",
+   "link": "https://jobs.nottingham.ac.uk//rss/click.aspx?ref=MED2056",
+   "org": "University of Nottingham",
+   "source": "Univ. of Nottingham — studentships",
+   "type": "phd",
+   "summary": "Supervisors: Dr Sai Fingerhood, Dr Marta Pereira, Dr Alberto Rodriguez Barbon, Dr Samuel Hailes, Dr. Athanasia Kapetanou Background: Veterinary pathology at University of Nottingham provides a diagnostic service on a wide range of animals, including companion, exotics and farm animals (part of disease surveillance activity with the Animal and Plant Health Agency). The unit is involved in the clinical teaching of year 5 veterinary students and servicing a surgical and post-mortem case submissions caseload. Description: Applications are invited from veterinary graduates to undertake a three-year training programme (residency) in veterinary anatomic pathology. The successful candidate will be trained in comparative anatomic pathology, with the majority of the diagnostic case load encompassing companion and farm species. The trainee will be registered for a Master of Veterinary Medicine (MVM",
+   "published": "2026-11-23",
+   "deadline": "2027-02-15",
+   "intl": true,
+   "location": "",
+   "first_seen": "2026-12-27",
+   "salary": "£30,488"
   },
   {
    "id": "r6afefa605075",
