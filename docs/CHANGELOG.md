@@ -21,6 +21,21 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-27 · The game's sign-in, updates that come by themselves, and Ocha herself as the coach (v3.0)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak: sign in the way Cornelieur Rx does, so she isn't confused by logging in and out; update the way the game does, so she never installs again; make the coach her own figure from the game, moving the same way, but talking about her real career and studies; look at the whole app again so it stays easy for her.
+- **What changed:**
+  - **Sign-in:** Google, the same account as in the game, once per device. Where the game is already signed in (same browser), no sign-in at all. A device in use stays signed in. The passcode and connect-link screens are gone. The GitHub button shows only until the Drive script is updated.
+  - **Updates:** the app opens from the phone, asks for news by itself, fetches only the files that changed, and opens the newer version at a quiet moment.
+  - **The coach:** drawn by the game's own live code, in the clothes and hair she wears there. She sits on Today with one line and "One small step"; on other pages she is the small bubble. New words, facts only from the profile. She no longer fills the screen by herself when the app opens.
+  - **Today is calmer:** she is at the top, then the grace and the stall; the long list of cards is folded.
+  - **Progress:** newer progress from another device loads without a question when nothing here would be lost.
+- **Files:** js/crx.js, js/newer.js, js/ocha/figure.js, scripts/stamp_site.py (new); js/ocha/view3.js (removed); js/ocha/*, js/app.js, js/drive.js, sw.js, css/*, apps-script/Code.gs (version 5), the workflow (one step added after the robot: "Tell phones which files are new"), docs/drive-server.md (was docs/drive-server-v3/), README.md, CLAUDE.md
+- **Revert to:** 161bcf0
+- **If it breaks:** `compass.v1` keeps its name and shape, so reverting loses nothing. Coach missing: is the game live, and does it still have `src/ui/ocha3d.js` with `openKit`? The rest of the app works without her. Phones stuck on an old version: did the "Tell phones which files are new" step run? Undo with git revert of this commit; phones follow by themselves.
+- **Needs Ejak:** the live Drive script: paste `apps-script/Code.gs`, set the script property `CRX_ALLOWED`, deploy a new version (`docs/drive-server.md`). Until then sign-in to Drive stays GitHub. The old `99 System/ocha-coach.glb` in Drive is no longer read.
+- **Not tried yet:** the real Google and Drive servers and a real iPhone; everything was tested against stand-ins.
+
 ### 2026-12-13 · Little Ocha assistant, as in the draft (v2.21)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak: v2.20 had no wardrobe, no tutorial, and she didn't come out big like the Little Ocha draft. Follow the draft.

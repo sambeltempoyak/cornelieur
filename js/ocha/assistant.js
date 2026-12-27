@@ -1,85 +1,120 @@
-// js/ocha/assistant.js — Little Ocha, Cornelieur's little assistant (ported from the Little Ocha draft 4 onto the Meshy model of Ocha).
-// A floating bubble on the right (drag it anywhere; it snaps to the nearest side), a hug every time the app opens,
-// and a Sims-style menu around her head: Tutorial, Greeting, Dance, Joke.
-// Loaded from js/app.js after start-up; styles in css/ocha.css. The model comes from her Drive (see view3.js).
-// Keeps its own small settings under localStorage 'cornelieur.littleOcha' (never touches 'compass.v1').
+// js/ocha/assistant.js: Ocha, Cornelieur's company. She is the figure of the game Cornelieur Rx (figure.js) with her own things
+// to say here (lines.js). On Today she stands at the top with a line and one small step to take; on the other pages she waits in a
+// small bubble. A tap brings her out large, with a menu around her head: Cheer me on, Small step, I'm lieur, Show me,
+// Wardrobe, Dance. Nothing she does covers the page unless she was tapped.
+// Loaded from js/app.js after start-up; styles in css/ocha.css. Her own small settings are in localStorage 'cornelieur.littleOcha'
+// (never 'compass.v1'); what she knows of Ocha's progress she only reads.
 
-import { loadModel, OchaView, OchaRig } from './view3.js';
+import * as fig from './figure.js';
 import * as L from './lines.js';
-import { PAGES, TOUR, pageKey, findTarget, waitFor } from './coach.js';
+import { PAGES, TOUR, pageKey, waitFor } from './coach.js';
+import { session, googleButton } from '../crx.js';
+import { S as progress, save, daysThisMonth, esc } from '../util.js';
+import { nextTrackerSteps } from '../radar.js';
+import { nextLesson, reviewCount } from '../learn.js';
 
 const KEY = 'cornelieur.littleOcha';
-const BASE = new URL('./', import.meta.url);
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { return {}; } }, set(p) { try { localStorage.setItem(KEY, JSON.stringify({ ...store.get(), ...p })); } catch (_) {} } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const until = (fn, ms = 12000) => new Promise(r => { const t0 = performance.now(), tick = () => (fn() || performance.now() - t0 > ms ? r() : setTimeout(tick, 100)); tick(); });
-const moving = name => () => !(S.rig.playing || []).some(p => p.name === name);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
-const S = { mode: 'bubble', token: 0, cam: null, camGoal: null, timeOverride: null, look: null, busy: false };
+const S = { mode: 'bubble', token: 0 };
 
 /* ------------------------------------------------------------------ DOM */
 function build() {
   const root = h('div', 'lo-root'); root.id = 'lo-root';
-  const bubble = h('button', '', '<span class="lo-dot"></span>'); bubble.id = 'lo-bubble'; bubble.type = 'button'; bubble.setAttribute('aria-label', 'Little Ocha, your assistant');
-  const stage = h('div'); stage.id = 'lo-stage'; stage.setAttribute('role', 'dialog'); stage.setAttribute('aria-label', 'Little Ocha');
+  const bubble = h('button', '', '<span class="lo-dot"></span>'); bubble.id = 'lo-bubble'; bubble.type = 'button'; bubble.setAttribute('aria-label', 'Ocha: ask her something');
+  const stage = h('div'); stage.id = 'lo-stage'; stage.setAttribute('role', 'dialog'); stage.setAttribute('aria-label', 'Ocha');
   stage.innerHTML = `<div class="lo-backdrop"></div><div class="lo-halo"></div><div class="lo-fx"></div><div class="lo-scene"><div class="lo-shadow"></div></div>
-    <div class="lo-pie"></div><div class="lo-hugword">*hug*</div>
-    <div class="lo-talk" aria-live="polite"><span class="lo-name">${L.NAME} 🌸</span><span class="lo-count" hidden></span><p class="lo-text"></p><div class="lo-choices"></div><span class="lo-next">▼</span></div>
+    <div class="lo-pie"></div>
+    <div class="lo-talk" aria-live="polite"><span class="lo-name">${L.NAME}</span><span class="lo-count" hidden></span><p class="lo-text"></p><div class="lo-choices"></div><span class="lo-next">▼</span></div>
     <button class="lo-close" type="button" aria-label="Close">✕</button>`;
   const spot = h('div'); spot.id = 'lo-spot';
   const glow = h('div', 'lo-glow');
   root.append(bubble, glow, spot, stage); document.body.appendChild(root);
   Object.assign(S, { root, bubble, stage, spot, glow, scene: stage.querySelector('.lo-scene'), pie: stage.querySelector('.lo-pie'), halo: stage.querySelector('.lo-halo'),
     talk: stage.querySelector('.lo-talk'), text: stage.querySelector('.lo-text'), choices: stage.querySelector('.lo-choices'), count: stage.querySelector('.lo-count'),
-    fx: stage.querySelector('.lo-fx'), hugword: stage.querySelector('.lo-hugword') });
+    fx: stage.querySelector('.lo-fx') });
   stage.querySelector('.lo-close').onclick = () => close();
   stage.querySelector('.lo-backdrop').onclick = () => { if (S.pieOpen) close(); else if (S.sayTap && S.waiting) S.sayTap(); else close(); };
   S.talk.onclick = e => { if (e.target.closest('button')) return; S.sayTap && S.sayTap(); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && S.stage.classList.contains('on')) close(); });
 }
 
-/* ------------------------------------------------------------------ 3D */
-let model0 = null;
-async function getModel() { return model0 || (model0 = await loadModel()); }
-function useModel(model) {
-  const old = S.rig; S.model = model; S.view.setModel(model); S.rig = new OchaRig(model);
-  if (old && old.look) S.rig.look = old.look;
-  const b = model.bones, idx = model.boneIndex, eL = b[idx.EyeL].pivot, eR = b[idx.EyeR].pivot;
-  S.eyeY = (eL[1] + eR[1]) / 2; S.headPt = [0, S.eyeY + 0.02, b[idx.Head].pivot[2]]; S.H = model.height; S.hs = model.headTop - b[idx.Head].pivot[1];
-  S.view.setOutfit(store.get().outfit || 'dress'); S.view.setHair(store.get().hair || 'long');
+/* ------------------------------------------------------------------ where she is */
+// At rest she is on Today's page, or in the bubble. After a while without a touch the bubble keeps a still of her, and on Today
+// she rests when she is scrolled out of sight: a phone should not draw her all day for nobody.
+const QUIET = 25000;
+let hero = null, watch = null;
+const homeBox = () => (hero && hero.isConnected ? hero.querySelector('.ch-fig') : null);
+function settle() {
+  if (S.mode !== 'bubble' || !fig.here()) return;
+  clearTimeout(S.quietT);
+  const box = homeBox(); S.bubble.classList.toggle('home', !!box);
+  if (box) { if (S.heroSeen !== false) fig.place(box, 'today'); else fig.leave(); return; }
+  fig.place(S.bubble, 'bubble'); if (reduced) fig.pause(); else S.quietT = setTimeout(() => { if (S.mode === 'bubble' && !homeBox()) fig.pause(); }, QUIET);
 }
-async function initGL() {
-  S.canvas = document.createElement('canvas');
-  try {
-    const model = await getModel();
-    S.view = new OchaView(S.canvas, null, { maxDpr: 2 }); useModel(model);
-  } catch (err) {
-    console.warn('Little Ocha: model not available, she stays hidden.', err); S.view = null;
-    S.rig = { play: () => 2, busy: () => false, update: () => ({}), look: { x: 0, y: 0 }, talking: false };
-  }
-}
-const CAMS = {
-  bubble: () => ({ target: [0, S.eyeY - 0.12 * S.hs, 0], dist: 4.2 * S.hs, yaw: 0, pitch: 0.10, fov: 0.55 }),
-  stage: () => ({ target: [0, S.H * 0.53, 0], dist: S.H * 0.6 / Math.tan(0.275), yaw: 0.0, pitch: 0.07, fov: 0.55 }),
-  hug: () => ({ target: [0, S.H * 0.68, 0], dist: S.H * 0.3 / Math.tan(0.275), yaw: 0, pitch: 0.04, fov: 0.55 }),
-  coach: () => ({ target: [0, S.H * 0.5, 0], dist: S.H * 0.6 / Math.tan(0.275), yaw: -0.15, pitch: 0.05, fov: 0.55 }),
-};
-function setCam(name, snap) { S.camName = name; S.camGoal = CAMS[name](); if (snap || !S.cam) S.cam = structuredClone(S.camGoal); }
 
-function loop(now) {
-  requestAnimationFrame(loop);
-  if (document.hidden || !S.view) return;
-  const calm = S.mode === 'bubble' && !S.rig.busy() && !S.dragging;
-  if (now - (S.lastDraw || 0) < (calm ? 1000 / 24 : 1000 / 60) - 2) return;
-  const dt = Math.min(0.05, (now - (S.lastDraw || now)) / 1000) || 1 / 60; S.lastDraw = now;
-  if (S.camGoal) { const k = 1 - Math.exp(-dt * 4.5), c = S.cam, g = S.camGoal; for (const p of ['dist', 'yaw', 'pitch', 'fov']) c[p] += (g[p] - c[p]) * k; for (let i = 0; i < 3; i++) c.target[i] += (g.target[i] - c.target[i]) * k; }
-  const { pose, morphs } = S.rig.update(dt);
-  if (S.dragging) { morphs.EyesWide = Math.max(morphs.EyesWide || 0, 0.6); morphs.JawOpen = Math.max(morphs.JawOpen || 0, 0.35); morphs.BrowUp = 0.6; }
-  S.view.draw(pose, morphs, S.cam);
-  if (S.mode !== 'bubble') placeHead();
-  if (S.spotEl) placeSpot();
+/* ------------------------------------------------------------------ on Today */
+const low = () => progress().energy === 'low';
+function facts() {
+  const s = progress();
+  return { sent: (s.tracker || []).filter(x => x.applied || ['Applied', 'Interview'].includes(x.stage) || (x.events || []).some(e => e.type === 'submitted')).length,
+    tracked: (s.tracker || []).filter(x => x.stage !== 'Outcome').length, lessons: Object.values(s.lessons || {}).filter(l => l.done).length,
+    papers: (s.papers || []).filter(p => p.status === 'done').length, days: daysThisMonth() };
+}
+function doneLines() { const f = facts(); return L.DONE.filter(d => f[d.of] >= d.min).map(d => d.say(f[d.of])); }
+function helloLine() {
+  if (low()) return L.pick(L.REST, 'rest');
+  const t = L.timeOfDay(), own = t === 'night' ? [] : doneLines();
+  return own.length && Math.random() < 0.4 ? L.pick(own, 'done') : L.pick(L.HELLO[t], 'hello-' + t);
+}
+/** The next small thing, and after it a smaller one: { line, href, go }. An application first when one is near, then a review, a lesson, a paper. */
+function steps() {
+  const out = [], [t] = nextTrackerSteps(9).filter(x => x.days == null || x.days >= 0), n = reviewCount(), nl = nextLesson();
+  const apply = t && { line: L.STEP.apply(t.step.replace(/[.\s]+$/, ''), t.title.length > 60 ? t.title.slice(0, 58) + '…' : t.title), href: '#/progress', go: 'Open it' };
+  const near = t && t.days != null && t.days <= 21;
+  if (near) out.push(apply);
+  if (n) out.push({ line: L.STEP.review(n), href: '#/lesson/review', go: 'Review' });
+  if (nl) out.push({ line: L.STEP.lesson(nl.lesson.title), href: '#/lesson/' + nl.lesson.id, go: 'Start' });
+  out.push({ line: L.STEP.paper(), href: '#/read', go: 'Read' });
+  if (apply && !near) out.push(apply);
+  if (!t) out.push({ line: L.STEP.radar(), href: '#/radar', go: 'Look' });
+  return out;
+}
+function heroSay([mood, text], buttons) {
+  const box = hero.querySelector('.ch-say'); box.querySelector('p').textContent = text;
+  const row = box.querySelector('.ch-acts'); row.innerHTML = '';
+  for (const b of buttons) { const e = h(b.href ? 'a' : 'button', 'btn sm ' + (b.cls ?? 'ghost'), esc(b.t)); if (b.href) e.href = b.href; else { e.type = 'button'; e.onclick = b.do; } row.appendChild(e); }
+  if (fig.standsIn() === homeBox()) { fig.mood(mood); clearTimeout(S.talkT); S.talkT = setTimeout(() => fig.talk(false), 5000); }
+}
+function heroHello(line = helloLine()) {
+  heroSay(line, low() ? [{ t: 'Talk', do: () => tap() }] : [{ t: 'One small step', cls: '', do: () => heroStep(0) }, { t: 'Talk', do: () => tap() }]);
+}
+function heroStep(i) {
+  const l = steps(), s = l[i % l.length];
+  heroSay(s.line, [{ t: s.go, cls: '', href: s.href }, ...(l.length > 1 ? [{ t: 'Something else', do: () => heroStep(i + 1) }] : [])]);
+}
+function mountHero() {
+  const el = document.getElementById('coachHero'); if (watch) { watch.disconnect(); watch = null; }
+  hero = null; S.heroSeen = true;
+  if (!el) return;
+  if (!fig.here() && !session()) return invite(el);
+  if (!fig.here() && S.failed) { el.hidden = true; return; }
+  hero = el; el.hidden = false; el.className = 'coach-hero' + (fig.here() ? '' : ' coming');
+  el.innerHTML = '<button type="button" class="ch-fig" aria-label="Ocha: ask her something"></button><div class="ch-say"><p aria-live="polite"></p><div class="ch-acts"></div></div>';
+  el.querySelector('.ch-fig').onclick = () => tap();
+  heroHello(S.lastHello = S.lastHello && Date.now() - S.lastHelloAt < 20 * 60000 && !low() === S.lastHelloLively ? S.lastHello : (S.lastHelloAt = Date.now(), S.lastHelloLively = !low(), helloLine()));
+  watch = new IntersectionObserver(([e]) => { if (S.heroSeen !== e.isIntersecting) { S.heroSeen = e.isIntersecting; settle(); } }); watch.observe(el);
+}
+// No sign-in from the game on this device yet: one quiet invitation, on Today only, that can be put away.
+function invite(el) {
+  if (store.get().noInvite || document.querySelector('.gate')) { el.hidden = true; return; }
+  el.hidden = false; el.className = 'coach-hero invite';
+  el.innerHTML = `<div class="ch-say"><b>Ocha from Cornelieur Rx can sit with you here.</b><p>Sign in with the same Google account as in the game. Once on this device is enough.</p><div class="ch-google"></div><p class="ch-err" role="status"></p><button type="button" class="linkbtn">Not now</button></div>`;
+  el.querySelector('.linkbtn').onclick = () => { store.set({ noInvite: 1 }); el.hidden = true; };
+  googleButton(el.querySelector('.ch-google'), () => dispatchEvent(new Event('cornelieur:crx')), m => { el.querySelector('.ch-err').textContent = m; });
 }
 
 /* ------------------------------------------------------------------ bubble: drag, snap, rest */
@@ -93,7 +128,7 @@ function placeBubble(anim = true) {
   b.style.left = (side === 'left' ? 8 : innerWidth - s - 8) + 'px'; b.style.top = top + 'px';
   if (!anim) requestAnimationFrame(() => (b.style.transition = ''));
 }
-function wake() { S.bubble.classList.remove('rest'); clearTimeout(S.restT); S.restT = setTimeout(() => S.bubble.classList.add('rest'), 3500); }
+function wake() { if (S.mode === 'bubble' && fig.here() && !fig.standsIn()) settle(); S.bubble.classList.remove('rest'); clearTimeout(S.restT); S.restT = setTimeout(() => S.bubble.classList.add('rest'), 3500); }
 function bubbleEvents() {
   const b = S.bubble; let st = null;
   b.addEventListener('pointerdown', e => { if (e.button > 0) return; b.setPointerCapture(e.pointerId); const r = b.getBoundingClientRect(); st = { x: e.clientX, y: e.clientY, l: r.left, t: r.top, moved: false }; wake(); });
@@ -102,39 +137,26 @@ function bubbleEvents() {
     if (!st.moved && Math.hypot(dx, dy) > 7) { st.moved = true; S.dragging = true; b.classList.add('drag'); }
     if (!st.moved) return;
     const s = SIZE(); b.style.left = Math.max(2, Math.min(innerWidth - s - 2, st.l + dx)) + 'px'; b.style.top = Math.max(2, Math.min(innerHeight - s - 2, st.t + dy)) + 'px';
-    S.rig.look = { x: Math.max(-1, Math.min(1, dx / 60)), y: Math.max(-1, Math.min(1, dy / 60)) };
   });
   const up = e => {
-    if (!st) return; const moved = st.moved; st = null; S.dragging = false; b.classList.remove('drag'); S.rig.look = { x: 0, y: 0 };
+    if (!st) return; const moved = st.moved; st = null; S.dragging = false; b.classList.remove('drag');
     if (!moved) { tap(); return; }
     const r = b.getBoundingClientRect(); store.set({ side: r.left + r.width / 2 < innerWidth / 2 ? 'left' : 'right', y: r.top / innerHeight }); placeBubble(); wake();
   };
   b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
   b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
-  addEventListener('resize', () => { placeBubble(false); if (S.mode !== 'bubble') setCam(S.camName || 'stage'); });
-  // she follows your pointer with her eyes while she's in the bubble
-  addEventListener('pointermove', e => {
-    if (S.mode !== 'bubble' || S.dragging) return; const r = b.getBoundingClientRect();
-    S.rig.look = { x: Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 260)), y: Math.max(-0.8, Math.min(0.8, (e.clientY - r.top - r.height / 2) / 320)) };
-    clearTimeout(S.lookT); S.lookT = setTimeout(() => (S.rig.look = { x: 0, y: 0 }), 2200);
-  }, { passive: true });
+  addEventListener('resize', () => { placeBubble(false); });
   addEventListener('hashchange', tipCheck);
 }
 function tipCheck() { const k = pageKey(), seen = store.get().seen || {}; S.bubble.classList.toggle('has-tip', !!PAGES[k] && !seen[k]); }
 
 /* ------------------------------------------------------------------ modes */
-function putCanvas(where) {
-  if (!S.view) { // picture fallback
-    S.img = S.img || h('img'); S.img.src = new URL((where === 'bubble' ? 'portrait-' : 'body-') + (S.ver || 'full') + '.png', BASE).href; S.img.alt = ''; (where === 'bubble' ? S.bubble : S.scene).appendChild(S.img); return;
-  }
-  (where === 'bubble' ? S.bubble : S.scene).appendChild(S.canvas);
-}
 async function open(mode = 'stage') {
   const tok = ++S.token; S.mode = mode; S.pieOpen = false;
   S.stage.classList.add('on'); S.stage.classList.toggle('coach', mode === 'coach'); S.bubble.classList.add('away'); document.body.classList.add('lo-open');
-  putCanvas('stage'); setCam(mode === 'coach' ? 'coach' : 'stage', true);
+  clearTimeout(S.quietT); fig.place(S.scene, mode === 'coach' ? 'beside' : 'stage'); followHead();
   // pop out of the bubble
-  const br = S.bubble.getBoundingClientRect(), sr = S.scene.getBoundingClientRect();
+  const br = (homeBox() || S.bubble).getBoundingClientRect(), sr = S.scene.getBoundingClientRect();
   S.scene.style.transition = 'none'; S.scene.style.opacity = '0';
   S.scene.style.transform = `translate(${br.left + br.width / 2 - (sr.left + sr.width / 2)}px,${br.top + br.height / 2 - (sr.top + sr.height / 2)}px) scale(.16)`;
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -145,27 +167,32 @@ async function open(mode = 'stage') {
 async function close() {
   const tok = ++S.token; S.sayTap = null; S.waiting = false; hidePie(true); coachOff();
   S.talk.classList.remove('on', 'wait'); S.glow.classList.remove('on'); S.stage.classList.remove('show');
-  const br = S.bubble.getBoundingClientRect(), sr = S.scene.getBoundingClientRect();
+  const br = (homeBox() || S.bubble).getBoundingClientRect(), sr = S.scene.getBoundingClientRect();
   S.scene.style.transform = `translate(${br.left + br.width / 2 - (sr.left + sr.width / 2)}px,${br.top + br.height / 2 - (sr.top + sr.height / 2)}px) scale(.16)`; S.scene.style.opacity = '0';
   await sleep(380); if (tok !== S.token) return;
   S.stage.classList.remove('on', 'coach', 'top', 'flip', 'ward'); S.scene.style.transform = ''; S.mode = 'bubble';
-  putCanvas('bubble'); setCam('bubble', true); S.bubble.classList.remove('away'); document.body.classList.remove('lo-open'); wake(); tipCheck();
+  S.bubble.classList.remove('away'); document.body.classList.remove('lo-open'); settle(); wake(); tipCheck();
 }
 
 /* ------------------------------------------------------------------ talking */
-function say(text, { choices = null, auto = 0, count = '' } = {}) {
-  const tok = S.token;
+// a sentence still being written stops when the next one starts, or it would write over it
+function hush() { S.hush?.(); S.hush = null; }
+// line: a text, or [mood, text]
+function say(line, { choices = null, auto = 0, count = '' } = {}) {
+  const tok = S.token, [mood, text] = Array.isArray(line) ? line : ['smile', line];
+  hush();
   return new Promise(resolve => {
     const chars = [...text]; let i = 0, iv, at, typedDone = false;
     S.talk.classList.add('on'); S.talk.classList.remove('wait'); S.text.textContent = ''; S.choices.innerHTML = ''; S.count.hidden = !count; S.count.textContent = count;
-    const finish = v => { clearInterval(iv); clearTimeout(at); S.rig.talking = false; S.sayTap = null; S.waiting = false; resolve(v); };
+    const finish = v => { clearInterval(iv); clearTimeout(at); fig.talk(false); S.sayTap = null; S.waiting = false; resolve(v); };
     const typed = () => {
-      typedDone = true; clearInterval(iv); S.text.textContent = text; S.rig.talking = false;
+      typedDone = true; clearInterval(iv); S.text.textContent = text;
       if (choices) { for (const c of choices) { const bt = h('button', c.main ? 'main' : '', c.t); bt.type = 'button'; bt.onclick = () => finish(c.v); S.choices.appendChild(bt); } }
       else { S.talk.classList.add('wait'); S.waiting = true; if (auto) at = setTimeout(() => finish(true), auto); }
     };
-    S.rig.talking = true;
-    iv = setInterval(() => { if (tok !== S.token) return finish(null); i += 1; S.text.textContent = chars.slice(0, i).join(''); if (i >= chars.length) typed(); }, reduced ? 8 : 30);
+    if (mood) fig.mood(mood);
+    S.hush = () => { clearInterval(iv); clearTimeout(at); };
+    iv = setInterval(() => { if (tok !== S.token) return finish(null); i += 1; S.text.textContent = chars.slice(0, i).join(''); if (i >= chars.length) typed(); }, reduced ? 8 : 20);
     S.sayTap = () => { if (!typedDone) typed(); else if (!choices) finish(true); };
   });
 }
@@ -174,13 +201,14 @@ const alive = tok => tok === S.token;
 /* ------------------------------------------------------------------ pie menu around her head */
 let headXY = { x: 0, y: 0 };
 function placeHead() {
-  if (!S.view || !S.headPt) return; const p = S.view.project(S.headPt, 'Head'); if (!p) return;
-  const r = S.canvas.getBoundingClientRect(); headXY = { x: r.left + p.x, y: r.top + p.y };
-  S.halo.style.left = headXY.x + 'px'; S.halo.style.top = headXY.y + 'px';
-  if (S.pieOpen && S.pieAt && Math.hypot(headXY.x - S.pieAt.x, headXY.y - S.pieAt.y) > 28) { S.pieAt = { ...headXY }; placeOpts(); }
+  const p = fig.headAt(); if (!p) return; headXY = p;
+  S.halo.style.left = p.x + 'px'; S.halo.style.top = p.y + 'px';
+  if (S.pieOpen && S.pieAt && Math.hypot(p.x - S.pieAt.x, p.y - S.pieAt.y) > 28) { S.pieAt = { ...p }; placeOpts(); }
 }
+// while she is out: the menu keeps to her head, the ring to what she points at
+function followHead() { if (S.following) return; S.following = true; const go = () => { if (S.mode === 'bubble') { S.following = false; return; } placeHead(); if (S.spotEl) placeSpot(); requestAnimationFrame(go); }; requestAnimationFrame(go); }
 function placeOpts() {   // around her head, but never off the screen edge
-  for (const o of S.pie.children) { const w = o.offsetWidth || 120, x = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, headXY.x + o._dx)); o.style.left = x + 'px'; o.style.top = (headXY.y + o._dy) + 'px'; }
+  for (const o of S.pie.children) { const w = o.offsetWidth || 120, wide = Math.min(innerWidth / 2, 250), mid = innerWidth / 2, x = Math.max(mid - wide + w / 2 + 8, Math.min(mid + wide - w / 2 - 8, headXY.x + o._dx)); o.style.left = x + 'px'; o.style.top = (headXY.y + o._dy) + 'px'; }
 }
 function pie(items) {
   const tok = S.token;
@@ -192,9 +220,9 @@ function pie(items) {
     items.forEach((it, i) => {
       const o = h('button', 'lo-opt', `<span class="ico">${it.ico}</span>${it.t}`); o.type = 'button';
       const a = ang[i] * Math.PI / 180; o._dx = Math.cos(a) * R * (n >= 4 ? 1.08 : 1); o._dy = Math.sin(a) * R * (ang[i] === -90 ? 1.0 : 0.86) - (ang[i] > 0 && ang[i] < 180 ? -6 : 8);
+      if (n === 6) { o._dx = (i % 2 ? 1 : -1) * 400; o._dy = [-104, -34, 36][i >> 1]; }      // two columns, kept to the edges of a phone, so her face stays free
       o.style.transitionDelay = (i * 55) + 'ms';
-      o.onpointerenter = () => (S.rig.look = { x: Math.cos(a) * 0.9, y: Math.sin(a) * 0.6 });
-      o.onclick = () => { if (!alive(tok)) return; o.classList.add('picked'); S.pie.classList.add('leaving'); S.rig.look = { x: 0, y: 0 }; setTimeout(() => { hidePie(); resolve(it.v); }, 300); };
+      o.onclick = () => { if (!alive(tok)) return; o.classList.add('picked'); S.pie.classList.add('leaving'); setTimeout(() => { hidePie(); resolve(it.v); }, 300); };
       S.pie.appendChild(o);
     });
     S.pieOpen = true; S.halo.classList.add('on'); placeHead(); S.pieAt = { ...headXY }; placeOpts(); requestAnimationFrame(() => requestAnimationFrame(() => S.pie.classList.add('on')));
@@ -215,71 +243,49 @@ function burst(chars, n = 10, from = null) {
 const vibrate = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
 
 /* ------------------------------------------------------------------ what she does */
-function tod() { return S.timeOverride || L.timeOfDay(); }
-
-async function hugMoment(tok) {
-  S.rig.mood = 1; const len = S.rig.play('hug');
-  await sleep(500); if (!alive(tok)) return;
-  if (!reduced) setCam('hug');
-  await sleep(500); if (!alive(tok)) return;
-  S.glow.classList.add('on'); S.hugword.classList.add('on'); burst(['💗', '🌸', '💕', '✨'], 12); vibrate([14, 70, 22]);
-  await sleep(1600); if (!alive(tok)) return;
-  S.hugword.classList.remove('on'); S.glow.classList.remove('on'); setCam('stage');
-  await until(moving('hug'), len * 1000); S.rig.mood = 0.4;
-}
-
-async function greet({ again = false } = {}) {
-  let tok = S.mode === 'bubble' ? await open('stage') : S.token;
-  if (S.mode === 'coach') { coachOff(); S.stage.classList.remove('coach'); S.mode = 'stage'; setCam('stage'); }
-  S.rig.play('hello');
-  const line = again ? L.pick(L.AGAIN, 'again') : L.pick(L.GREET[tod()], 'greet-' + tod());
-  await say(line, { auto: 2300 }); if (!alive(tok)) return;
-  S.talk.classList.remove('on'); await hugMoment(tok); if (!alive(tok)) return;
-  store.set({ lastGreet: Date.now() });
-  const flip = !store.get().flip; store.set({ flip }); const after = flip ? L.pick(L.PLUSH, 'plush') : L.pick(L.PRINCESS, 'princess');
-  S.rig.play('shy');
-  const v = await say(after, { choices: [{ t: 'Hehe, love you 🤗', v: 'bye', main: true }, { t: 'What can you do?', v: 'menu' }] });
-  if (!alive(tok)) return;
-  if (v === 'menu') return menu(true); return bye();
-}
-
-async function bye() { const tok = S.token; S.rig.play('hello'); await say(L.pick(L.BYE, 'bye'), { auto: 1100 }); if (alive(tok)) close(); }
+async function bye() { const tok = S.token; await say(L.pick(L.BYE, 'bye'), { auto: 1100 }); if (alive(tok)) close(); }
 
 async function menu(already) {
   const tok = already ? S.token : await open('stage');
-  if (!already) S.rig.play('hello');
+  if (!alive(tok)) return;
+  if (!already) fig.greet();
   say(L.pick(L.MENU, 'menu'));
-  const v = await pie([{ ico: '📖', t: 'Tutorial', v: 'tutorial' }, { ico: '🤗', t: 'Greeting', v: 'greet' }, { ico: '👗', t: 'Wardrobe', v: 'wardrobe' }, { ico: '💃', t: 'Dance', v: 'dance' }, { ico: '😆', t: 'Joke', v: 'joke' }]);
+  const v = await pie([{ ico: '🌷', t: 'Cheer me on', v: cheer }, { ico: '🌙', t: 'I’m lieur', v: rest }, { ico: '🌱', t: 'Small step', v: step },
+    { ico: '👗', t: 'Wardrobe', v: wardrobe }, { ico: '📖', t: 'Show me', v: tutorMenu }, { ico: '💃', t: 'Dance', v: dance }]);
   if (!alive(tok) || !v) return;
-  S.talk.classList.remove('on');
-  if (v === 'tutorial') return tutorMenu();
-  if (v === 'greet') return greet({ again: true });
-  if (v === 'dance') return dance();
-  if (v === 'joke') return joke();
-  if (v === 'wardrobe') return wardrobe();
+  S.talk.classList.remove('on'); v();
 }
-
-async function after(tok, line, again) {
-  const v = await say(line, { choices: [{ t: again, v: 'again', main: true }, { t: 'Menu', v: 'menu' }, { t: 'Bye 👋', v: 'bye' }] });
-  if (!alive(tok)) return null; if (v === 'menu') { menu(true); return null; } if (v === 'bye') { bye(); return null; } return v;
+// Her line, then what next. again: { t, v } options of its own; Menu and Bye are always there.
+async function after(tok, line, own) {
+  const v = await say(line, { choices: [...own.map((o, i) => ({ t: o.t, v: o.v, main: !i })), { t: 'Menu', v: () => menu(true) }, { t: 'Bye', v: bye }] });
+  if (alive(tok) && v) v();
 }
+const goTo = href => () => { location.hash = href; close(); };
 
+function cheer() {
+  const own = doneLines(), mine = own.length && !S.saidOwn; S.saidOwn = !S.saidOwn;      // every other time, something she did herself
+  after(S.token, mine ? L.pick(own, 'done') : L.pick(L.CHEER, 'cheer'), [{ t: 'Another', v: cheer }, { t: 'One small step', v: step }]);
+}
+function step(i = 0) {
+  const l = steps(), s = l[i % l.length];
+  after(S.token, s.line, [{ t: s.go, v: goTo(s.href) }, ...(l.length > 1 ? [{ t: 'Something else', v: () => step(i + 1) }] : [])]);
+}
+function rest() {
+  after(S.token, L.pick(L.REST, 'rest'), [{ t: 'Tell me a joke', v: joke }, ...(low() ? [] : [{ t: 'Make today lighter', v: () => { progress().energy = 'low'; save(); location.hash = '#/home'; dispatchEvent(new Event('hashchange')); close(); } }])]);
+}
+async function joke() {
+  const tok = S.token, [q, a] = L.pick(L.JOKES, 'joke');
+  await say(['think', q], { auto: 3600 }); if (!alive(tok)) return;
+  burst(['✨', '🌸', '💗'], 5); after(tok, ['wink', a], [{ t: 'Another one', v: joke }]);
+}
 async function dance() {
   const tok = S.token;
   await say(L.pick(L.DANCE_IN, 'dance-in'), { auto: 1300 }); if (!alive(tok)) return;
-  S.talk.classList.remove('on'); S.rig.mood = 1; const len = S.rig.play('dance');
-  const notes = setInterval(() => alive(tok) ? burst(['🎵', '🎶', '✨', '🌸'], 3) : clearInterval(notes), 900);
-  await sleep(1500); await until(moving('dance'), len * 3000); clearInterval(notes); if (!alive(tok)) return; S.rig.mood = 0.4;
-  if (await after(tok, L.pick(L.DANCE_OUT, 'dance-out'), 'Again! 💃')) dance();
+  S.talk.classList.remove('on'); const ms = fig.dance() || 2000;
+  const notes = setInterval(() => alive(tok) ? burst(['🎵', '🎶', '✨', '🌸'], 3) : clearInterval(notes), 1100);
+  await sleep(ms); clearInterval(notes); if (!alive(tok)) return;
+  after(tok, L.pick(L.DANCE_OUT, 'dance-out'), [{ t: 'Again', v: dance }]);
 }
-
-async function joke() {
-  const tok = S.token, [q, a] = L.pick(L.JOKES, 'joke');
-  S.rig.play('think'); await say(q, { auto: 3600 }); if (!alive(tok)) return;
-  S.rig.play('giggle'); burst(['😆', '✨', '💗'], 5);
-  if (await after(tok, a, 'Another one 😂')) joke();
-}
-
 async function tutorMenu() {
   const tok = S.token, k = pageKey(), page = PAGES[k];
   say(L.pick(L.TUTOR_MENU, 'tutor'));
@@ -287,43 +293,26 @@ async function tutorMenu() {
   if (!alive(tok) || !v) return;
   if (v === 'back') return menu(true);
   S.talk.classList.remove('on');
-  if (v === 'page') return coach(page ? page.steps : [], { key: k });
-  return coach(TOUR, { tour: true });
+  return v === 'page' ? coach(page ? page.steps : [], { key: k }) : coach(TOUR, { tour: true });
 }
 
-
-/* ------------------------------------------------------------------ wardrobe: size and outfits */
-const SWATCH = { dress: '#F6F1EA', casual: 'linear-gradient(135deg,#F6F1EA 55%,#93B5C8 55%)', gym: 'linear-gradient(135deg,#2B3A3C 55%,#F2A2A2 55%)', long: '#2a2321', waves: 'linear-gradient(135deg,#5a3f30,#8a6248)' };
-function twirl(swap) {
-  const len = S.rig.play('twirl'); burst(['✨', '🌸', '💖', '⭐'], 12);
-  setTimeout(() => { swap && swap(); }, len * 450);
-  return sleep(len * 1000);
-}
-async function setOutfit(id) {
-  if (!S.view || S.view.outfit === id) return;
-  store.set({ outfit: id }); await twirl(() => S.view.setOutfit(id));
-}
-async function setHair(id) {
-  if (!S.view || S.view.hair === id) return;
-  store.set({ hair: id }); await twirl(() => S.view.setHair(id));
-}
-function wardrobe() {
-  const tok = S.token;
-  return new Promise(resolve => {
-    const draw = () => {
-      const of = S.model ? S.model.outfitList : [];
-      S.choices.innerHTML = `<div class="lo-ward">
-        <div class="lo-seg" role="group" aria-label="Hair">${(S.model ? S.model.hairList : []).map(o => `<button type="button" data-hair="${o.id}" class="${S.view && S.view.hair === o.id ? 'on' : ''}">${o.name}</button>`).join('')}</div>
-        <div class="lo-chips">${of.map(o => `<button type="button" data-of="${o.id}" class="${S.view && S.view.outfit === o.id ? 'on' : ''}"><i style="background:${SWATCH[o.id] || '#eee'}"></i>${o.name}</button>`).join('')}</div>
-        <div class="lo-wfoot"><button type="button" class="main" data-done>Done</button></div></div>`;
-      S.choices.querySelectorAll('[data-hair]').forEach(b => b.onclick = async () => { if (busy) return; busy = true; await setHair(b.dataset.hair); busy = false; if (!alive(tok)) return; draw(); S.text.textContent = L.pick(L.HAIR[b.dataset.hair] || L.HAIR.long, 'hair' + b.dataset.hair); });
-      S.choices.querySelectorAll('[data-of]').forEach(b => b.onclick = async () => { if (busy) return; busy = true; await setOutfit(b.dataset.of); busy = false; if (!alive(tok)) return; draw(); S.text.textContent = L.pick(L.OUTFIT[b.dataset.of] || L.OUTFIT.dress, 'of' + b.dataset.of); });
-      S.choices.querySelector('[data-done]').onclick = () => { S.choices.innerHTML = ''; S.stage.classList.remove('ward'); resolve(); bye(); };
-    };
-    let busy = false;
-    S.stage.classList.add('ward'); S.talk.classList.add('on'); S.talk.classList.remove('wait'); S.count.hidden = true; S.text.textContent = L.pick(L.WARDROBE, 'wardrobe'); S.rig.play('shy'); draw();
-    S.sayTap = null; S.waiting = false;
-  });
+/* ------------------------------------------------------------------ wardrobe: what she owns in the game */
+async function wardrobe() {
+  const tok = S.token, { OUTFITS, HAIR } = await fig.garments(); if (!alive(tok)) return;
+  const w = fig.wardrobe(), fits = OUTFITS.filter(o => w.owned.includes(o.id) || o.id === w.wear), hairs = HAIR.filter(x => w.hairs.includes(x.id) || x.id === w.hair);
+  let own = w.own; const scrolled = [];
+  const put = async next => { own = next; store.set({ wears: own }); await fig.dress(own); if (!alive(tok)) return; draw(); fig.showOff(); S.text.textContent = L.pick(L.DRESSED, 'dressed')[1]; };
+  const draw = () => {
+    const now = fig.wardrobe().now, seg = (list, kind) => list.map(o => `<button type="button" data-${kind}="${o.id}" class="${now[kind] === o.id ? 'on' : ''}"><i style="background:${o.bot ? `linear-gradient(135deg,${o.top || o.col} 55%,${o.bot} 55%)` : o.col}"></i>${esc(o.name)}</button>`).join('');
+    S.choices.innerHTML = `<div class="lo-ward"><div class="lo-chips">${hairs.length > 1 ? seg(hairs, 'hair') : ''}</div><div class="lo-chips lo-fits">${seg(fits, 'outfit')}</div>
+      <div class="lo-wfoot"><button type="button" data-same ${own ? '' : 'disabled'}>As in the game</button><button type="button" class="main" data-done>Done</button></div></div>`;
+    S.choices.querySelectorAll('.lo-chips').forEach((l, i) => { l.scrollLeft = scrolled[i] ?? Math.max(0, (l.querySelector('.on')?.offsetLeft || 0) - 40); l.onscroll = () => { scrolled[i] = l.scrollLeft; }; });
+    for (const kind of ['hair', 'outfit']) S.choices.querySelectorAll(`[data-${kind}]`).forEach(b => b.onclick = () => put({ ...fig.wardrobe().now, [kind]: b.dataset[kind] }));
+    S.choices.querySelector('[data-same]').onclick = () => put(null);
+    S.choices.querySelector('[data-done]').onclick = () => { S.choices.innerHTML = ''; close(); };
+  };
+  hush(); S.stage.classList.add('ward'); S.talk.classList.add('on'); S.talk.classList.remove('wait'); S.count.hidden = true; S.sayTap = null; S.waiting = false;
+  const [m, text] = L.pick(L.WARDROBE, 'wardrobe'); fig.mood(m); S.text.textContent = text; draw();
 }
 
 /* ------------------------------------------------------------------ tutorial coach */
@@ -335,9 +324,9 @@ function placeSpot() {
 }
 async function coach(steps, { tour = false, key = null } = {}) {
   let tok = S.token;
-  if (!steps.length) { await say('This page is simple enough, I think! Want the full tour instead?', { auto: 2200 }); return menu(true); }
+  if (!steps.length) { await say('This page explains itself, I think. Shall we take the full tour?', { auto: 2200 }); return menu(true); }
   // switch the stage into coach layout: no backdrop, small Little Ocha beside the card
-  S.stage.classList.remove('show'); S.stage.classList.add('coach'); S.mode = 'coach'; setCam('coach', true); S.spot.classList.add('on');
+  S.stage.classList.remove('show'); S.stage.classList.add('coach'); S.mode = 'coach'; fig.place(S.scene, 'beside'); S.spot.classList.add('on');
   let done = true;
   for (let i = 0; i < steps.length; i++) {
     const st = steps[i];
@@ -354,42 +343,40 @@ async function coach(steps, { tour = false, key = null } = {}) {
     }
     S.stage.classList.toggle('flip', r.left + r.width / 2 > innerWidth * 0.72 && r.width < innerWidth * 0.5);
     S.spotEl = el; S.spot.style.opacity = '1'; placeSpot();
-    // point at it
-    const sr = S.scene.getBoundingClientRect(), dx = (r.left + r.width / 2) - (sr.left + sr.width / 2), dy = (sr.top + sr.height * 0.3) - (r.top + r.height / 2);
-    S.rig.play('point', { dir: dx >= 0 ? 1 : -1, up: Math.max(-0.5, Math.min(1, dy / innerHeight * 2)) });
+    if (i % 2 === 0) fig.point();
     const last = i === steps.length - 1;
-    const v = await say(st.say, { count: `${i + 1} / ${steps.length}`, choices: [{ t: last ? 'Done ✓' : 'Next ›', v: 'next', main: true }, { t: 'Later', v: 'stop' }] });
+    const v = await say([i % 2 ? 'smile' : null, st.say], { count: `${i + 1} / ${steps.length}`, choices: [{ t: last ? 'Done ✓' : 'Next ›', v: 'next', main: true }, { t: 'Later', v: 'stop' }] });
     if (!alive(tok)) return; if (v !== 'next') { done = false; break; }
   }
   coachOff(); S.count.hidden = true;
   if (done) {
     const seen = store.get().seen || {}; if (tour) TOUR.forEach(s => (seen[s.page] = 1)); if (key) seen[key] = 1; store.set({ seen });
-    S.stage.classList.remove('coach'); S.mode = 'stage'; S.stage.classList.add('show'); setCam('stage');
-    S.rig.play('cheer'); burst(['🎓', '✨', '🌸', '💗'], 10); await say(L.pick(L.TOUR_DONE, 'done'), { auto: 2200 }); if (!alive(tok)) return;
-  } else { await say('Okay! Tap me when you want to continue. 🌸', { auto: 1300 }); if (!alive(tok)) return; }
+    S.stage.classList.remove('coach'); S.mode = 'stage'; S.stage.classList.add('show'); fig.place(S.scene, 'stage'); fig.clap(); burst(['🎓', '✨', '🌸', '💗'], 10); await say(L.pick(L.TOUR_DONE, 'done'), { auto: 2200 }); if (!alive(tok)) return;
+  } else { await say('Okay. Tap me when you want to go on.', { auto: 1300 }); if (!alive(tok)) return; }
   close();
 }
 
 /* ------------------------------------------------------------------ tap, start */
-function tap() { if (S.busy) return; wake(); menu(false); }
+function tap() { if (S.mode !== 'bubble') return; wake(); if (fig.here()) menu(false); }
 
-async function start() {
-  if (document.getElementById('lo-root')) return;
-  await until(() => !document.querySelector('.gate'), 864e5);   // the model comes from her Drive, so wait until she is signed in
-  await initGL(); if (!S.view) return;   // no model (no Drive yet): she simply doesn't appear
-  build(); setTimeout(() => S.bubble.classList.add('ready'), 60);
-  putCanvas('bubble'); setCam('bubble', true);
-  placeBubble(false); bubbleEvents(); requestAnimationFrame(loop); tipCheck();
-  wake();
-  // hide while the sign-in gate is up
-  const gateWatch = () => document.body.classList.toggle('lo-hide', !!document.querySelector('.gate'));
-  new MutationObserver(gateWatch).observe(document.body, { childList: true }); gateWatch();
-  // a hug every time the app opens (a quick one if she saw Ocha a few minutes ago)
-  const last = store.get().lastGreet || 0;
-  if (!document.querySelector('.gate') && !window.LO_NO_AUTOGREET) setTimeout(() => greet({ again: Date.now() - last < 10 * 60 * 1000 }), 1100);
+function page() { mountHero(); settle(); }
+async function arrive() {
+  if (fig.here() || S.coming || !session()) return;
+  S.coming = true; S.failed = false; mountHero();
+  try { await fig.bring(store.get().wears); }
+  catch (e) { console.warn('Ocha stays away:', e.message); S.failed = true; mountHero(); return; }      // the app is whole without her
+  finally { S.coming = false; }
+  S.bubble.classList.add('ready'); placeBubble(false); page(); if (homeBox()) fig.greet(); wake(); tipCheck();
 }
-
-window.LittleOcha = { greet: () => (S.mode === 'bubble' ? greet() : close().then(() => setTimeout(greet, 420))), menu: () => (S.mode === 'bubble' ? menu(false) : null), close,
-  setTime: t => (S.timeOverride = t || null), wardrobe: () => (S.mode === 'bubble' ? open('stage').then(() => wardrobe()) : wardrobe()), setHair, setOutfit, resetSpot: () => { store.set({ side: 'right', y: 0.66 }); placeBubble(); }, state: S };
-
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+function start() {
+  if (S.root) return;
+  build(); bubbleEvents();
+  const gateWatch = () => { const g = !!document.querySelector('.gate'); if (g !== S.gated) { S.gated = g; document.body.classList.toggle('lo-hide', g); if (!g && !fig.here()) mountHero(); } };
+  new MutationObserver(gateWatch).observe(document.body, { childList: true }); gateWatch();
+  addEventListener('cornelieur:page', page);
+  addEventListener('cornelieur:crx', arrive);                                                                    // signed in
+  addEventListener('cornelieur:nocoach', () => { if (fig.here()) location.reload(); });                          // no longer hers to see
+  mountHero(); arrive();
+}
+start();
+window.OchaCoach = { state: S, fig, menu, close, quiet: () => S.mode === 'bubble' && !S.dragging };

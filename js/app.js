@@ -6,7 +6,9 @@ import { jokeOfDay, randomJoke } from './jokes.js';
 import { renderFiles } from './files.js';
 import { renderLibrary, loadLibrary } from './library.js';
 import { renderProgress } from './progress.js';
-import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, authMethods, githubLoginUrl, signOut, signedInGh, loadPublicUrl, serverInfo, serverInfoNow, claimSession } from './drive.js';
+import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, githubLoginUrl, signOut, signedIn, enter, loadPublicUrl, serverInfo, serverInfoNow, claimSession } from './drive.js';
+import { session, googleButton } from './crx.js';
+import { watchNewer } from './newer.js';
 import { VERDICT } from './analyze.js';
 import { getStall, SLOTS, stallMode, setStallPref, POSTER } from './stall.js';
 import { mountTodayGrace, mountPushSettings } from './grace.js';
@@ -36,7 +38,7 @@ const app = document.getElementById('app');
 function route() {
   const hash = location.hash.replace(/^#\/?/, '') || 'home';
   const [page, ...rest] = hash.split('/');
-  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page || (page === 'lesson' && a.dataset.nav === 'learn') || (page === 'setup' && a.dataset.nav === 'learn') || ((page === 'connect' || page === 'signedin') && a.dataset.nav === 'settings') || (page === 'files' && a.dataset.nav === 'library')));
+  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page || (page === 'lesson' && a.dataset.nav === 'learn') || (page === 'setup' && a.dataset.nav === 'learn') || (page === 'signedin' && a.dataset.nav === 'settings') || (page === 'files' && a.dataset.nav === 'library')));
   getStall().detach();
   app.innerHTML = '';
   document.querySelectorAll('.modal-bg').forEach(m => m.remove());
@@ -53,8 +55,7 @@ function route() {
       case 'files': renderLibrary(app, ['upload', ...sub]); break;   // My files now lives inside Library
       case 'library': renderLibrary(app, sub); break;
       case 'progress': renderProgress(app, sub); break;
-      case 'connect': connectLink(sub[0]); break;
-      case 'signedin': signedIn(sub); break;
+      case 'signedin': fromGithub(sub); break;
       case 'settings': renderSettings(app); break;
       default: renderHome(app);
     }
@@ -64,6 +65,7 @@ function route() {
   }
   sideStats();
   app.focus({ preventScroll: true });
+  if (page !== 'home') window.dispatchEvent(new Event('cornelieur:page'));   // Ocha follows (js/ocha/assistant.js)
 }
 window.addEventListener('hashchange', route);
 window.addEventListener('compass:stats', sideStats);
@@ -196,6 +198,7 @@ async function fromClaude(el) {
   } catch (_) { /* offline: stay quiet */ }
 }
 
+const ALL_KEY = 'cornelieur.todayAll';   // she likes the long page open
 async function renderHome(el) {
   const s = S();
   const low = s.energy === 'low';
@@ -210,7 +213,7 @@ async function renderHome(el) {
     <div>
       <div class="eyebrow">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
       <h1>${greeting()}, ${esc(s.profile.name)}.</h1>
-      <p class="muted" style="margin:0">${low ? 'Very-lieur mode: one pot on the stall today. That still counts.' : 'Three small moves today: one opportunity, one lesson, one paper.'}</p>
+      ${low ? '<p class="muted" style="margin:0">Very-lieur mode: one pot on the stall today. That still counts.</p>' : ''}
     </div>
     <div class="row">
       <button class="theme-btn" data-theme-btn type="button" aria-label="Switch light / night mode">${themeIcon()}</button>
@@ -220,6 +223,7 @@ async function renderHome(el) {
       </div>
     </div>
   </div>
+  <section class="coach-hero" id="coachHero" hidden aria-label="Ocha"></section>
   <a class="from-claude" id="fromClaude" href="#/progress" hidden></a>
   <section class="card grace" id="graceToday" hidden aria-label="A little grace for today"></section>
   <section class="stall" aria-label="Your flower stall">
@@ -234,6 +238,7 @@ async function renderHome(el) {
     <div class="stall-card" id="stallCard" aria-live="polite"></div>
   </section>
   ${low ? `<p class="muted lieur-enough" style="text-align:center;margin:14px 0 4px">That’s all for today. The rest of the stall will wait for you. 🌙</p>` : `
+  <details class="today-all" id="todayAll" ${localStorage.getItem(ALL_KEY) ? 'open' : ''}><summary>Everything on one page</summary>
   <section class="card joke" id="card-relief" style="margin-bottom:16px">
     <div class="joke-ico">💊</div>
     <div style="flex:1"><div class="eyebrow">${pot('relief', 'xs')}Today's dose of lieur relief</div><p id="joke" style="margin:0;font-family:var(--serif);font-size:17px">${esc(H.joke)}</p></div>
@@ -268,7 +273,9 @@ async function renderHome(el) {
   <section class="card dew" id="card-paper">
     <div class="eyebrow">${pot('paper', 'xs')}Paper of the day</div>
     <div id="homePaper"><p class="muted">Finding one open-access review in your interests…</p></div>
-  </section>`}`;
+  </section></details>`}`;
+  const all = $('#todayAll', el); if (all) all.ontoggle = () => (all.open ? localStorage.setItem(ALL_KEY, '1') : localStorage.removeItem(ALL_KEY));
+  window.dispatchEvent(new Event('cornelieur:page'));
   fromClaude(el);
   mountTodayGrace($('#graceToday', el));
 
@@ -289,7 +296,7 @@ async function renderHome(el) {
     const a = e.target.closest('[data-act]'); if (!a) return;
     if (a.dataset.act === 'close') stall.select(null);
     else if (a.dataset.act === 'joke') newJoke();
-    else if (a.dataset.act === 'card') { e.preventDefault(); const c = document.getElementById(SLOT_INFO[stall.sel].card); if (c) { c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); c.classList.remove('flash-lit'); void c.offsetWidth; c.classList.add('flash-lit'); } }
+    else if (a.dataset.act === 'card') { e.preventDefault(); const c = document.getElementById(SLOT_INFO[stall.sel].card); if (c) { const d = c.closest('details'); if (d) d.open = true; c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); c.classList.remove('flash-lit'); void c.offsetWidth; c.classList.add('flash-lit'); } }
   });
   view.querySelector('.stall-back').onclick = () => stall.select(null);
   $('#stallMode', el).onclick = () => { const m = stallMode() === '3d' ? '2d' : '3d'; setStallPref(m); renderHome(el); toast(m === '3d' ? 'The stall is 3D again: drag to walk round it' : 'Showing the painting: lighter on the battery'); };
@@ -325,7 +332,7 @@ function renderSettings(el) {
   const s = S();
   el.innerHTML = `
   <div class="eyebrow">Settings</div><h1>Your profile &amp; data</h1>
-  <p class="lede">Cornelieur uses these words to score opportunities and pick papers. It is saved in this browser and, once Google Drive is connected, in your Cornelieur Drive folder.</p>
+  <p class="lede">Cornelieur uses these words to score opportunities and pick papers. It is saved on this device and, when you are signed in, in your Cornelieur folder.</p>
   <div class="grid g2">
     <section class="card">
       <h2>Profile</h2>
@@ -340,7 +347,7 @@ function renderSettings(el) {
       <div class="spacer"></div><button class="btn" id="saveProfile">Save profile</button>
     </section>
     <section class="card" id="driveCard">
-      <h2>Google Drive</h2>
+      <h2>Your sign-in</h2>
       <div id="driveBody"></div>
     </section>
     <section class="card">
@@ -366,13 +373,15 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v2.21 · 13 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v3.0 · 27 Dec 2026</small></h3>
+      <p class="muted" id="stamp" style="font-size:13.5px">New versions come by themselves. You never need to install it again.</p>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
   </div>`;
   $$('#themeSeg button').forEach(b => b.onclick = () => { localStorage.setItem(THEME_KEY, b.dataset.v); applyTheme(); $$('#themeSeg button').forEach(x => x.classList.toggle('on', x === b)); });
   driveCard();
   appCard();
+  fetch('version.json').then(r => r.json()).then(v => { const p = $('#stamp'); if (p && v.at) p.textContent = `This copy is from ${new Date(v.at).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. New versions come by themselves. You never need to install it again.`; }).catch(() => {});
   mountPushSettings(document.getElementById('pushBody'));
   $('#saveProfile').onclick = () => {
     const split = v => v.split(',').map(x => x.trim()).filter(Boolean);
@@ -391,51 +400,51 @@ function renderSettings(el) {
   $('#reset').onclick = () => { if (confirm('Reset all Cornelieur data in this browser?')) { resetState(); toast('Reset done'); route(); } };
 }
 
-/* ---- Google Drive card in Settings + one-tap connect link ---- */
+/* ---- "Your sign-in" in Settings ---- */
 function driveCard() {
   const box = $('#driveBody'); if (!box) return;
-  const c = driveCfg();
-  const viaGh = !!(c && c.token);
-  box.innerHTML = `<p class="muted" style="margin-top:0">Your Cornelieur Drive folder is where everything you upload and everything Cornelieur writes is kept, so it is the same on your phone and laptop. It sits in Ejak's Google Drive (he set it up and can see it). If you'd rather it lived in your own Drive, just ask and it can be moved.</p>
-    <div class="drive-state" id="dState"><span class="dot ${c ? '' : 'bad'}"></span>${c ? 'Checking the connection…' : 'Not connected yet'}</div>
-    ${viaGh ? `<p style="margin:10px 0 0">Signed in with GitHub as <b>@${esc(c.login || '')}</b>.</p>` : ''}
-    <label class="f">Web app URL (from the Apps Script)</label><input type="text" id="dUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(c ? c.url : '')}">
-    <div id="dAuth"></div>
-    <label class="f" style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="dSync" ${!c || c.sync !== false ? 'checked' : ''}> Keep my progress in sync between devices</label>
-    <div class="row" style="margin-top:10px">${viaGh ? '' : '<button class="btn" id="dSave">Save &amp; test</button>'}
-      ${c ? `<button class="btn soft" id="dPush">Save progress to Drive now</button><button class="btn ghost" id="dPull">Load progress from Drive</button>${viaGh ? '<button class="btn ghost" id="dOut">Sign out</button>' : ''}<button class="btn ghost" id="dOff" style="color:var(--bad);border-color:var(--bad)">Disconnect</button>` : ''}</div>
-    ${c && !viaGh ? `<p class="muted" style="font-size:12.5px;margin:12px 0 0">Setting up another device? Open this link there once: <button class="btn sm ghost" id="dLink">Copy connect link</button><br>Anyone with the link can use your Drive folder through Cornelieur, so only send it to yourself.</p>` : ''}`;
+  const c = driveCfg(), inn = connected(), who = (session() || {}).user;
+  box.innerHTML = `${inn ? `<p style="margin-top:0">Signed in${c.via === 'google' || who ? ` as <b>${esc((who && who.name) || c.login || '')}</b>, with the same Google account as Cornelieur Rx` : c.login ? ` as <b>@${esc(c.login)}</b>` : ''}.</p>` : `<p class="muted" style="margin-top:0">Sign in with the same Google account as in Cornelieur Rx. Once on this device is enough.</p>`}
+    <div class="drive-state" id="dState"><span class="dot ${inn ? '' : 'bad'}"></span>${inn ? 'Checking the connection…' : 'Not signed in yet'}</div>
+    ${inn ? '' : '<div class="spacer"></div><div id="dAuth"></div>'}
+    <label class="f" style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="dSync" ${!c || c.sync !== false ? 'checked' : ''}> Keep my progress the same on all my devices</label>
+    ${inn ? `<details class="d-more"><summary>More</summary>
+      <p class="muted">Everything you upload and everything Cornelieur writes is kept in one folder in Ejak's Google Drive (he set it up and can see it). If you'd rather it lived in your own Drive, just ask and it can be moved.</p>
+      <div class="row"><button class="btn soft" id="dPush">Save progress now</button><button class="btn ghost" id="dPull">Load the saved progress</button><button class="btn ghost" id="dOut">Sign out</button></div></details>` : ''}`;
   const state = $('#dState');
-  if (c) ping().then(r => { state.innerHTML = `<span class="dot ok"></span>Connected to “${esc(r.root)}”`; }).catch(e => { state.innerHTML = `<span class="dot bad"></span>${esc(e.message)}`; });
-  const drawAuth = async () => {
-    const url = $('#dUrl').value.trim(), auth = $('#dAuth');
-    if (viaGh) { auth.innerHTML = ''; return; }
-    const methods = /^https:\/\/script\.google\.com\//.test(url) ? await authMethods(url) : ['passcode'];
-    const gh = methods.includes('github'), pass = methods.includes('passcode');
-    auth.innerHTML = (gh ? `<div class="row" style="margin-top:12px"><a class="btn" id="dGh" href="${esc(githubLoginUrl(url))}">Sign in with GitHub</a><small class="muted">Safest: only your GitHub account can open your Drive.</small></div>` : '') +
-      (pass ? `<label class="f">${gh ? 'Or the old passcode' : 'Passcode'}</label><input type="text" id="dKey" placeholder="the passcode you chose in the script" value="${esc(c && c.key ? c.key : '')}" autocomplete="off">` : '');
-    const ghBtn = $('#dGh'); if (ghBtn) { serverInfo(url); ghBtn.onclick = ev => { setDriveCfg({ ...(driveCfg() || {}), url, sync: $('#dSync').checked }); handOver(url, ev); }; }
-    const sv = $('#dSave'); if (sv) sv.hidden = !pass;
-  };
-  drawAuth(); $('#dUrl').onchange = drawAuth;
-  const sv = $('#dSave'); if (sv) sv.onclick = async () => {
-    const url = $('#dUrl').value.trim(), key = ($('#dKey') || {}).value?.trim();
-    if (!/^https:\/\/script\.google\.com\//.test(url) || !key) return toast('Paste the Web app URL (starts with https://script.google.com) and the passcode');
-    setDriveCfg({ url, key, sync: $('#dSync').checked });
-    try { const r = await ping(); toast('Connected to ' + r.root); } catch (e) { setDriveCfg(null); toast(e.message); }
-    renderSettings(app);
-  };
-  const out = $('#dOut'); if (out) out.onclick = async () => { await signOut(); toast('Signed out on this device'); renderSettings(app); };
-  const off = $('#dOff'); if (off) off.onclick = async () => { if (confirm('Disconnect Drive on this device? Nothing is deleted from Drive.')) { if (viaGh) await signOut(); setDriveCfg(null); renderSettings(app); } };
+  if (inn) ping().then(r => { state.innerHTML = `<span class="dot ok"></span>Connected to “${esc(r.root)}”`; }).catch(e => { state.innerHTML = `<span class="dot bad"></span>${esc(e.message)}`; });
+  $('#dSync').onchange = e => { setDriveCfg({ ...(driveCfg() || {}), sync: e.target.checked }); if (e.target.checked) initSync(); };
+  if (!inn) signInButton($('#dAuth'));
+  const out = $('#dOut'); if (out) out.onclick = async () => { await signOut(); toast('Signed out on this device'); location.reload(); };
   const push = $('#dPush'); if (push) push.onclick = () => pushState(true);
   const pull = $('#dPull'); if (pull) pull.onclick = async () => {
-    try { const j = await pullState(); if (!j) return toast('Nothing saved in Drive yet'); if (confirm('Replace this device\'s progress with the version saved on ' + new Date(j.updatedAt).toLocaleString('en-GB') + '?')) { replaceState(j.state); toast('Loaded'); location.reload(); } } catch (e) { toast(e.message); }
+    try { const j = await pullState(); if (!j) return toast('Nothing saved yet'); if (confirm('Replace this device\'s progress with the one saved on ' + new Date(j.updatedAt).toLocaleString('en-GB') + '?')) { replaceState(j.state); toast('Loaded'); location.reload(); } } catch (e) { toast(e.message); }
   };
-  const lk = $('#dLink'); if (lk) lk.onclick = () => copyText(location.origin + location.pathname + '#/connect/' + btoa(unescape(encodeURIComponent(JSON.stringify({ u: c.url, k: c.key })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
 }
 
+/* The way in, in Settings and on the start screen: Google, as in the game. GitHub only while the Drive server does not know Google yet. */
+async function signInButton(box) {
+  const url = await loadPublicUrl(), info = url ? await serverInfo(url) : { auth: [] };
+  if (!box.isConnected) return;
+  if (!info.auth.includes('crx') && info.auth.includes('github')) {
+    box.innerHTML = `<a class="btn gate-go" href="${esc(githubLoginUrl(url))}">Sign in with GitHub</a>`;
+    box.querySelector('a').onclick = ev => handOver(url, ev);
+    return;
+  }
+  box.innerHTML = '<div class="gate-google"></div><p class="gate-err" role="status"></p>';
+  const say = m => { const p = box.querySelector('.gate-err'); if (p) p.textContent = m; };
+  googleButton(box.querySelector('.gate-google'), comeIn, say);
+}
+/** After Google: the Drive folder opens, and Ocha comes. Throws with words for her when this account may not. */
+async function comeIn() {
+  window.dispatchEvent(new Event('cornelieur:crx'));
+  await enter();
+  $$('.gate').forEach(g => g.remove()); toast('Signed in 🌸'); route(); initSync();
+}
+window.addEventListener('cornelieur:crx', () => { if (!signedIn() || (driveCfg() || {}).via !== 'google') enter().catch(() => {}); });   // signed in from Today's invitation: the Drive side follows
+
 /* Back from "Sign in with GitHub": #/signedin/<session>/<login>/<base64url of the Drive URL> */
-function signedIn(sub) {
+function fromGithub(sub) {
   const [token, login, u64] = sub;
   let url = (driveCfg() || {}).url;
   try { if (u64) url = atob(u64.replace(/-/g, '+').replace(/_/g, '/')); } catch (_) {}
@@ -444,46 +453,36 @@ function signedIn(sub) {
   const prev = driveCfg() || {};
   setDriveCfg({ url, token, login: login || '', sync: prev.sync !== false });
   document.querySelectorAll('.gate').forEach(g => g.remove());
-  toast('Signed in' + (login ? ' as @' + login : '') + ' · your Drive is on'); route(); initSync();
+  toast('Signed in' + (login ? ' as @' + login : '')); route(); initSync();
 }
 
-function connectLink(code) {
-  try {
-    const j = JSON.parse(decodeURIComponent(escape(atob(String(code || '').replace(/-/g, '+').replace(/_/g, '/')))));
-    if (!/^https:\/\/script\.google\.com\//.test(j.u) || !j.k) throw new Error('bad');
-    setDriveCfg({ url: j.u, key: j.k, sync: true });
-    history.replaceState(null, '', location.pathname + '#/settings');
-    toast('Google Drive connected on this device'); route(); initSync();
-  } catch (_) { location.hash = '#/settings'; toast('That connect link did not work. Paste the URL and passcode in Settings.'); }
-}
-
-/* ---- Start-up sign-in: one GitHub sign-in per device, then Drive loads by itself ---- */
+/* ---- Start-up sign-in: once per device. Where the game is signed in already, in the same browser, not even that. ---- */
 const GATE_SKIP = 'cornelieur.gateSkip';   // "Not now", remembered for this tab only
 let gateBusy = false;
 async function gate() {
   const page = location.hash.replace(/^#\/?/, '').split('/')[0];
-  if (waiting !== null || gateBusy || page === 'signedin' || page === 'connect' || signedInGh() || sessionStorage.getItem(GATE_SKIP) || document.querySelector('.gate')) return false;
+  if (waiting !== null || gateBusy || page === 'signedin' || signedIn() || sessionStorage.getItem(GATE_SKIP) || document.querySelector('.gate')) return false;
   gateBusy = true;
   try { return await showGate(); } finally { gateBusy = false; }
 }
 async function showGate() {
   const url = await loadPublicUrl(); if (!url) return false;
   const info = await serverInfo(url);
-  if (!(info.auth || []).includes('github')) return false;
-  if (signedInGh() || document.querySelector('.gate')) return false;
+  if (info.auth.includes('crx') && session()) { try { await enter(); return false; } catch (e) { if (!e.notAllowed) return false; } }
+  if (!info.auth.includes('crx') && !info.auth.includes('github')) return false;
+  if (signedIn() || document.querySelector('.gate')) return false;
   const g = document.createElement('div');
   g.className = 'gate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Sign in to Cornelieur');
   g.innerHTML = `<div class="gate-card">
       <img src="assets/logo/stall-logo-160.png" width="96" height="96" alt="">
       <h1>Cornelieur</h1>
-      <p class="muted">Welcome back 🌸 Sign in once on this device, and your Drive, progress and Library open by themselves.</p>
-      <a class="btn gate-go" href="${esc(githubLoginUrl(url))}">Sign in with GitHub</a>
-      <p class="gate-hint">If Google says it can't open the file, sign out of your other Google accounts for a moment, then try again.</p>
+      <p class="muted">Welcome back 🌸 Use the same Google account as in Cornelieur Rx. Once on this device is enough.</p>
+      <div class="gate-in"></div>
       <button type="button" class="gate-skip">Not now</button>
     </div>`;
   document.body.appendChild(g);
   g.querySelector('.gate-skip').onclick = () => { sessionStorage.setItem(GATE_SKIP, '1'); g.remove(); };
-  g.querySelector('.gate-go').onclick = ev => handOver(url, ev);
+  signInButton(g.querySelector('.gate-in'));
   return true;
 }
 
@@ -492,7 +491,20 @@ let installEvt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (document.getElementById('appBody')) appCard(); });
 window.addEventListener('appinstalled', () => { installEvt = null; toast('Cornelieur is on your home screen 🌸'); if (document.getElementById('appBody')) appCard(); });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => watchNewer(reg, { quiet, save: () => {}, offer: offerNewer })).catch(() => {}));
+}
+// A newer version opens by itself when nothing is going on (js/newer.js). Her progress is written at every change, so there is nothing to save first.
+function quiet() {
+  const page = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home', at = document.activeElement;
+  return ['home', 'radar', 'progress', 'learn', 'library', 'settings'].includes(page) && !(at && /^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName)) &&
+    !document.querySelector('.modal-bg,.gate') && !document.body.classList.contains('reading') && (!window.OchaCoach || window.OchaCoach.quiet());
+}
+function offerNewer(open) {
+  document.querySelectorAll('.newer').forEach(x => x.remove());
+  const b = document.createElement('div'); b.className = 'newer'; b.setAttribute('role', 'status');
+  b.innerHTML = '<span>A newer Cornelieur is ready.</span><button type="button" class="btn sm">Open it now</button>';
+  b.querySelector('button').onclick = () => { b.remove(); open(); };
+  document.body.appendChild(b);
 }
 function appCard() {
   const box = document.getElementById('appBody'); if (!box) return;
@@ -505,7 +517,7 @@ function appCard() {
     box.querySelector('#appInstall').onclick = async () => { const e = installEvt; installEvt = null; e.prompt(); try { await e.userChoice; } catch (_) {} appCard(); };
   } else if (ios) {
     box.innerHTML = `<p class="muted" style="margin-top:0">On iPhone: in Safari, tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>. Open Cornelieur from the new icon.</p>
-      <p class="muted" style="font-size:13.5px">The app keeps its own storage, separate from Safari, so sign in once inside it. Your progress then comes back from Drive.</p>`;
+      <p class="muted" style="font-size:13.5px">The app keeps its own storage, separate from Safari, so sign in once inside it. Your progress then comes back by itself.</p>`;
   } else {
     box.innerHTML = `<p class="muted" style="margin-top:0">In Chrome or Edge, use the install icon at the right of the address bar (or the menu → <b>Install Cornelieur</b>). On iPhone, use Safari → Share → Add to Home Screen.</p>`;
   }
@@ -564,6 +576,6 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('cornelieur:signedout', () => { sessionStorage.removeItem(GATE_SKIP); gate(); });
 
 route();
-import('./ocha/assistant.js').catch(() => {});
-if (localStorage.getItem(PAIR_KEY) && !signedInGh()) waitForHandOver();
+import('./ocha/assistant.js').catch(e => console.warn('Ocha:', e));
+if (localStorage.getItem(PAIR_KEY) && !signedIn()) waitForHandOver();
 loadPublicUrl().then(() => (document.querySelector('.gate') ? true : gate())).then(shown => { if (!shown) initSync(); }).catch(() => initSync());

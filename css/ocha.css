@@ -11,6 +11,7 @@
 #lo-bubble.ready{opacity:1}
 #lo-bubble.rest{opacity:.64;transform:scale(.9)}
 #lo-bubble.drag{transition:opacity .2s,transform .2s;cursor:grabbing;transform:scale(1.1);opacity:1}
+#lo-bubble.home{display:none}
 #lo-bubble.away{opacity:0;transform:scale(.4);pointer-events:none}
 #lo-bubble canvas,#lo-bubble img{width:100%;height:100%;display:block;pointer-events:none}
 #lo-bubble .lo-dot{position:absolute;top:5px;right:6px;width:13px;height:13px;border-radius:50%;background:#F28C8C;box-shadow:0 0 0 2px #fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
@@ -61,14 +62,11 @@ body.reading #lo-bubble,body.lo-hide #lo-bubble{display:none}
 .lo-next{position:absolute;right:16px;bottom:9px;color:#E58B8B;font-size:13px;opacity:0;animation:lo-bob 1s ease-in-out infinite}
 .lo-talk.wait .lo-next{opacity:1}
 
-/* hug, hearts, notes */
 .lo-glow{position:fixed;inset:0;z-index:189;pointer-events:none;opacity:0;transition:opacity .5s;
   box-shadow:inset 0 0 90px 36px rgba(242,162,162,.55),inset 0 0 220px 60px rgba(247,203,195,.45)}
 .lo-glow.on{opacity:1}
 .lo-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lo-fx i{position:absolute;font-style:normal;font-size:24px;animation:lo-float 1.9s ease-out forwards;opacity:0}
-.lo-hugword{position:absolute;left:50%;top:16%;transform:translate(-50%,0) scale(.6);font:650 30px/1 var(--lo-serif);color:#fff;text-shadow:0 2px 14px rgba(229,120,120,.75);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
-.lo-hugword.on{opacity:1;transform:translate(-50%,0) scale(1)}
 
 /* ---- tutorial coach: spotlight + small Little Ocha beside her card ---- */
 #lo-spot{position:fixed;z-index:185;left:0;top:0;width:0;height:0;border-radius:16px;pointer-events:none;display:none;
@@ -110,7 +108,36 @@ html[data-theme=dark] .lo-backdrop{background:radial-gradient(ellipse 70% 55% at
 @keyframes lo-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 @keyframes lo-ring{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.35;transform:scale(1.025)}}
 @keyframes lo-float{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-170px) scale(1.15) rotate(var(--r,0deg))}}
-@keyframes lo-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-12%)}}
-@keyframes lo-spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
-.lo-scene img.hop{animation:lo-hop .5s ease-in-out 3}.lo-scene img.spin{animation:lo-spin 1.2s ease-in-out 2}
 @media (prefers-reduced-motion:reduce){.lo-fx i{animation-duration:1.2s}#lo-spot::after{animation:none}.lo-next{animation:none}}
+
+/* the figure of the game, wherever she stands */
+.ocha3d,.ocha-pic{display:block;width:100%;height:100%}
+.lo-scene .ocha3d{-webkit-mask-image:none;mask-image:none}
+.lo-ward .lo-chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -18px;padding:3px 18px}
+.lo-ward .lo-chips::-webkit-scrollbar{display:none}
+.lo-ward .lo-chips button{flex:none}
+.lo-chips:empty{display:none}
+.lo-wfoot{gap:8px}
+.lo-wfoot button[disabled]{opacity:.45;cursor:default}
+
+/* Today: Ocha and her line */
+.coach-hero{position:relative;display:grid;grid-template-columns:minmax(118px,34%) minmax(0,1fr);align-items:end;margin:0 0 16px;min-height:212px;border-radius:22px;overflow:hidden;
+  background:radial-gradient(circle at 18% 30%,rgba(255,255,255,.85),transparent 46%),linear-gradient(120deg,#F9DCD6 0%,#F4EEE6 52%,#DCEEEB 100%);border:1px solid #EBD9D5}
+.coach-hero[hidden]{display:none}
+.ch-fig{position:relative;align-self:stretch;min-height:212px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ch-fig:focus-visible{outline:2px solid var(--blush);outline-offset:-4px;border-radius:20px}
+.coach-hero.coming .ch-fig::after{content:'';position:absolute;left:50%;bottom:28px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--blush);opacity:.35;animation:gatePulse 1.4s ease-in-out infinite}
+.ch-say{position:relative;z-index:1;align-self:center;margin:14px 14px 14px 0;padding:14px 16px;border-radius:18px 18px 18px 6px;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(43,58,60,.09)}
+.ch-say p{margin:0;font:500 16.5px/1.42 var(--serif);color:var(--ink);text-wrap:pretty}
+.ch-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ch-acts .btn{min-height:40px}
+.coach-hero.invite{display:block;min-height:0}
+.coach-hero.invite[hidden]{display:none}
+.coach-hero.invite .ch-say{margin:14px;border-radius:18px}
+.coach-hero.invite .ch-say p{font:400 14.5px/1.45 var(--sans);margin:4px 0 12px}
+.ch-google{min-height:44px}.ch-google.wait,.gate-google.wait{opacity:.5;pointer-events:none}
+.ch-say .ch-err:empty{display:none}.ch-say .ch-err{color:var(--bad)}
+@media (min-width:900px){.coach-hero{grid-template-columns:270px minmax(0,1fr);min-height:250px}.ch-fig{min-height:250px}.ch-say{max-width:560px;padding:18px 22px}.ch-say p{font-size:19px}}
+html[data-theme=dark] .coach-hero{background:linear-gradient(120deg,#3A2F33 0%,#26302F 55%,#22343A 100%);border-color:#2E4547}
+html[data-theme=dark] .ch-say{background:rgba(29,40,41,.92)}
+@media (prefers-reduced-motion:reduce){.coach-hero.coming .ch-fig::after{animation:none}}

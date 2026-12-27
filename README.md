@@ -18,17 +18,18 @@ What changed lately, and how to undo it: [`docs/CHANGELOG.md`](docs/CHANGELOG.md
 | **The Drive server** | Saves Ocha's uploads, the Markdown copies, advert summaries and her progress in **one Google Drive folder**. | `apps-script/Code.gs`, running in your Google account | Google Apps Script (free) |
 | **The weekly scout** (optional) | A Claude scheduled task that searches the web more cleverly and writes hand-picked items to `data/agent-radar.json`. | `docs/weekly-scout-prompt.md` | Your Claude account |
 
-Ocha's logins: none. Her browser holds the Drive URL and passcode (see 3.4). Her progress, flags and tracker live in the browser and are copied to Drive.
+Ocha's login: her Google account, the same as in the game Cornelieur Rx, once per device (see 3.4). Her progress, flags and tracker live in the browser and are copied to Drive.
 
 ### What is in the repo
 ```
 index.html            the page shell (menu, title)
 manifest.webmanifest  makes it installable (name, colours, icons in assets/logo/icon-*.png)
-sw.js                 service worker: works offline for pages already opened; always fetches the newest files first when online
+sw.js                 service worker: the app opens from the phone, also offline, and fetches only the files that changed (see 3.6)
 css/style.css         colours (macaron palette, gradients, night mode) and layout
 js/                   the app: app.js (pages, settings), radar.js (adverts), analyze.js (reads an advert),
                       files.js + classify.js + pdf2md.js (My files), reader.js + md.js (phone reader), drive.js (Drive client),
                       learn.js + lessons.js + lessons-heor.js + coderunner.js (Learn), read.js (Read), jokes.js,
+                      crx.js (sign-in and figure from the game), newer.js (new versions), ocha/ (Ocha the coach, see 3.7),
                       grace.js (the "little grace": Today card, Learn archive, notification sign-up),
                       stall.js (the flower stall on Today: 3D with three.js, or the flat painting)
 assets/stall/         her watercolour stall: stall-lite.glb (low-poly 3D, ~7k triangles, 250 KB; pots and flowers on the front only),
@@ -39,7 +40,8 @@ config/ocha-profile.md  her situation, for the weekly scout
 config/push-subscriptions.json  phones that get the graces (sealed: only the robot can open them)
 data/daily-grace.json two graces a day: what her lock screen shows (push) + the Today card (written weekly by the scout)
 data/                 written by the robot / scout (do not upload over it, see 4)
-scripts/              the robot's Python code; send_grace.py sends the graces, check_grace.py checks the queue
+scripts/              the robot's Python code; send_grace.py sends the graces, check_grace.py checks the queue;
+                      stamp_site.py fingerprints the files when the site is published
 apps-script/Code.gs   the Drive server code (paste into Google Apps Script)
 docs/                 weekly scout prompt; grace-guide.md = how the graces are written; CHANGELOG.md = every Claude change, newest first, with how to undo it
 ```
@@ -92,16 +94,18 @@ The workflow file is in `.github/workflows/`. Actions tab → "Update radar and 
 3. At the top, set `ROOT_ID` to the id of your Drive folder (the long code at the end of the folder's link) and change `PASSCODE` to a long private phrase (16+ letters/numbers). Save.
 4. In the toolbar pick the function **authorizeOnce** and press **Run**. Google asks for permission (Drive and "connect to an external service"). Allow it. (If you see "Google hasn't verified this app", click Advanced → Go to project: it is your own script.)
 5. **Deploy → New deployment → ⚙ Select type → Web app.** Execute as: **Me**. Who has access: **Anyone**. Deploy, and copy the **Web app URL** (it ends in `/exec`).
-6. In the app (on Ocha's laptop): **Settings → Google Drive** → paste the URL and the passcode → **Save & test**. It should say "Connected to Cornelieur server".
-7. Still in Settings, press **Copy connect link** and send it to Ocha's phone (WhatsApp to herself is fine). Opening it once connects her phone. Treat it like a password: anyone with it can use the folder through Cornelieur.
+6. Put that URL in `config/drive.json`, and the Google addresses that may open the folder in the script property `CRX_ALLOWED`. Everything about sign-in, updating and trouble: `docs/drive-server.md`.
 
-### 3.4 What is secret
-The Web app URL + passcode work as a key to the Drive folder. They are **never** stored in the repo. They live in the Apps Script file in your Google account and in Ocha's browser. If you think they leaked: change `PASSCODE` in the script, redeploy (see 5), and re-connect her devices.
+### 3.4 Signing in (v3.0)
+Cornelieur uses the sign-in of the game, Cornelieur Rx: Google, once per device. In a browser where the game is signed in, Cornelieur walks straight in. An app on an iPhone's home screen has storage of its own, so there she taps Google's button once. A device in use never has to sign in again; one left alone for 180 days does. The old GitHub button shows only while the live Drive script has no `CRX_ALLOWED`.
 
-### 3.6 Sign in with GitHub (Drive server v3)
-The app can sign in with GitHub instead of the passcode. Setup (about 10 minutes, in your GitHub settings and your Apps Script): `docs/drive-server-v3/README.md`. Until you install it, the app keeps using the passcode.
+Never in the repo: the addresses, `ROOT_ID`, the passcode, client secrets.
 
-**Start-up sign-in (v2.8):** when `config/drive.json` holds the script's `/exec` URL, every device opens on a "Sign in with GitHub" screen until it has signed in once; after that, Drive and progress load by themselves for 90 days. An expired or signed-out device sees the screen again. "Not now" skips it for that tab. In the installed app (home screen or desktop app), sign-in opens in the browser; the app waits on an "Almost there" screen and collects the session with a one-time pair code (needs Drive server version 4). Order matters: first set `ALLOW_PASSCODE = false` in the live script and deploy a new version, then put the URL in `config/drive.json`. With the file empty, the app behaves as before (Settings → Google Drive).
+### 3.6 New versions on her phone (v3.0)
+Nothing is ever installed again. When the site is published, `scripts/stamp_site.py` gives every file a fingerprint. Her phone asks for news when she opens or returns to Cornelieur and every half hour, fetches only the files that changed, and opens the newer version when nothing is going on; if she is busy, a small "Open it" note waits for her. It is the game's own way (`js/newer.js`, `sw.js`). The first move from an older version may need the app closed and opened once.
+
+### 3.7 Ocha the coach (v3.0)
+She is the figure from the game: her face, hair, clothes and movements, drawn by the game's own code, which is read from the live game (`CornelieurRx/src/ui/ocha3d.js`, `src/content/outfits.js`, `config.json`). So she changes here when she changes there, and she wears what Ocha wears in the game. Only the words are Cornelieur's: `js/ocha/lines.js`. Her files are private and come from the game's server after sign-in; none of them is in this repo. If the game changes so much that she cannot be drawn, the rest of Cornelieur works without her.
 
 ### 3.5 Weekly scout (optional)
 Follow `docs/weekly-scout-prompt.md`. It also explains how to update her profile when something changes.
@@ -153,10 +157,10 @@ If a patch changes `apps-script/Code.gs`: open your script, replace everything w
 | What you see | Likely cause | Fix |
 |---|---|---|
 | Site shows 404 | Last deploy was an old/empty commit, or Pages source not set | Settings → Pages → Source = GitHub Actions; Actions → Run workflow |
-| Site looks old after a patch | Browser cache | Ctrl+Shift+R; check Settings → About version |
+| App looks old after a patch | The newer version is waiting for a quiet moment | Close the app fully and open it again; check Settings → About version |
 | Actions run is red | One step failed | Open the run, read the red step; the robot steps are allowed to fail, the deploy step is not |
 | "Could not reach your Drive script" | Wrong URL, offline, or access not "Anyone" | Re-check URL ends `/exec`; redeploy as Web app with access Anyone |
-| "Wrong passcode" | Passcode differs from the script | Re-enter it in Settings, or fix it in the script and redeploy a new version |
+| Trouble signing in | See the table in `docs/drive-server.md` | |
 | Changes to Code.gs have no effect | Forgot "New version" | Deploy → Manage deployments → edit → New version |
 | "This PDF looks like a scan" | Picture-only PDF | OCR it first (Pindai app, or Drive → Open with Google Docs) |
 | Advert says "quick read only" | Drive not connected, or the advert page needs JavaScript | Connect Drive; open the advert link to confirm details yourself |
