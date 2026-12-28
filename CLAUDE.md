@@ -76,7 +76,7 @@ Every push to `main` triggers "Update radar and publish". The site updates about
 **Three hard limits (these protect her, not Ejak's control, so they stay):**
 1. **No secrets in the repo.** The repo is public: no passcode, API keys, tokens, client secrets, Drive folder id, and none of her personal details (surname, phone, email, address, passport, visa or ID numbers). A secret pushed to a public repo can't be taken back by reverting. One exception: the Drive script's `/exec` URL may sit in `config/drive.json` (Ejak decided, 4 Dec 2026), because the server only lets in the Google accounts in its script property `CRX_ALLOWED` and the GitHub accounts in `GITHUB_ALLOWED` (docs/drive-server.md). It must stay empty while the live script has `ALLOW_PASSCODE = true`; never add the passcode or a connect link anywhere.
 2. **No force-push or history rewriting**, and don't delete branches you didn't create. History is what makes every change undoable and readable for both accounts. Undo with `git revert`, never `reset`.
-3. **Never lose her progress.** Don't rename or drop the localStorage key `compass.v1` or existing saved fields without a migration that carries her data over.
+3. **Never lose her progress.** Anything the app stores by itself goes through `keep()`, never `save()`: `save()` means she changed something. Drive's copy is only ever written through `js/drive.js`, which compares first. Don't rename or drop the localStorage key `compass.v1` or existing saved fields without a migration that carries her data over.
 
 ## 4. The workflow, step by step
 1. **Get the repo** with push access. In a Claude cloud session, use `add_repo` (owner `sambeltempoyak`, repo `cornelieur`, access `push`), then clone it. Otherwise use whatever GitHub connection you have.

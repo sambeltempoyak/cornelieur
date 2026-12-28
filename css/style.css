@@ -814,7 +814,10 @@ html[data-theme=dark] :is(.grace .grace-sub,.grace-item .grace-sub){color:#D3DDD
 .today-all>summary{cursor:pointer;list-style:none;text-align:center;padding:12px;color:var(--indigo);font-weight:600;font-size:14px}
 .today-all>summary::-webkit-details-marker{display:none}
 .today-all>summary::after{content:' ▾'}.today-all[open]>summary::after{content:' ▴'}
-.gate-google{display:flex;justify-content:center;min-height:44px;margin:12px 0 4px}#dAuth .gate-google{justify-content:flex-start}
+.gate-google{display:flex;justify-content:center;min-height:44px;margin:12px 0 4px}
+/* Google draws its button on a white box when the page around it is in night mode; this keeps the box away */
+.gate-google,.ch-google{color-scheme:light}
+#dAuth .gate-google{justify-content:flex-start}
 .gate-err{color:var(--bad);font-size:13.5px;margin:6px 0}.gate-err:empty{display:none}
 .d-more{margin-top:12px}
 .newer{position:fixed;z-index:46;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px rgba(43,58,60,.2);font-size:14px;white-space:nowrap}

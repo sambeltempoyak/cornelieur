@@ -128,50 +128,74 @@ export async function getJSONFile(path, fallback = null) {
 export const putJSONFile = (path, obj) => putText(path, JSON.stringify(obj), 'application/json');
 
 /* ---- progress sync (so phone and laptop share the same progress) ---- */
-let pushTimer = null, syncing = false, lastPushed = 0;
-// `updatedAt` of this device's progress when it last was the same as Drive's
+/* Drive's copy is never replaced blindly. Each device remembers at which point it was last the same as Drive (LEVEL); from there it is clear
+   who has something new: only Drive, take it; only this device, send it; both, ask her. A new device always takes what is in Drive.
+   (28 Dec 2026: a fresh browser did, because the paper of the day counted as her newest change.) */
+let pushTimer = null, syncing = false, asking = false;
 const LEVEL = 'cornelieur.level', leveled = () => +localStorage.getItem(LEVEL) || 0, level = at => { try { localStorage.setItem(LEVEL, String(at || 0)); } catch (_) {} };
+/** "Reset" in Settings empties this browser only: it becomes a new device again. */
+export const forgetLevel = () => localStorage.removeItem(LEVEL);
 export function autoSyncOn() { const c = driveCfg(); return !!(c && c.url && c.sync !== false); }
+const size = x => Array.isArray(x) ? x.length : x && typeof x === 'object' ? Object.keys(x).length : 0;
+/** Nothing of hers in it (applications that came from Claude's list by themselves do not count). */
+const bare = st => !st || (!st.xp && !(st.tracker || []).some(t => !t.claudeId || t.statusByMe) && !['lessons', 'review', 'papers', 'customOpps', 'flags', 'seen', 'changeLog'].some(k => size(st[k])));
+const empty = st => bare(st) && !size(st && st.tracker);
+const same = (a, b) => Math.abs(a - b) <= 2000;
+const gist = st => JSON.stringify({ ...st, pod: 0, updatedAt: 0, claudeMerged: 0 });
 
-export async function pushState(manual) {
+async function send() {
+  const st = S(), at = st.updatedAt || Date.now();      // she may change something while this travels
+  await putJSONFile(STATE_FILE, { app: 'cornelieur', updatedAt: at, state: st }); level(at);
+}
+function take(remote) {
+  replaceState(remote.state, remote.updatedAt); level(remote.updatedAt); toast('Up to date with your other device');
+  if (!/^#\/(lesson|setup)/.test(location.hash)) window.dispatchEvent(new Event('hashchange'));
+}
+/** The "Save now" button in Settings. */
+export async function pushState() {
   if (!connected()) return;
-  syncing = true;
   try {
-    const st = S(), upTo = st.updatedAt;      // she may change something while this travels
-    await putJSONFile(STATE_FILE, { app: 'cornelieur', updatedAt: st.updatedAt || Date.now(), state: st });
-    lastPushed = Date.now(); level(upTo);
-    if (manual) toast('Progress saved to your Drive');
-  } catch (e) { if (manual) toast(e.message); }
-  finally { syncing = false; }
+    const remote = await pullState();
+    if (remote && empty(S()) && !empty(remote.state)) { toast('There is nothing on this device yet, so the progress in your Drive stays as it is.'); return; }
+    await send(); toast('Progress saved to your Drive');
+  } catch (e) { toast(e.message); }
 }
 export async function pullState() {
   const j = await getJSONFile(STATE_FILE, null);
   if (!j || !j.state) return null;
   return j;
 }
-window.addEventListener('cornelieur:saved', () => {
-  if (!autoSyncOn() || syncing) return;
-  clearTimeout(pushTimer); pushTimer = setTimeout(() => pushState(false), 9000);
-});
+const soon = () => { clearTimeout(pushTimer); pushTimer = setTimeout(initSync, 9000); };
+window.addEventListener('cornelieur:saved', () => { if (autoSyncOn()) soon(); });
 
-/** On app start: if Drive holds newer progress than this device, offer to load it. */
+/** On app start, and a few seconds after each change of hers: this device and Drive become the same. */
 export async function initSync() {
-  if (!autoSyncOn()) return;
+  if (!autoSyncOn() || asking) return;
+  if (syncing) return soon();
+  syncing = true;
   try {
-    const remote = await pullState();
-    const mine = S().updatedAt || 0;
-    if (!remote) { if (mine) pushState(false); return; }
-    if (remote.updatedAt > mine + 2000) {
-      // Nothing was changed on this device since it last matched Drive: take the newer progress without a question.
-      if (!mine || mine === leveled()) { replaceState(remote.state); level(S().updatedAt); toast('Up to date with your other device'); if (!/^#\/(lesson|setup)/.test(location.hash)) window.dispatchEvent(new Event('hashchange')); return; }
-      modal(`<h2>Which progress shall we keep?</h2>
-        <p class="muted">This device and your other one were both used without a connection in between. The other one was last saved on ${new Date(remote.updatedAt).toLocaleString('en-GB')}.</p>
-        <div class="row"><button class="btn" id="dLoad">Take the other one</button><button class="btn ghost" data-close>Keep this one</button></div>`, (m, close) => {
-        m.querySelector('#dLoad').onclick = () => { replaceState(remote.state); level(S().updatedAt); close(); toast('Progress loaded from Drive'); location.reload(); };
-      });
-    } else if (mine > remote.updatedAt + 2000) pushState(false);
-    else level(mine);
-  } catch (e) { /* offline or not reachable: stay silent */ }
+    const remote = await pullState(), st = S(), mine = st.updatedAt || 0, was = leveled();
+    if (!remote) { if (!empty(st)) await send(); return; }
+    const theirs = remote.updatedAt || 0;
+    if (same(mine, theirs)) return level(mine);
+    if (!mine || (!was && bare(st))) return take(remote);      // a new device: it has nothing to say yet
+    if (gist(st) === gist(remote.state) || same(mine, was)) return take(remote);
+    if (same(theirs, was)) return await send();
+    ask(remote);
+  } catch (e) { /* offline or not reachable: stay silent, the next change or the next start tries again */ }
+  finally { syncing = false; }
+}
+function ask(remote) {
+  const about = st => { const n = size(st.tracker), l = size(st.lessons); return `${n} application${n === 1 ? '' : 's'}, ${l} lesson${l === 1 ? '' : 's'}`; };
+  const when = t => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  asking = true;
+  modal(`<h2>Which progress shall we keep?</h2>
+    <p class="muted">Two of your devices were used without a connection in between.</p>
+    <p><b>The other one:</b> ${about(remote.state)}, saved ${when(remote.updatedAt)}<br><b>This one:</b> ${about(S())}, changed ${when(S().updatedAt)}</p>
+    <div class="row"><button class="btn" id="dLoad">Take the other one</button><button class="btn ghost" id="dKeep">Keep this one</button></div>`, (m, close) => {
+    const done = fn => async () => { try { await fn(); } catch (e) { toast(e.message); } close(); asking = false; };
+    m.querySelector('#dLoad').onclick = done(() => take(remote)); m.querySelector('#dKeep').onclick = done(send);
+  });
 }
 
 /* ---- file index (what has been filed where) ---- */

@@ -80,7 +80,10 @@ export function save() {
   state.updatedAt = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(state)); window.dispatchEvent(new Event('cornelieur:saved')); } catch (e) { toast('Could not save — browser storage is full or blocked'); }
 }
-export function replaceState(obj) { state = deepMerge(structuredClone(DEFAULT_STATE), obj); save(); }
+/** Keeps what the app worked out by itself (the paper of the day, tidying). It is not a change of hers: it never makes this device look newer than Drive. */
+export function keep() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { /* full: worked out again next time */ } }
+/** `at`: the progress comes from Drive and keeps the time it was saved there. Without it, this counts as a change made here. */
+export function replaceState(obj, at) { state = deepMerge(structuredClone(DEFAULT_STATE), obj); if (at) { state.updatedAt = at; keep(); } else save(); }
 export function resetState() { state = structuredClone(DEFAULT_STATE); save(); }
 
 export const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

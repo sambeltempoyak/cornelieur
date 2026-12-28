@@ -1,4 +1,4 @@
-import { S, save, esc, $, $$, toast, fmtDate, daysLeft, uid, getJSON, modal, copyText, addXP, today, logChange } from './util.js';
+import { S, save, keep, esc, $, $$, toast, fmtDate, daysLeft, uid, getJSON, modal, copyText, addXP, today, logChange } from './util.js';
 import { analyse, toMarkdown, VERDICT, explainPriority, FIT, AN_VERSION } from './analyze.js';
 import { connected, fetchPage, putText, del, list as driveList, getJSONFile, putJSONFile, safeName, DIR } from './drive.js';
 import { openReader } from './reader.js';
@@ -120,7 +120,7 @@ function pruneFlags(items) {
   const ids = new Set(items.map(o => o.id)); let changed = false;
   for (const id of Object.keys(S().flags)) if (!ids.has(id)) { delete S().flags[id]; changed = true; }
   for (const id of Object.keys(S().seen)) if (!ids.has(id) && !S().tracker.some(t => t.oppId === id)) { delete S().seen[id]; changed = true; }
-  if (changed) save();
+  if (changed) keep();
 }
 function schedulePush() {
   if (!connected()) return; clearTimeout(pushTimer);

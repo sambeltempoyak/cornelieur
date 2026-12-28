@@ -21,6 +21,17 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-28 · Her progress can no longer be overwritten by another device; Google sign-in switched on (v3.0.1)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak: set up the sign-in after v3.0 went live.
+- **What changed:** the live Drive script is now version 5 with `CRX_ALLOWED` filled, on the same address, so new devices see Google's button instead of GitHub's. Devices that were signed in stay signed in. In night mode Google's button no longer sits on a white box. Tapping it opens Google's own window; the browser's built-in account picker could fail without showing anything.
+  - **What went wrong, and the repair:** at 01:14 a browser that had never been used signed in and saved its empty progress over hers in Drive. The app's own "paper of the day" had counted as her newest change (in the app since before v3). Her file (20 applications) was put back from Drive's bin at 01:17, an exact copy.
+  - **So that it cannot happen again:** things the app works out by itself no longer count as a change of hers (`keep()` in js/util.js). Each device remembers when it was last the same as Drive and looks there before it saves: a new device takes what is in Drive; if two devices both have something new, she is asked, with what each one holds. "Reset" empties only that browser.
+- **Files:** js/drive.js, js/util.js, js/read.js, js/progress.js, js/radar.js, js/crx.js, css/style.css, js/app.js, docs/CHANGELOG.md
+- **Revert to:** ba77276
+- **If it breaks:** the script: Deploy → Manage deployments → ✏ → the version of 4 December → Deploy. The page: git revert of this commit, but do not go back below it for long: older versions can overwrite her progress from a new device. Every earlier progress.json stays in Drive's bin for 30 days.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-27 · The game's sign-in, updates that come by themselves, and Ocha herself as the coach (v3.0)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak: sign in the way Cornelieur Rx does, so she isn't confused by logging in and out; update the way the game does, so she never installs again; make the coach her own figure from the game, moving the same way, but talking about her real career and studies; look at the whole app again so it stays easy for her.
