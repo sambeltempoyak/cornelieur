@@ -21,6 +21,15 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 
 ---
 
+### 2026-12-28 · Google sign-in switched on; its button in night mode (v3.0.1)
+- **Who:** Reza (via Claude)
+- **Asked for:** Ejak: set up the sign-in after v3.0 went live.
+- **What changed:** the live Drive script is now version 5 with `CRX_ALLOWED` filled, on the same address, so new devices see Google's button instead of GitHub's. Devices that were signed in stay signed in. In night mode Google's button no longer sits on a white box.
+- **Files:** css/style.css, js/app.js (version), docs/CHANGELOG.md
+- **Revert to:** ba77276
+- **If it breaks:** the script: Deploy → Manage deployments → ✏ → the version of 4 December → Deploy. The page: git revert of this commit.
+- **Needs Ejak:** nothing.
+
 ### 2026-12-27 · The game's sign-in, updates that come by themselves, and Ocha herself as the coach (v3.0)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak: sign in the way Cornelieur Rx does, so she isn't confused by logging in and out; update the way the game does, so she never installs again; make the coach her own figure from the game, moving the same way, but talking about her real career and studies; look at the whole app again so it stays easy for her.

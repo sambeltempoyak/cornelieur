@@ -373,7 +373,7 @@ function renderSettings(el) {
       <p class="muted">Clears lessons, XP, tracker and saved papers in this browser.</p>
       <button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Reset everything</button>
       <hr>
-      <h3>About Cornelieur <small class="muted">v3.0 · 27 Dec 2026</small></h3>
+      <h3>About Cornelieur <small class="muted">v3.0.1 · 28 Dec 2026</small></h3>
       <p class="muted" id="stamp" style="font-size:13.5px">New versions come by themselves. You never need to install it again.</p>
       <p class="muted" style="font-size:13.5px">Built for Ocha by Ejak (with Claude). Opportunity data is compiled daily by a GitHub robot from public feeds and the Home Office sponsor register. Papers come from Europe PMC. R and Python run inside the browser (webR and Pyodide), so nothing needs installing to start. The flower stall on Today is your own watercolour, rebuilt in 3D.</p>
     </section>
