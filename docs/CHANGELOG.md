@@ -24,8 +24,8 @@ Live site: https://sambeltempoyak.github.io/cornelieur/
 ### 2026-12-28 · Google sign-in switched on; its button in night mode (v3.0.1)
 - **Who:** Reza (via Claude)
 - **Asked for:** Ejak: set up the sign-in after v3.0 went live.
-- **What changed:** the live Drive script is now version 5 with `CRX_ALLOWED` filled, on the same address, so new devices see Google's button instead of GitHub's. Devices that were signed in stay signed in. In night mode Google's button no longer sits on a white box.
-- **Files:** css/style.css, js/app.js (version), docs/CHANGELOG.md
+- **What changed:** the live Drive script is now version 5 with `CRX_ALLOWED` filled, on the same address, so new devices see Google's button instead of GitHub's. Devices that were signed in stay signed in. In night mode Google's button no longer sits on a white box. Tapping it opens Google's own window; the browser's built-in account picker could fail without showing anything.
+- **Files:** js/crx.js, css/style.css, js/app.js (version), docs/CHANGELOG.md
 - **Revert to:** ba77276
 - **If it breaks:** the script: Deploy → Manage deployments → ✏ → the version of 4 December → Deploy. The page: git revert of this commit.
 - **Needs Ejak:** nothing.

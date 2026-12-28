@@ -74,7 +74,8 @@ export async function googleButton(el, onDone, onFail) {
   try {
     const [{ googleClientId }] = await Promise.all([config(), loadGoogle()]);
     const id = globalThis.google.accounts.id;
-    id.initialize({ client_id: googleClientId, auto_select: false, cancel_on_tap_outside: true, ux_mode: 'popup', itp_support: true, use_fedcm_for_button: true,
+    id.initialize({ client_id: googleClientId, auto_select: false, cancel_on_tap_outside: true, ux_mode: 'popup', itp_support: true,
+      use_fedcm_for_button: false,      // Google's own window: the browser's built-in account picker fails without a word where it cannot be shown
       callback: async r => {
         if (!r || !r.credential) return;
         el.classList.add('wait');
