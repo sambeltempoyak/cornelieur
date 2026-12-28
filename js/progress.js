@@ -2,7 +2,7 @@
 // Data = Ocha's tracker (S().tracker, synced to Drive) merged with Claude's snapshot in Drive "04 Library/4 Progress".
 // Claude and the daily check add events (CV made, statement written, submitted, reply...); the page works out
 // which applications are waiting, quiet or likely ghosted. New tracker fields are optional and additive.
-import { S, save, esc, $, $$, fmtDate, today, uid, daysBetween, daysLeft, toast, modal, logChange, addXP } from './util.js';
+import { S, save, keep, esc, $, $$, fmtDate, today, uid, daysBetween, daysLeft, toast, modal, logChange, addXP } from './util.js';
 import { connected, getText } from './drive.js';
 import { loadLibrary } from './library.js';
 import { renderMd } from './md.js';
@@ -50,7 +50,7 @@ function mergeSnapshot(snap) {
     if (Array.isArray(c.todo) && JSON.stringify(c.todo) !== JSON.stringify(t.todo || null)) { t.todo = c.todo; changed++; }
     syncSteps(t);
   }
-  if (changed) save();
+  if (changed) keep();      // Claude's news, the same on every device
   return changed;
 }
 function syncSteps(t) {

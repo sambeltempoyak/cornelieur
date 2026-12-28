@@ -1,4 +1,4 @@
-import { S, save, esc, $, $$, toast, today, addXP, copyText, modal, fmtDate } from './util.js';
+import { S, save, keep, esc, $, $$, toast, today, addXP, copyText, modal, fmtDate } from './util.js';
 
 const EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest';
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
@@ -50,7 +50,7 @@ export async function paperOfDay() {
     if (!list.length) return null;
     const doy = Math.floor((Date.now() - new Date(y, 0, 0)) / 86400000);
     pod = list[doy % list.length];
-    S().pod = { date: today(), paper: pod }; save();
+    S().pod = { date: today(), paper: pod }; keep();
     return pod;
   } catch (e) { return null; }
 }

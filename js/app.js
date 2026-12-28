@@ -6,7 +6,7 @@ import { jokeOfDay, randomJoke } from './jokes.js';
 import { renderFiles } from './files.js';
 import { renderLibrary, loadLibrary } from './library.js';
 import { renderProgress } from './progress.js';
-import { driveCfg, setDriveCfg, connected, ping, initSync, pushState, pullState, githubLoginUrl, signOut, signedIn, enter, loadPublicUrl, serverInfo, serverInfoNow, claimSession } from './drive.js';
+import { driveCfg, setDriveCfg, connected, ping, initSync, forgetLevel, pushState, pullState, githubLoginUrl, signOut, signedIn, enter, loadPublicUrl, serverInfo, serverInfoNow, claimSession } from './drive.js';
 import { session, googleButton } from './crx.js';
 import { watchNewer } from './newer.js';
 import { VERDICT } from './analyze.js';
@@ -397,7 +397,7 @@ function renderSettings(el) {
     const f = e.target.files[0]; if (!f) return;
     try { replaceState(JSON.parse(await f.text())); toast('Backup loaded'); route(); } catch (_) { toast('That file is not a Cornelieur backup'); }
   };
-  $('#reset').onclick = () => { if (confirm('Reset all Cornelieur data in this browser?')) { resetState(); toast('Reset done'); route(); } };
+  $('#reset').onclick = () => { if (confirm('Reset all Cornelieur data in this browser?')) { forgetLevel(); resetState(); toast('Reset done'); route(); } };
 }
 
 /* ---- "Your sign-in" in Settings ---- */
@@ -416,9 +416,9 @@ function driveCard() {
   $('#dSync').onchange = e => { setDriveCfg({ ...(driveCfg() || {}), sync: e.target.checked }); if (e.target.checked) initSync(); };
   if (!inn) signInButton($('#dAuth'));
   const out = $('#dOut'); if (out) out.onclick = async () => { await signOut(); toast('Signed out on this device'); location.reload(); };
-  const push = $('#dPush'); if (push) push.onclick = () => pushState(true);
+  const push = $('#dPush'); if (push) push.onclick = () => pushState();
   const pull = $('#dPull'); if (pull) pull.onclick = async () => {
-    try { const j = await pullState(); if (!j) return toast('Nothing saved yet'); if (confirm('Replace this device\'s progress with the one saved on ' + new Date(j.updatedAt).toLocaleString('en-GB') + '?')) { replaceState(j.state); toast('Loaded'); location.reload(); } } catch (e) { toast(e.message); }
+    try { const j = await pullState(); if (!j) return toast('Nothing saved yet'); if (confirm('Replace this device\'s progress with the one saved on ' + new Date(j.updatedAt).toLocaleString('en-GB') + '?')) { replaceState(j.state, j.updatedAt); toast('Loaded'); location.reload(); } } catch (e) { toast(e.message); }
   };
 }
 
