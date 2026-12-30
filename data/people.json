@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -184,7 +184,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "scout-lse-health-policy-phd-2027": {
    "institutions": [
@@ -319,7 +319,7 @@
      "name": "Maximilian Salcher‐Konrad",
      "openalex": "https://openalex.org/A5008135668",
      "orcid": "https://orcid.org/0000-0002-5628-5266",
-     "score": 4.2,
+     "score": 4.3,
      "n": 5,
      "papers": [
       {
@@ -366,7 +366,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "scout-york-che-phd-2027": {
    "institutions": [
@@ -548,7 +548,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "scout-senss-esrc-2027": {
    "institutions": [
@@ -731,7 +731,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "scout-uclbbk-mrc-dtp-2027": {
    "institutions": [
@@ -903,7 +903,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "scout-ljmu-vc-phd-2027": {
    "institutions": [
@@ -1081,7 +1081,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "scout-kcl-mrc-dtp-2027": {
    "institutions": [
@@ -1245,7 +1245,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "re6af8be65a7d": {
    "institutions": [
@@ -1427,7 +1427,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "r37f49feeb443": {
    "institutions": [
@@ -1609,7 +1609,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "r929c561205a0": {
    "institutions": [
@@ -1791,7 +1791,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "r6176ed79fd8b": {
    "institutions": [
@@ -1973,7 +1973,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "r71be5823f6c6": {
    "institutions": [
@@ -2155,7 +2155,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "r6afefa605075": {
    "institutions": [
@@ -2337,7 +2337,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "ra04c94cc32ff": {
    "institutions": [
@@ -2519,7 +2519,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "r622d6c308a55": {
    "institutions": [
@@ -2701,7 +2701,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2883,7 +2883,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "r580fc454e725": {
    "institutions": [
@@ -3035,11 +3035,11 @@
    ],
    "reading": [
     {
-     "title": "Pharmacological targeting of endoplasmic reticulum stress in disease",
-     "authors": "Stefan John Marciniak et al.",
-     "year": 2021,
-     "link": "https://doi.org/10.1038/s41573-021-00320-3",
-     "venue": "Nature Reviews Drug Discovery",
+     "title": "International Union of Basic and Clinical Pharmacology. CX. Classification of Receptors for 5-hydroxytryptamine; Pharmacology and Function",
+     "authors": "Nicholas M. Barnes et al.",
+     "year": 2020,
+     "link": "https://doi.org/10.1124/pr.118.015552",
+     "venue": "Pharmacological Reviews",
      "level": "start",
      "why": "Open-access review written at this university: shows how people here think about the field."
     },
@@ -3054,7 +3054,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   }
  },
  "universities": {
@@ -5389,7 +5389,7 @@
  },
  "report": {
   "phds": 17,
-  "calls": 96,
+  "calls": 56,
   "failed": 0
  }
 }
