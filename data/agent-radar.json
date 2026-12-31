@@ -1,6 +1,6 @@
 {
  "_help": "Written by the weekly Claude scout (docs/weekly-scout-prompt.md). Same item format as opportunities.json, plus optional 'why', 'steps' and, for PhDs, 'research' (supervisors, publications, reading, angle). Top-level 'enrich' maps robot item ids to a research object.",
- "updated": "2026-12-24",
+ "updated": "2026-12-31",
  "items": [
   {
    "id": "scout-brunel-esrc-health-wellbeing-2027",
@@ -17,9 +17,9 @@
    "why": "Health economics in London, open to international students, and Brunel's Health Economics Research Group works on cost-effectiveness and value for money, right next to her pharmacoeconomics modules.",
    "steps": [
     "Read Prof Subhash Pokhrel's and Prof Nana Anokye's Brunel pages and pick one question you would enjoy, e.g. the value for money of a medicine or a public-health programme",
-    "Email one of them this week with a 5-line idea and your CV, asking if they would support a Grand Union application",
+    "Email one of them in the first days of January with a 5-line idea and your CV, asking if they would support a Grand Union application",
     "Ask what the fee award covers for international students (the stipend is set at the UKRI rate)",
-    "Draft the research proposal and ask two referees before Christmas",
+    "Confirm your two referees and finish the research proposal",
     "Send the completed application to Brunel's studentships team by 15 January 2027"
    ],
    "fit": "bet",
@@ -108,11 +108,11 @@
    "published": "2026-12-10",
    "why": "Her strongest lane exactly: it asks for a merit in a relevant master's (she has a Distinction), and LSE's Pharmaceutical Policy Lab studies how medicines are approved, priced and paid for.",
    "steps": [
-    "Read the programme page and the Pharmaceutical Policy Lab page, then pick one question about medicines, pricing or HTA that you would enjoy for four years",
-    "Email the department's PhD team this week with a 5-line idea to ask which supervisors have space for 2027",
-    "Ask two referees now: both references must be in by 13 January for the application to count as complete",
-    "Draft the research proposal (up to 2,500 words) and choose a writing sample (2,500 to 7,000 words), such as a UCL essay",
-    "Check LSE's English rules (an older IELTS may have expired) and submit by 13 January 2027"
+    "Read the programme page and the Pharmaceutical Policy Lab page, then settle on one question about medicines, pricing or HTA",
+    "Check with your two referees now: both references must be in by 13 January for the application to count as complete",
+    "Finish the research proposal (up to 2,500 words) and choose a writing sample (2,500 to 7,000 words), such as a UCL essay",
+    "Check LSE's English rules (an older IELTS may have expired)",
+    "Submit by 13 January 2027; the programme itself stays open until 27 May, but funding after January is only if money is left"
    ],
    "fit": "bet",
    "fit_why": "Meets the degree requirement and needs no lab work; the competition is strong, and the proposal and writing sample carry most of the weight.",
@@ -173,6 +173,31 @@
    }
   },
   {
+   "id": "scout-globe-ls-graduate-analyst-2027",
+   "title": "2027 Life Sciences Strategy Consulting Graduate Analyst",
+   "org": "Globe Life Sciences",
+   "link": "https://app.the-trackr.com/job/ec8dbf5d-03e8-4990-bbdb-c2b09a87fb36",
+   "type": "job",
+   "summary": "A graduate analyst role at a London consultancy that advises pharma, biotech and investors: research, sales forecasts, valuation models and client presentations. It asks for a 2:1 in a life-science subject, with a Master's as a plus, and good Excel and PowerPoint. Open since October with no closing date; applications go only through the Trackr page.",
+   "deadline": null,
+   "location": "London",
+   "source": "found by weekly scout",
+   "intl": null,
+   "published": "2026-12-31",
+   "why": "Forecasting and valuation in Excel meet her cost modelling and her UCL modules on capital markets and market access. Globe is an A-rated sponsor, but the advert gives no pay and doesn't mention sponsorship, so ask about both.",
+   "steps": [
+    "Make a free Trackr account: applications sent directly to the company are not read",
+    "Put the UCL MSc, the Excel cost and sales models and the 2025 review at the top of the CV",
+    "Ask early about the starting salary and Skilled Worker sponsorship",
+    "Practise one short pharma case, e.g. sizing the market for a new skin treatment",
+    "Apply soon: there is no closing date, so it could fill at any time"
+   ],
+   "fit": "bet",
+   "fit_why": "Meets the stated criteria (life-science degree, Master's a plus, Excel) with no lab work; graduate consulting places are competitive.",
+   "salary": null,
+   "visa_pay": "check"
+  },
+  {
    "id": "scout-costello-analyst-2027",
    "title": "Analyst",
    "org": "Costello Medical",
@@ -186,7 +211,7 @@
    "published": "2026-12-10",
    "why": "A science degree, a published review and a business MSc suit it well. Pay is £39,000, below the usual £41,700 visa minimum, so it only works at the new-entrant rate, and the advert limits sponsorship to new entrants such as recent UK graduates.",
    "steps": [
-    "Email their recruitment team first: do you count as a 'recent UK graduate' for sponsorship?",
+    "Open the advert to check it is still taking applications, then ask recruitment: do you count as a 'recent UK graduate' for sponsorship?",
     "Write a one-page cover letter around the published nanocarrier review and the UCL MSc",
     "Practise proofreading: the process has a proofreading and writing test",
     "Apply soon for an early 2027 start, to one Costello role at a time"
@@ -269,27 +294,183 @@
    "visa_pay": "check"
   },
   {
-   "id": "scout-grb-healthcare-research-associate",
-   "title": "Graduate Healthcare Research Associate",
-   "org": "Pharma consultancy (unnamed), via Graduate Recruitment Bureau",
-   "link": "https://www.grb.uk.com/graduate-jobs/graduate-healthcare-research-associate-london-38323/",
-   "type": "job",
-   "summary": "A graduate entry role at a consultancy serving pharmaceutical companies: research, data analysis and turning scientific findings into client reports and presentations. It wants a life-science or pharmaceutical degree (2:1 preferred) and clear communication. Closes 8 January 2027; the employer is not named.",
-   "deadline": "2027-01-08",
-   "location": "London (hybrid; Oxfordshire office)",
+   "id": "scout-ucl-chellaram-phd-2027",
+   "title": "Chellaram PhD Studentship: the impact and economics of women-led urban food production in India",
+   "org": "University College London (UCL), Institute for Global Health",
+   "link": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/postgraduate-research-degrees/scholarships-information/phd-studentships/chellaram-phd-studentship",
+   "type": "phd",
+   "summary": "A four-year funded PhD at UCL starting 1 May 2027, studying the health impact and economics of women growing food in fast-growing Indian cities. It pays fees at the home or overseas rate, £23,805 a year, training and fieldwork. It asks for a first-class bachelor's plus a Master's or equivalent experience in a relevant field, and willingness to do fieldwork in India.",
+   "deadline": "2027-01-12",
+   "location": "London, with fieldwork in India",
+   "source": "found by weekly scout",
+   "intl": true,
+   "published": "2026-12-31",
+   "why": "Overseas fees are covered in full, it is at her own university, and the supervisor is a health economist; economic evaluation links to her pharmacoeconomics module.",
+   "steps": [
+    "Read the UCL page and check the 'first-class bachelor's' line against your ITB degree; if unsure, ask the contact named there",
+    "Decide honestly whether months of fieldwork in India would suit you",
+    "Write the two-page proposal around one economic question, e.g. what a women's growing group costs and what it gives back",
+    "Prepare a one-page cover letter and a CV with two referees",
+    "Email the application by Tuesday 12 January 2027; interviews are in the week of 25 January"
+   ],
+   "fit": "reach",
+   "fit_why": "The economics fits and there is no lab work, but the topic is food and nutrition rather than medicines, and it wants strong quantitative or mixed-methods skills.",
+   "research": {
+    "checked": "2026-12-31",
+    "angle": "My UCL MSc covered pharmacoeconomics and clinical trial design, and I build cost models in Excel at work. I would like to use economic evaluation to ask whether community programmes give good value for women and their families.",
+    "supervisors": [
+     {
+      "name": "Prof Jolene Skordis",
+      "role": "Professor of Health Economics",
+      "dept": "Institute for Global Health, UCL",
+      "profile": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/postgraduate-research-degrees/research-degree-supervisors",
+      "focus": "Named supervisor. Poverty and anti-poverty programmes, gender empowerment, and how efficiently health programmes are delivered."
+     },
+     {
+      "name": "Prof Hassan Haghparast-Bidgoli",
+      "role": "Professor of Health Economics",
+      "dept": "Institute for Global Health, UCL",
+      "profile": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/postgraduate-research-degrees/research-degree-supervisors",
+      "focus": "Not named on the advert, but in the same institute and on its list of possible supervisors: economic evaluation of public health, nutrition and maternal health programmes."
+     }
+    ],
+    "publications": [
+     {
+      "title": "Economic evaluation of participatory women's groups scaled up by the public health system to improve birth outcomes in Jharkhand, eastern India",
+      "by": "Haghparast-Bidgoli, Ojha, Gope et al., Skordis … & Prost",
+      "venue": "PLOS Global Public Health",
+      "year": 2023,
+      "link": "https://doi.org/10.1371/journal.pgph.0001128"
+     },
+     {
+      "title": "Economic Evaluation of Nutrition-Sensitive Agricultural Interventions to Increase Maternal and Child Dietary Diversity and Nutritional Status in Rural Odisha, India",
+      "by": "Haghparast-Bidgoli, Harris-Fry, Kumar et al. & Kadiyala",
+      "venue": "The Journal of Nutrition",
+      "year": 2022,
+      "link": "https://doi.org/10.1093/jn/nxac132"
+     }
+    ],
+    "reading": [
+     {
+      "title": "Economic evaluation of participatory women's groups scaled up by the public health system to improve birth outcomes in Jharkhand, eastern India",
+      "authors": "Haghparast-Bidgoli et al.",
+      "year": 2023,
+      "link": "https://doi.org/10.1371/journal.pgph.0001128",
+      "level": "start",
+      "why": "open access and co-written by the supervisor; what a women's group programme costs and what it gives back"
+     },
+     {
+      "title": "Economic Evaluation of Nutrition-Sensitive Agricultural Interventions to Increase Maternal and Child Dietary Diversity and Nutritional Status in Rural Odisha, India",
+      "authors": "Haghparast-Bidgoli et al.",
+      "year": 2022,
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9535442/",
+      "level": "deeper",
+      "why": "open access; the closest worked example of costing a women's food programme in India, so read it before the proposal"
+     },
+     {
+      "title": "Incorporating Resource Constraints in Health Economic Evaluations: Overview and Methodological Considerations",
+      "authors": "Thokala et al.",
+      "year": 2025,
+      "link": "https://doi.org/10.1007/s41669-024-00537-z",
+      "level": "deeper",
+      "why": "open access; what standard cost-effectiveness analysis leaves out, useful for a proposal idea"
+     }
+    ]
+   }
+  },
+  {
+   "id": "scout-ucl-core-adaptive-trials-he-phd-2027",
+   "title": "PhD: Developing appropriate analytical methods for health economic evaluations that use data from adaptive trials",
+   "org": "University College London (UCL), MRC Centre of Research Excellence in Clinical Trial Innovation, with LSHTM",
+   "link": "https://www.ucl.ac.uk/population-health-sciences/phd-studentship-opportunities",
+   "type": "phd",
+   "summary": "One of five projects competing for up to three funded PhDs starting October 2027. It asks how to judge a medicine's value for money when the trial changes as it goes along. FindAPhD lists it as funded and open to students worldwide; the UCL page doesn't give the fee details, so check them first.",
+   "deadline": "2027-01-31",
+   "location": "London",
    "source": "found by weekly scout",
    "intl": null,
-   "published": "2026-12-24",
-   "why": "Pharma consulting is a natural home for her degrees, but the £30,000 salary is below the Skilled Worker minimum, so sponsorship is unlikely unless pay rises.",
+   "published": "2026-12-31",
+   "why": "Clinical trial design and pharmacoeconomics, two of her MSc modules, in one project, with a leading LSHTM health economist and no lab work.",
    "steps": [
-    "Ask GRB who the employer is and whether it sponsors Skilled Worker visas",
-    "Check whether the salary can meet the new-entrant rate (£33,400)",
-    "If yes, apply before 8 Jan with a CV led by the MSc and the 2025 review"
+    "Find the project on the UCL page and follow its link to the full description on FindAPhD",
+    "Email the centre to ask whether overseas fees are covered and how much statistics they expect",
+    "Email Prof Richard Grieve with a short introduction and your CV",
+    "Keep going with R in the Learn page: it will help here",
+    "Apply by 23:59 on 31 January 2027"
    ],
-   "fit": "bet",
-   "fit_why": "Matches her degrees with no lab work; the visa pay is the real obstacle.",
-   "salary": "£30,000 plus bonus",
-   "visa_pay": "low"
+   "fit": "reach",
+   "fit_why": "The subject is right in her lane, but it is a methods PhD that leans on statistics and coding, where she is still a beginner.",
+   "research": {
+    "checked": "2026-12-31",
+    "angle": "My UCL MSc covered both clinical trial design and pharmacoeconomics, and this project sits where the two meet. I build cost models in Excel at work and am learning R, and I would like to work on evidence that helps decide which medicines are worth paying for.",
+    "supervisors": [
+     {
+      "name": "Prof Richard Grieve",
+      "role": "Professor of Health Economics",
+      "dept": "Department of Health Services Research and Policy, LSHTM",
+      "profile": "https://www.lshtm.ac.uk/aboutus/people/grieve.richard",
+      "focus": "Named supervisor. Statistical methods for economic evaluation, and the evidence behind cancer treatment decisions."
+     }
+    ],
+    "publications": [
+     {
+      "title": "An assessment of the maturity of cancer survival data used in economic models for the National Institute for Health and Care Excellence's single technology appraisals",
+      "by": "Kang, Cairns, Latimer, Duffield & Grieve",
+      "venue": "Value in Health",
+      "year": 2025,
+      "link": "https://doi.org/10.1016/j.jval.2025.07.010"
+     }
+    ],
+    "reading": [
+     {
+      "title": "How can health economics be used in the design and analysis of adaptive clinical trials? A qualitative analysis",
+      "authors": "Flight et al.",
+      "year": 2020,
+      "link": "https://doi.org/10.1186/s13063-020-4137-2",
+      "level": "start",
+      "why": "open access; people who run trials explain, in plain language, where health economics fits in"
+     },
+     {
+      "title": "A review of clinical trials with an adaptive design and health economic analysis",
+      "authors": "Flight et al.",
+      "year": 2019,
+      "link": "https://doi.org/10.1016/j.jval.2018.11.008",
+      "level": "deeper",
+      "why": "shows how rarely adaptive trials plan for cost-effectiveness, which is the gap this PhD fills (may be paywalled)"
+     },
+     {
+      "title": "An assessment of the maturity of cancer survival data used in economic models for the National Institute for Health and Care Excellence's single technology appraisals",
+      "authors": "Kang et al.",
+      "year": 2025,
+      "link": "https://doi.org/10.1016/j.jval.2025.07.010",
+      "level": "deeper",
+      "why": "the supervisor's recent paper on the evidence NICE relies on; good for the first email (may be paywalled)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "scout-lpdp-2027-tahap-1",
+   "title": "LPDP Scholarship 2027, Stage 1 (Beasiswa LPDP 2027 Tahap 1)",
+   "org": "LPDP, Ministry of Finance, Indonesia",
+   "link": "https://lpdp.kemenkeu.go.id/informasi/berita/pendaftaran-beasiswa-tahap-1-tahun-2027-mulai-6-januari-2027-hadirkan-54-perguruan-tinggi-dalam-negeri-dan-30-kampus-top/",
+   "type": "scholarship",
+   "summary": "Indonesia's government scholarship opens its first 2027 round on 6 January and closes on 1 February. PhD applicants who already hold an unconditional offer skip the aptitude test, hear back earlier (25 May) and no longer need a minimum GPA in several schemes. The 30-university world list needs an unconditional offer and runs three times a year: January, April and September.",
+   "deadline": "2027-02-01",
+   "location": "Indonesia, for study in the UK or elsewhere",
+   "source": "found by weekly scout",
+   "intl": true,
+   "published": "2026-12-31",
+   "why": "For Indonesian citizens, so it avoids the overseas-fee problem of most UK studentships, and it could pair with an LSE or other PhD offer.",
+   "steps": [
+    "Open the official LPDP site on 6 January and read the 2027 guidebook: age, English test and university list are published then",
+    "Check which cluster health economics falls under: STEM gets at least 80% of places, the social and economics cluster at most 20%",
+    "Decide between January (without an offer yet) and the April or September top-university round, with an unconditional offer in hand",
+    "Draft the study plan and PhD proposal; they can share text with your LSE or Brunel application",
+    "Check whether your 2022 IELTS is still accepted"
+   ],
+   "fit": "reach",
+   "fit_why": "She fits the profile, but it is very competitive, most places go to STEM, and the best route needs an unconditional PhD offer first."
   },
   {
    "id": "scout-york-che-phd-2027",
@@ -305,10 +486,10 @@
    "published": "2026-12-10",
    "why": "Right in her lane and covers international fees, but the advert normally asks for a first degree in economics, so she should ask about that before writing anything.",
    "steps": [
-    "Email York's economics postgraduate admissions first: would a pharmacy BSc plus a UCL MSc with pharmacoeconomics be considered?",
+    "Email York's economics postgraduate admissions as soon as they reopen: would a pharmacy BSc plus a UCL MSc with pharmacoeconomics be considered?",
     "If yes, choose one listed topic; capacity in HTA (Thokala, Jankovic, Walker) is the closest",
     "Write the 500-word research outline (one PDF) and a personal statement",
-    "Ask two academic referees before the Christmas break",
+    "Confirm two academic referees",
     "Apply before 4pm on 15 January 2027, choosing 'other' for funding and entering CHE PHD 2027"
    ],
    "fit": "reach",
@@ -377,6 +558,84 @@
    }
   },
   {
+   "id": "scout-liss-dtp-esrc-2027",
+   "title": "LISS DTP Open Competition ESRC Studentships (2027/28 entry)",
+   "org": "King's College London, Queen Mary University of London and Imperial College London",
+   "link": "https://liss-dtp.ac.uk/open-competition/",
+   "type": "phd",
+   "summary": "ESRC studentships where you design your own social-science project at King's, Queen Mary or Imperial, either as a 3.5-year PhD or with a Master's first. UK and international applicants are welcome. The award pays home-rate fees; the universities cover the overseas gap only for a limited number of people.",
+   "deadline": "2027-01-20",
+   "location": "London",
+   "source": "found by weekly scout",
+   "intl": true,
+   "published": "2026-12-31",
+   "why": "It has a Global Health Innovation theme, and Imperial's health economics centre lists projects on medicines regulation and market launch, close to her market access module.",
+   "steps": [
+    "Ask a possible supervisor first, e.g. Prof Marisa Miraldo at Imperial, whether they would write the supervisor statement",
+    "Ask that university whether it would cover the overseas fee gap",
+    "Start the university's own PhD application and choose ESRC studentship funding",
+    "Submit the LISS form, supervisor statement, transcripts and one reference by 5pm on 20 January 2027",
+    "Skip it without guilt if no supervisor replies in time: the Brunel and LSE applications come first"
+   ],
+   "fit": "reach",
+   "fit_why": "No lab work and a good subject match, but it needs a supervisor's statement within three weeks and overseas fee cover is limited.",
+   "research": {
+    "checked": "2026-12-31",
+    "angle": "My UCL MSc covered market access, pharmacoeconomics and biotech investment. I would like to study how rules and incentives shape which new medicines reach patients, and when.",
+    "supervisors": [
+     {
+      "name": "Prof Marisa Miraldo",
+      "role": "Professor in Health Economics and Policy",
+      "dept": "Department of Economics and Public Policy, Imperial Business School",
+      "profile": "https://profiles.imperial.ac.uk/m.miraldo",
+      "focus": "The economics of healthcare innovation. Not named on the LISS page; Imperial's health economics centre lists PhD topics under this name on medicines regulation, generics and market launch."
+     }
+    ],
+    "publications": [
+     {
+      "title": "The role of patient organizations on research and development: evidence from rare diseases",
+      "by": "Gentilini & Miraldo",
+      "venue": "Social Science & Medicine",
+      "year": 2023,
+      "link": "https://doi.org/10.1016/j.socscimed.2023.116332"
+     },
+     {
+      "title": "Inequities in cancer drug development in terms of unmet medical need",
+      "by": "Barrenho, Halmai, Miraldo, Tzintzun et al. & Rochaix",
+      "venue": "Social Science & Medicine",
+      "year": 2022,
+      "link": "https://doi.org/10.1016/j.socscimed.2022.114953"
+     }
+    ],
+    "reading": [
+     {
+      "title": "Does global drug innovation correspond to burden of disease? The neglected diseases in developed and developing countries",
+      "authors": "Imperial Business School (IB Knowledge)",
+      "year": null,
+      "link": "https://imperial.ac.uk/business-school/ib-knowledge/health/there-cure-inequality-drug-innovation",
+      "level": "start",
+      "why": "a short, free article on why new medicines cluster in rich markets"
+     },
+     {
+      "title": "Inequities in cancer drug development in terms of unmet medical need",
+      "authors": "Barrenho et al.",
+      "year": 2022,
+      "link": "https://doi.org/10.1016/j.socscimed.2022.114953",
+      "level": "deeper",
+      "why": "the same question asked about cancer medicines; good for a project idea (may be paywalled)"
+     },
+     {
+      "title": "The role of patient organizations on research and development: evidence from rare diseases",
+      "authors": "Gentilini & Miraldo",
+      "year": 2023,
+      "link": "https://doi.org/10.1016/j.socscimed.2023.116332",
+      "level": "deeper",
+      "why": "how patient groups shape rare-disease research; shows the methods this supervisor uses (may be paywalled)"
+     }
+    ]
+   }
+  },
+  {
    "id": "scout-lumanity-ac-he-modelling",
    "title": "Associate Consultant (HEOR Research, Health Economic Modelling)",
    "org": "Lumanity",
@@ -401,113 +660,6 @@
    "visa_pay": "check"
   },
   {
-   "id": "scout-optimax-junior-he-consultant",
-   "title": "Junior Health Economics Consultant",
-   "org": "Optimax Access",
-   "link": "https://optimaxaccess.com/careers/",
-   "type": "job",
-   "summary": "A small health economics and market access consultancy hiring a junior consultant (UK or Netherlands, remote considered) for cost-effectiveness and budget-impact modelling in Excel, VBA and literature reviews. It asks for a Master's in health economics or a quantitative field and some relevant experience. Apply by email with CV and cover letter; no closing date.",
-   "deadline": null,
-   "location": "UK or Netherlands (remote considered)",
-   "source": "found by weekly scout",
-   "intl": null,
-   "published": "2026-12-24",
-   "why": "Excel cost modelling and her pharmacoeconomics modules fit the work exactly; it is a stretch on 'proven experience' and sponsorship is not mentioned.",
-   "steps": [
-    "Check Optimax Access on the Home Office sponsor register",
-    "Send a short email with CV: Excel cost and sales modelling, pharmacoeconomics, the UCL MSc",
-    "Ask whether the junior role can sponsor a Skilled Worker visa and the salary"
-   ],
-   "fit": "reach",
-   "fit_why": "The modelling matches her Excel work, but the advert wants proven HEOR experience and some VBA.",
-   "salary": null,
-   "visa_pay": "check"
-  },
-  {
-   "id": "scout-senss-esrc-2027",
-   "title": "SENSS ESRC Studentships 2027/28 (student-led competition)",
-   "org": "South and East Network for Social Sciences: City St George's, University of London and seven partner universities",
-   "link": "https://www.senss.ac.uk/studentships-overview",
-   "type": "phd",
-   "summary": "ESRC-funded social science PhDs where you design your own project at one of eight universities. Fees are fully covered for international students too, plus £21,805 a year (and £2,000 more in London); about 10 places a year go to international applicants. Visa and health surcharge costs are not covered.",
-   "deadline": "2027-01-11",
-   "location": "London and the South East",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-12-10",
-   "why": "Covers the international fee gap, and City St George's has a health economics centre, so a pharmacoeconomics or market access project could sit there.",
-   "steps": [
-    "Check first whether City St George's (or another partner) still takes PhD applications for this round: each sets its own earlier date, and UEA's has passed",
-    "Ask the SENSS contact there who supervises health economics",
-    "Only go ahead if a supervisor says yes before Christmas; the timing is tight",
-    "Submit the SENSS form by noon on 11 January 2027"
-   ],
-   "fit": "reach",
-   "fit_why": "The subject fits and no lab work is needed, but it needs a supervisor, a proposal and a university application within a month, with few international places."
-  },
-  {
-   "id": "scout-uclbbk-mrc-dtp-2027",
-   "title": "UCL-Birkbeck MRC Doctoral Training Programme – 2027/28 entry",
-   "org": "UCL & Birkbeck, University of London (MRC DTP)",
-   "link": "https://www.uclbbk-mrcdtp.ac.uk/apply",
-   "type": "phd",
-   "summary": "A four-year MRC programme in London: three lab rotations in year one, then a chosen project, or a fixed collaborative project such as a systems pharmacology modelling project with UCB. Stipend and UK fees are paid; limited bursaries cover the international fee gap, so international applicants can apply.",
-   "deadline": "2027-01-08",
-   "location": "London (UCL / Birkbeck)",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-11-26",
-   "why": "London-based route into UCL pharmacology and pharmacometrics, with rotations to try labs first.",
-   "steps": [
-    "Join the next online information session (15 Dec 2026)",
-    "Pick a theme and look at the UCB-linked systems pharmacology project with Prof Standing",
-    "Ask admissions how many international fee bursaries there are",
-    "Submit by 5pm on Fri 8 Jan 2027 (late applications are not reviewed)"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "My pharmaceutics background in how dose, formulation and route shape drug exposure is the starting point for PK/PD and systems pharmacology, which Standing's group uses to link exposure to response, including antibiotic dosing.",
-    "supervisors": [
-     {
-      "name": "Prof Joseph Standing",
-      "role": "Professor",
-      "dept": "UCL Great Ormond Street Institute of Child Health",
-      "profile": "https://profiles.ucl.ac.uk/32012-joseph-standing",
-      "focus": "Pharmacometrics and PK/PD modelling, including paediatric antimicrobial dosing; lead on the 2027 UCB collaborative systems pharmacology project."
-     }
-    ],
-    "publications": [
-     {
-      "title": "The Neonatal and Paediatric Pharmacokinetics of Antimicrobials study (NAPPA): investigating amoxicillin, benzylpenicillin, flucloxacillin and piperacillin pharmacokinetics from birth to adolescence",
-      "by": "Barker, Kipper, Lonsdale et al., Sharland & Standing",
-      "venue": "Journal of Antimicrobial Chemotherapy",
-      "year": 2023,
-      "link": "https://doi.org/10.1093/jac/dkad196"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Development of and insights from systems pharmacology models of antibody-drug conjugates",
-      "authors": "Lam et al.",
-      "year": 2022,
-      "link": "https://doi.org/10.1002/psp4.12833",
-      "level": "start",
-      "why": "Open-access introduction to systems pharmacology through a drug-delivery-style modality."
-     },
-     {
-      "title": "The Neonatal and Paediatric Pharmacokinetics of Antimicrobials study (NAPPA): investigating amoxicillin, benzylpenicillin, flucloxacillin and piperacillin pharmacokinetics from birth to adolescence",
-      "authors": "Barker et al.",
-      "year": 2023,
-      "link": "https://discovery.ucl.ac.uk/10174792/1/dkad196.pdf",
-      "level": "deeper",
-      "why": "Open-access PK study from the Standing group."
-     }
-    ]
-   },
-   "fit": "reach",
-   "fit_why": "The modelling projects need little lab work but a lot of maths and coding; the rotations are lab-based."
-  },
-  {
    "id": "scout-reading-intl-phd-studentship-2027",
    "title": "University of Reading International PhD Studentships (October 2027 entry)",
    "org": "University of Reading, Doctoral and Researcher College",
@@ -521,10 +673,10 @@
    "published": "2026-11-26",
    "why": "Fully funded and written for international students. Nearly every PhD subject counts, including Henley Business School, so she could propose a business-of-medicines topic or a drug delivery one.",
    "steps": [
-    "Shortlist 1-2 Reading pharmacy academics in pharmaceutics/drug delivery and email them a short project idea with her CV in December",
+    "Shortlist 1-2 Reading academics (pharmacy, or Henley Business School for a business-of-medicines topic) and email a short project idea with your CV in early January",
     "Apply for a PhD place on the Reading admissions portal and write 'International Research Studentship Competition' in the scholarships box",
     "Fill in the separate studentship application form linked from the page",
-    "Submit both by 15 Jan 2027, then prepare the short proposal in case the School nominates her",
+    "Submit both by 15 Jan 2027, then prepare the short proposal in case the School nominates you",
     "Budget for visa and IHS, which the award does not cover"
    ],
    "fit": "reach",
@@ -544,10 +696,10 @@
    "published": "2026-12-03",
    "why": "Lets her pitch her own pharmaceutics or drug delivery project in LJMU's School of Pharmacy and Biomolecular Sciences, and it is open to international applicants.",
    "steps": [
-    "Read the LJMU pharmaceutics staff profiles in the research card and pick 1-2 whose work matches her MSc",
-    "Email them by mid-December with CV and a half-page project idea asking if they would be lead supervisor",
-    "Email LJMU International Admissions to confirm English test and that international fees are covered",
-    "Agree the proposal text with the supervisor so they can submit it before 5pm on 29 Jan 2027"
+    "Read the LJMU pharmaceutics staff profiles in the research card and pick 1-2 whose work matches your published review",
+    "Email them in early January with your CV and a half-page project idea, asking if they would be lead supervisor",
+    "Email LJMU International Admissions to confirm the English test and that international fees are covered",
+    "Agree the proposal text with the supervisor, who must submit it before 5pm on 29 Jan 2027"
    ],
    "research": {
     "checked": "2026-12-03",
@@ -627,99 +779,31 @@
    },
    "fit": "reach",
    "fit_why": "Her topical-nanocarrier review is a real link to the pharmacy school, but a drug delivery project would mean learning lab work again."
-  },
-  {
-   "id": "scout-kcl-mrc-dtp-2027",
-   "title": "King's College London MRC DTP studentships (2027 entry)",
-   "org": "King's College London",
-   "link": "https://kcl-mrcdtp.com/apply/application-timeline/",
-   "type": "phd",
-   "summary": "Fully funded MRC studentships (fees, stipend, bench fee) at King's; home, EU and international students can apply (up to 30% of the cohort, about 10 places). Overseas students pay their own visa and IHS. Stage 1 runs 11 to 27 Jan 2027 and the overseas form closes early once 300 applications arrive; the project catalogue is due 14 Dec.",
-   "deadline": "2027-01-27",
-   "location": "London",
-   "source": "found by weekly scout",
-   "intl": true,
-   "published": "2026-11-19",
-   "why": "King's pharmaceutical science is on her university list and uses the MRC DTP as a main funding route.",
-   "steps": [
-    "Before Christmas: browse the 2027 project list when it is published and shortlist pharmacology/drug delivery projects",
-    "Contact one or two supervisors in December with a CV",
-    "Budget about £4,000 for visa plus IHS, since the DTP does not cover them",
-    "Submit Stage 1 between 11 Jan (13:00) and 27 Jan 2027 (13:00)"
-   ],
-   "research": {
-    "checked": "2026-11-26",
-    "angle": "I co-authored a published review on nanocarriers for topical antioxidant delivery, which links to King's work on nanocarriers that improve drug stability; my UCL MSc in Biotech and Pharmaceutical Management adds the translational and market-access side.",
-    "supervisors": [
-     {
-      "name": "Prof Khuloud T. Al-Jamal",
-      "role": "Professor of Drug Delivery & Nanomedicine",
-      "dept": "Institute of Pharmaceutical Science, King's College London",
-      "profile": "https://www.kcl.ac.uk/people/khuloud-al-jamal",
-      "focus": "Translating nanocarriers (liposomes, polymers) for drugs, proteins and nucleic acids; also holds a post at HKU, so check she still takes KCL PhD students. 2027 project list due 14 Dec."
-     },
-     {
-      "name": "Prof Khondaker Miraz Rahman",
-      "role": "Professor of Medicinal Chemistry",
-      "dept": "Institute of Pharmaceutical Science, King's College London",
-      "profile": "https://kcl.ac.uk/people/miraz-rahman",
-      "focus": "Antibiotics and antifungals designed to beat efflux pumps; antimicrobial drug design rather than formulation."
-     }
-    ],
-    "publications": [
-     {
-      "title": "Intranasal administration of edaravone nanoparticles improves its stability and brain bioavailability",
-      "by": "Lu, Wang, Li, Zhu, Li, Bansal, Wang & Al-Jamal",
-      "venue": "Journal of Controlled Release",
-      "year": 2023,
-      "link": "https://doi.org/10.1016/j.jconrel.2023.06.001"
-     },
-     {
-      "title": "Covalent DNA Binding Is Essential for Gram-Negative Antibacterial Activity of Broad Spectrum Pyrrolobenzodiazepines",
-      "by": "Picconi, Hind, Sutton & Rahman",
-      "venue": "Antibiotics",
-      "year": 2022,
-      "link": "https://doi.org/10.3390/antibiotics11121770"
-     }
-    ],
-    "reading": [
-     {
-      "title": "Hydrogel design strategies for drug delivery",
-      "authors": "Dreiss",
-      "year": 2020,
-      "link": "https://doi.org/10.1016/j.cocis.2020.02.001",
-      "level": "start",
-      "why": "Accessible review by a KCL pharmaceutical science academic; free accepted manuscript on KCL Pure."
-     },
-     {
-      "title": "Technologies and Formulation Design of Polysaccharide-Based Hydrogels for Drug Delivery",
-      "authors": "Auriemma et al.",
-      "year": 2020,
-      "link": "https://doi.org/10.3390/molecules25143156",
-      "level": "start",
-      "why": "Readable open-access overview of formulation design."
-     },
-     {
-      "title": "Intranasal administration of edaravone nanoparticles improves its stability and brain bioavailability",
-      "authors": "Lu et al.",
-      "year": 2023,
-      "link": "https://doi.org/10.1016/j.jconrel.2023.06.001",
-      "level": "deeper",
-      "why": "A concrete PLGA nanoparticle formulation study close to her MSc skills (paywalled)"
-     },
-     {
-      "title": "Covalent DNA Binding Is Essential for Gram-Negative Antibacterial Activity of Broad Spectrum Pyrrolobenzodiazepines",
-      "authors": "Picconi et al.",
-      "year": 2022,
-      "link": "https://doi.org/10.3390/antibiotics11121770",
-      "level": "deeper",
-      "why": "Open-access example of Rahman's antibiotic design work, if she leans towards antimicrobials."
-     }
-    ]
-   },
-   "fit": "reach",
-   "fit_why": "Her nanocarrier review links to King's nanomedicine work, but most projects are lab-based and international places are few."
   }
  ],
- "enrich": {}
+ "enrich": {
+  "r580fc454e725": {
+   "checked": "2026-12-31",
+   "angle": "I co-authored a published review on nanocarriers for topical delivery, and my UCL MSc covered how new medicines reach patients. I would be coming to cell biology fresh and would need full lab training, which I would say openly.",
+   "supervisors": [
+    {
+     "name": "Dr Catherine Lindon",
+     "role": "Group leader, Proteolysis & TPD lab",
+     "dept": "Department of Pharmacology, University of Cambridge",
+     "profile": "https://www.phar.cam.ac.uk/research/lindon",
+     "focus": "Named supervisor. Targeted protein degradation: making cells clear away harmful proteins, mainly in cancer. This is hands-on cell biology, so a long shot for you."
+    }
+   ],
+   "reading": [
+    {
+     "title": "Induced protein degradation for therapeutics: past, present, and future",
+     "authors": "Yoon et al.",
+     "year": 2024,
+     "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10760958",
+     "level": "start",
+     "why": "free overview of the whole field; read it first to see if this kind of lab work appeals"
+    }
+   ]
+  }
+ }
 }
