@@ -1,6 +1,6 @@
 {
  "_help": "Daily 'little grace' for Cornelieur: TWO items per date (Europe/London), slot 'morning' (~08:00; on days off ~09:30-10:00) and slot 'night' (~23:00-23:45, after her shift). 'push' {title, body} is exactly what her lock screen shows: the title (<=32 chars, max 40) is the message itself, the body (<=110, max 150) the verse, quote or saying with its source, or one more warm sentence. 'voice' rotates (verse, writer, saint, saying, affirm, soothe, encourage, blessing, smile; never the same twice running). 'line', 'words', 'verse' and 'quote' make the card on Today. 'kind' follows her week (rhythm below); a morning with kind 'dayoff' is sent late. HOW TO WRITE THEM: docs/grace-guide.md. CHECK: python3 scripts/check_grace.py (0 errors). Written by the weekly scout, which keeps at least 10 future days queued. Verses copied exactly from the NABRE on bible.usccb.org; never repeat a verse reference (also check data/emailed-picks.json). Quotes: real, exact, attributed (by + origin culture for sayings).",
- "updated": "2026-12-24",
+ "updated": "2026-12-31",
  "rhythm": {
   "tz": "Europe/London",
   "morning": "08:00 (days off ~09:30-10:00, so it never wakes her)",
@@ -1535,6 +1535,295 @@
     "ref": "Psalm 29:11",
     "text": "May the LORD give might to his people; may the LORD bless his people with peace!",
     "url": "https://bible.usccb.org/bible/psalms/29"
+   }
+  },
+  {
+   "date": "2027-01-11",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "strength",
+   "voice": "verse",
+   "push": {
+    "title": "Kept company to the very end.",
+    "body": "“The LORD is with me to the end. LORD, your mercy endures forever.” — Psalm 138:8"
+   },
+   "line": "A new week, and your search for good work and a good love doesn’t have to be carried alone.",
+   "words": "If you feel like it, stretch, walk or go for a short session, just to let some energy in. Then take the day one small, kind step at a time.",
+   "verse": {
+    "ref": "Psalm 138:8",
+    "text": "The LORD is with me to the end. LORD, your mercy endures forever.…",
+    "url": "https://bible.usccb.org/bible/psalms/138"
+   }
+  },
+  {
+   "date": "2027-01-11",
+   "slot": "night",
+   "kind": "work",
+   "theme": "appreciation",
+   "voice": "writer",
+   "push": {
+    "title": "Small kindnesses travel far.",
+    "body": "“How far that little candle throws his beams!” — Shakespeare, The Merchant of Venice"
+   },
+   "line": "Thank you for today; the care you put into it reached further than you could see.",
+   "words": "A smile at a table, a patient answer, a hand with something heavy: small lights, all of them. You can let yours rest now and close your eyes.",
+   "verse": {
+    "ref": "Hebrews 6:10",
+    "text": "For God is not unjust so as to overlook your work and the love you have demonstrated for his name…",
+    "url": "https://bible.usccb.org/bible/hebrews/6"
+   },
+   "quote": {
+    "text": "How far that little candle throws his beams! So shines a good deed in a naughty world.",
+    "by": "William Shakespeare",
+    "origin": "English playwright",
+    "source": "The Merchant of Venice, Act 5, Scene 1 (Portia)"
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "joy",
+   "voice": "smile",
+   "push": {
+    "title": "Pancakes count as a plan.",
+    "body": "Slow start, warm plate, favourite film. The day is in very good hands."
+   },
+   "line": "A day off, and you deserve it: choose happy over sensible at least once today.",
+   "words": "Treat yourself to something small and silly, or something sweet. Joy doesn’t need a reason, and it doesn’t have to be earned first.",
+   "verse": {
+    "ref": "Proverbs 17:22",
+    "text": "A joyful heart is the health of the body…",
+    "url": "https://bible.usccb.org/bible/proverbs/17"
+   },
+   "quote": {
+    "text": "I would always rather be happy than dignified",
+    "by": "Charlotte Brontë",
+    "origin": "English novelist",
+    "source": "Jane Eyre, ch. 34 (Jane)"
+   }
+  },
+  {
+   "date": "2027-01-12",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "rest",
+   "voice": "soothe",
+   "push": {
+    "title": "The day can simply close.",
+    "body": "No list to finish, nothing to prove. Soft light, slow breath, sleep."
+   },
+   "line": "However you spent today, it was a good use of a day off.",
+   "words": "Let your shoulders drop and your jaw loosen. Breathe out a little longer than you breathe in, a few times. That is all there is left to do.",
+   "verse": {
+    "ref": "Psalm 16:9",
+    "text": "Therefore my heart is glad, my soul rejoices; my body also dwells secure,",
+    "url": "https://bible.usccb.org/bible/psalms/16"
+   }
+  },
+  {
+   "date": "2027-01-13",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "trust",
+   "voice": "saint",
+   "push": {
+    "title": "Just the next step, gently.",
+    "body": "“…one step enough for me.” — St John Henry Newman. The rest of the road can wait."
+   },
+   "line": "Good work and good love are found one step at a time, and today only asks for one.",
+   "words": "You don’t have to see how it all turns out to begin the day well. Pick the next small thing, do it gently, and let that be enough.",
+   "verse": {
+    "ref": "Deuteronomy 31:8",
+    "text": "It is the LORD who goes before you; he will be with you and will never fail you or forsake you. So do not fear or be dismayed.",
+    "url": "https://bible.usccb.org/bible/deuteronomy/31"
+   },
+   "quote": {
+    "text": "I do not ask to see / The distant scene,—one step enough for me.",
+    "by": "St John Henry Newman",
+    "origin": "English saint and cardinal",
+    "source": "The Pillar of the Cloud (“Lead, Kindly Light”), 1833"
+   }
+  },
+  {
+   "date": "2027-01-13",
+   "slot": "night",
+   "kind": "work",
+   "theme": "kindness",
+   "voice": "saying",
+   "push": {
+    "title": "Gentle words, gentle ways.",
+    "body": "Kudu hadé gogog hadé tagog: a Sundanese saying for the grace you bring to a room."
+   },
+   "line": "Being warm with people for a whole evening is real work, and you did it beautifully.",
+   "words": "All those kind words went somewhere today. Keep the last few for yourself: well done, rest now, that was plenty.",
+   "verse": {
+    "ref": "Proverbs 16:24",
+    "text": "Pleasing words are a honeycomb, sweet to the taste and invigorating to the bones.",
+    "url": "https://bible.usccb.org/bible/proverbs/16"
+   },
+   "quote": {
+    "text": "Kudu hadé gogog hadé tagog.",
+    "by": "Sundanese saying",
+    "origin": "Sunda, West Java",
+    "source": "Sundanese proverb (paribasa)",
+    "note": "Be good in how you speak and in how you carry yourself."
+   }
+  },
+  {
+   "date": "2027-01-14",
+   "slot": "morning",
+   "kind": "dayoff",
+   "theme": "delight",
+   "voice": "writer",
+   "push": {
+    "title": "Sitting still is lovely too.",
+    "body": "“…the most perfect refreshment.” — Jane Austen, Mansfield Park, on a quiet seat in the shade"
+   },
+   "line": "It’s your day off: you deserve rest, a pretty view and a little treat.",
+   "words": "Find a window seat, a park bench or a café corner, and stay longer than you need to. Eat something you love. Enjoying it is the whole point.",
+   "verse": {
+    "ref": "Ecclesiastes 3:13",
+    "text": "Moreover, that all can eat and drink and enjoy the good of all their toil—this is a gift of God.",
+    "url": "https://bible.usccb.org/bible/ecclesiastes/3"
+   },
+   "quote": {
+    "text": "to sit in the shade on a fine day, and look upon verdure, is the most perfect refreshment.",
+    "by": "Jane Austen",
+    "origin": "English novelist",
+    "source": "Mansfield Park, ch. 9 (Fanny Price)"
+   }
+  },
+  {
+   "date": "2027-01-14",
+   "slot": "night",
+   "kind": "dayoff",
+   "theme": "shelter",
+   "voice": "verse",
+   "push": {
+    "title": "Carried gently into sleep.",
+    "body": "“…in his arms he gathers the lambs, carrying them in his bosom…” — Isaiah 40:11"
+   },
+   "line": "You can stop holding everything up for tonight; you are the one being held.",
+   "words": "Picture being carried the last part of the way home, warm and half asleep. There’s nothing to steer. Let the night do the walking.",
+   "verse": {
+    "ref": "Isaiah 40:11",
+    "text": "Like a shepherd he feeds his flock; in his arms he gathers the lambs, Carrying them in his bosom, leading the ewes with care.",
+    "url": "https://bible.usccb.org/bible/isaiah/40"
+   }
+  },
+  {
+   "date": "2027-01-15",
+   "slot": "morning",
+   "kind": "gym",
+   "theme": "energy",
+   "voice": "encourage",
+   "push": {
+    "title": "Begin small and let it grow.",
+    "body": "Five good minutes are a real beginning. The rest of the day can follow."
+   },
+   "line": "Friday: a little movement, a deep breath, and the courage you already have.",
+   "words": "A short session or a brisk walk can wake up your good mood. And your hopes, for work and for love, are allowed to come along.",
+   "verse": {
+    "ref": "2 Timothy 1:7",
+    "text": "For God did not give us a spirit of cowardice but rather of power and love and self-control.",
+    "url": "https://bible.usccb.org/bible/2timothy/1"
+   }
+  },
+  {
+   "date": "2027-01-15",
+   "slot": "night",
+   "kind": "work",
+   "theme": "care",
+   "voice": "affirm",
+   "push": {
+    "title": "That was patient, careful work.",
+    "body": "People left a little happier because of how they were looked after tonight."
+   },
+   "line": "Thank you for everything you gave this evening; now it’s your turn to be looked after.",
+   "words": "Take your shoes off as soon as you can. A warm drink, a soft blanket, and nobody to serve but yourself.",
+   "verse": {
+    "ref": "Proverbs 11:25",
+    "text": "Whoever confers benefits will be amply enriched, and whoever refreshes others will be refreshed.",
+    "url": "https://bible.usccb.org/bible/proverbs/11"
+   }
+  },
+  {
+   "date": "2027-01-16",
+   "slot": "morning",
+   "kind": "work",
+   "theme": "hope",
+   "voice": "blessing",
+   "push": {
+    "title": "May today bring a little joy.",
+    "body": "“May the God of hope fill you with all joy and peace in believing…” — Romans 15:13"
+   },
+   "line": "The good things you’re looking for, work and love, are worth hoping for out loud.",
+   "words": "Hope doesn’t have to be big this morning. One good song on the way, one kind face, one thing that goes right: let those count.",
+   "verse": {
+    "ref": "Romans 15:13",
+    "text": "May the God of hope fill you with all joy and peace in believing, so that you may abound in hope by the power of the holy Spirit.",
+    "url": "https://bible.usccb.org/bible/romans/15"
+   }
+  },
+  {
+   "date": "2027-01-16",
+   "slot": "night",
+   "kind": "work",
+   "theme": "love",
+   "voice": "affirm",
+   "push": {
+    "title": "Much loved, exactly as is.",
+    "body": "Nothing about a long Saturday changes that, not even tired feet."
+   },
+   "line": "A full Saturday is done, and you are loved for far more than what you got through.",
+   "words": "You don’t have to earn being cared for. Let that thought sit beside you on the train or on the pillow, and stay as long as it likes.",
+   "verse": {
+    "ref": "John 15:9",
+    "text": "As the Father loves me, so I also love you. Remain in my love.",
+    "url": "https://bible.usccb.org/bible/john/15"
+   },
+   "quote": {
+    "text": "…love is a great beautifier.",
+    "by": "Louisa May Alcott",
+    "origin": "American novelist",
+    "source": "Little Women, Part 2, ch. 1 (“Gossip”)"
+   }
+  },
+  {
+   "date": "2027-01-17",
+   "slot": "morning",
+   "kind": "church",
+   "theme": "welcome",
+   "voice": "verse",
+   "push": {
+    "title": "An open door, just for today.",
+    "body": "“Come, and you will see.” — John 1:39"
+   },
+   "line": "There’s a warm seat at Mass this Sunday, if you’d like a quiet hour that asks nothing of you.",
+   "words": "In today’s Gospel Jesus simply says “come and see”, and two friends spend the afternoon with him. If you go, go just as you are. If not, a quiet minute counts too.",
+   "verse": {
+    "ref": "John 1:39",
+    "text": "…“Come, and you will see.”…",
+    "url": "https://bible.usccb.org/bible/john/1"
+   }
+  },
+  {
+   "date": "2027-01-17",
+   "slot": "night",
+   "kind": "rest",
+   "theme": "peace",
+   "voice": "blessing",
+   "push": {
+    "title": "May goodness follow you home.",
+    "body": "“…goodness and mercy will pursue me all the days of my life…” — Psalm 23:6"
+   },
+   "line": "The week is finished, and kindness is still walking right behind you.",
+   "words": "Think of one gentle thing from these seven days and keep it. Everything else can stay outside the door until morning.",
+   "verse": {
+    "ref": "Psalm 23:6",
+    "text": "Indeed, goodness and mercy will pursue me all the days of my life; I will dwell in the house of the LORD for endless days.",
+    "url": "https://bible.usccb.org/bible/psalms/23"
    }
   }
  ]
