@@ -1,6 +1,6 @@
 {
  "_help": "Written by scripts/update_people.py from OpenAlex publication records. People who publish on Ocha's topics at each university; NOT a list of who takes PhD students. The weekly scout verifies.",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "version": 2,
  "source": "OpenAlex (openalex.org)",
  "items": {
@@ -184,7 +184,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "scout-lse-health-policy-phd-2027": {
    "institutions": [
@@ -366,7 +366,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "scout-ucl-chellaram-phd-2027": {
    "institutions": [
@@ -536,7 +536,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "scout-ucl-core-adaptive-trials-he-phd-2027": {
    "institutions": [
@@ -719,7 +719,7 @@
     }
    ],
    "scanned": 200,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "scout-york-che-phd-2027": {
    "institutions": [
@@ -901,7 +901,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "scout-liss-dtp-esrc-2027": {
    "institutions": [
@@ -1085,7 +1085,7 @@
     }
    ],
    "scanned": 300,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "scout-ljmu-vc-phd-2027": {
    "institutions": [
@@ -1263,7 +1263,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "re6af8be65a7d": {
    "institutions": [
@@ -1445,7 +1445,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "r37f49feeb443": {
    "institutions": [
@@ -1627,7 +1627,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "r929c561205a0": {
    "institutions": [
@@ -1809,7 +1809,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "r6176ed79fd8b": {
    "institutions": [
@@ -1991,7 +1991,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "r71be5823f6c6": {
    "institutions": [
@@ -2173,7 +2173,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "r6afefa605075": {
    "institutions": [
@@ -2355,7 +2355,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "ra04c94cc32ff": {
    "institutions": [
@@ -2537,7 +2537,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "r622d6c308a55": {
    "institutions": [
@@ -2719,7 +2719,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "r7a2d11435fb1": {
    "institutions": [
@@ -2901,7 +2901,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "r580fc454e725": {
    "institutions": [
@@ -3072,7 +3072,7 @@
     }
    ],
    "scanned": 100,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   }
  },
  "universities": {
